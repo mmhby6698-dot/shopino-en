@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quietwood | Acoustic luthier workshop — demo</title>
+<meta name="description" content="Portfolio demo: handcrafted string-instrument workshop with playable sound previews. Demo only — not a real business.">
+<meta name="theme-color" content="#14100d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note">Demo sample · portfolio piece · workshop, prices and contact on this page are fictional</div>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Quietwood"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h6l3-9 5 18 4-14 3 5h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Quietwood</span></a>
+  <nav aria-label="Primary">
+    <a href="#voices">Voices</a><a href="#anatomy">Anatomy</a><a href="#match">My instrument</a><a href="#craft">Craft</a><a class="cta" href="#order">Order</a>
+  </nav>
+  <button class="sound" id="soundBtn" aria-pressed="false"><span class="dot"></span><span id="soundTxt">Sound off</span></button>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="strings" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <p class="kicker">Luthier workshop · demo</p>
+    <h1><span>Silence,</span><span>before the</span><em>first pluck</em></h1>
+    <p class="lead">Every instrument rests in quiet wood for months before it speaks. Touch the strings above, or turn Sound on.</p>
+  </div>
+  <div class="hero-ctl">
+    <div class="modes" role="radiogroup" aria-label="Demo tonality">
+      <button role="radio" aria-checked="true" data-mode="shur">Warm</button>
+      <button role="radio" aria-checked="false" data-mode="mahur">Bright</button>
+      <button role="radio" aria-checked="false" data-mode="homayoun">Dusk</button>
+    </div>
+    <div class="keys" id="keys" aria-label="Strings (note keys)"></div>
+    <p class="hint">Touching the strings plays a <b>synthesized</b> voice; tonalities are approximate and for demo only.</p>
+  </div>
+  <a class="scroll" href="#voices" aria-label="Continue">↓</a>
+</section>
+
+<section class="voices" id="voices">
+  <div class="sec-head"><span class="num">01</span><h2>Four voices, four characters</h2></div>
+  <div class="voices-grid">
+    <div class="tabs" role="tablist" aria-label="Instruments" id="instTabs"></div>
+    <article class="inst" id="instPanel" aria-live="polite">
+      <div class="inst-art" id="instArt" aria-hidden="true"></div>
+      <div class="inst-body">
+        <h3 id="instName"></h3>
+        <p id="instDesc"></p>
+        <dl class="specs" id="instSpecs"></dl>
+        <div class="inst-act">
+          <button class="btn" id="playPhrase">▶ Hear: short phrase</button>
+          <button class="btn ghost" id="playNote">One note</button>
+        </div>
+      </div>
+    </article>
+    <div class="scope"><canvas id="scope" aria-hidden="true"></canvas><span class="scope-l">Live waveform</span></div>
+  </div>
+</section>
+
+<section class="anatomy" id="anatomy">
+  <div class="sec-head"><span class="num">02</span><h2>Anatomy of a lute</h2></div>
+  <p class="sub">Drag the slider to explode the instrument. Tap each part to learn what it is made of.</p>
+  <div class="anat">
+    <svg id="anatSvg" viewBox="0 0 520 620" role="img" aria-label="Exploded diagram of a lute with five main parts">
+      <g id="L-head" class="layer" data-k="head"><rect x="236" y="14" width="48" height="74" rx="10"/><circle cx="224" cy="30" r="7"/><circle cx="224" cy="56" r="7"/><circle cx="296" cy="30" r="7"/><circle cx="296" cy="56" r="7"/><circle cx="224" cy="80" r="6"/><circle cx="296" cy="80" r="6"/></g>
+      <g id="L-neck" class="layer" data-k="neck"><path d="M246 90h28l4 250h-36z"/><g class="frets"><path d="M244 130h32M244 168h32M244 204h32M244 238h32M244 270h32M244 300h32"/></g></g>
+      <g id="L-bowl" class="layer" data-k="bowl"><path d="M260 330c-58 0-98 34-98 82 0 20 8 36 22 48-24 20-34 44-34 70 0 50 50 80 110 80s110-30 110-80c0-26-10-50-34-70 14-12 22-28 22-48 0-48-40-82-98-82z"/></g>
+      <g id="L-skin" class="layer" data-k="skin"><path d="M260 346c-46 0-78 26-78 64 0 18 8 32 22 42-22 18-32 40-32 62 0 40 40 62 88 62s88-22 88-62c0-22-10-44-32-62 14-10 22-24 22-42 0-38-32-64-78-64z"/></g>
+      <g id="L-bridge" class="layer" data-k="bridge"><rect x="236" y="470" width="48" height="10" rx="3"/><path d="M252 90V470M260 90V470M268 90V470M244 90V470M276 90V470M236 90V470" class="str"/></g>
+    </svg>
+    <div class="anat-side">
+      <label class="rng"><span>Explode</span><input id="explode" type="range" min="0" max="100" value="0" aria-label="How far to explode the instrument"></label>
+      <div class="parts" id="parts"></div>
+      <div class="part-info" id="partInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="match" id="match">
+  <div class="sec-head"><span class="num">03</span><h2>Which instrument fits you?</h2></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="sec-head"><span class="num">04</span><h2>Time is the most important material</h2></div>
+  <ol class="steps">
+    <li><b>01</b><h3>Reading the wood</h3><p>Cut timber rests for months in the shade. Hurry is the first enemy of tone.</p><i>Months</i></li>
+    <li><b>02</b><h3>Carve &amp; form</h3><p>Bowl and neck take shape by mold and hand; wall thickness is the quiet secret of voice.</p><i>Weeks</i></li>
+    <li><b>03</b><h3>Skin &amp; strings</h3><p>The soundboard skin is stretched, the bridge seated, the strings tied.</p><i>Days</i></li>
+    <li><b>04</b><h3>First tuning</h3><p>A workshop player tests the instrument — only then does it leave for you.</p><i>One hour of listening</i></li>
+  </ol>
+</section>
+
+<section class="order" id="order">
+  <div class="sec-head"><span class="num">05</span><h2>Commission an instrument or visit</h2></div>
+  <form id="orderForm" novalidate>
+    <label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+    <label>Instrument<select name="inst"><option>Hammered dulcimer</option><option>Lute</option><option>Mandolin</option><option>Fiddle</option></select></label>
+    <label class="full">Notes (wood, size, tuning)<textarea name="msg" rows="3"></textarea></label>
+    <button class="btn" type="submit">Submit demo request</button>
+    <p class="form-note" id="formNote" role="status">This form is illustrative; nothing is sent or stored.</p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div><b>Quietwood</b><br>Web design portfolio demo · fictional workshop</div>
+  <div class="ltr">Demo phone: +44 20 0000 0000<br>Demo email: hello@quietwood.demo</div>
+  <div>Design: <a href="https://mmhby6698-dot.github.io/shopino-web/en/">Shopino Studio</a></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

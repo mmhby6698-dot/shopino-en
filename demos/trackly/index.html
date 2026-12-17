@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trackly — brand identity concept (demo project)</title>
+<meta name="description" content="Brand identity concept for Trackly, a fictional parcel-tracking app: logo system, color palette, typography, business cards and app icon. Demo project.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Sora;src:url(fonts/Sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/DMMono.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"DM Mono";src:url(fonts/DMMono-500.woff2) format("woff2");font-weight:500}
+:root{--v:#5B4BFF;--l:#C6F432;--n:#171A45;--p:#F5F4EF;--g:#8A8FB3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,Helvetica,Arial,sans-serif;background:#e9e8e2;color:var(--n)}
+.note{text-align:center;font:500 12px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:10px;background:var(--n);color:var(--l)}
+.board{position:relative;width:min(1280px,100%);aspect-ratio:1280/769;margin:24px auto;overflow:hidden;border-radius:6px;container-type:inline-size}
+.mono{font-family:"DM Mono",monospace}
+.lbl{position:absolute;font:500 1.1cqw "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+/* wordmark */
+.wm{display:flex;align-items:center;gap:.32em;font-weight:700;letter-spacing:-.045em;line-height:1}
+.wm svg{width:1.25em;height:1.25em;flex:none}
+.wm small{display:block;font:500 .2em "DM Mono",monospace;letter-spacing:.32em;text-transform:uppercase;color:var(--v);margin-top:.5em}
+/* board 1 */
+.b1{background:var(--p)}
+.b1 .wm{position:absolute;left:9cqw;top:50%;transform:translateY(-50%);font-size:9.5cqw}
+.b1 .route{position:absolute;inset:0;width:100%;height:100%}
+.b1 .lbl.tl{left:3.2cqw;top:3cqw;color:var(--g)}.b1 .lbl.br{right:3.2cqw;bottom:3cqw;color:var(--g)}
+/* board 2 logo system */
+.b2{background:var(--p);display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2cqw;padding:1.2cqw}
+.tile{position:relative;border-radius:1cqw;display:grid;place-items:center;overflow:hidden}
+.tile .lbl{left:1.6cqw;top:1.4cqw;font-size:.9cqw}
+.t1{grid-row:1/3;background:#fff}.t1 .wm{font-size:5.4cqw}
+.t1 .cs{position:absolute;border:1px dashed var(--v);opacity:.5;inset:28% 9%}
+.t2{background:var(--v);color:#fff}.t2 .lbl{color:var(--l)}.t2 svg{width:9cqw}
+.t3{background:var(--n);color:#fff}.t3 .lbl{color:var(--g)}.t3 .wm{font-size:3.2cqw}.t3 .wm small{color:var(--l)}
+.t4{background:var(--l)}.t4 .wm{font-size:3.2cqw}.t4 .wm small{color:var(--n)}
+.t5{background:#fff}.t5 .lbl{color:var(--g)}.t5 .row{display:flex;gap:2.4cqw;align-items:end}.t5 svg{display:block}
+/* board 3 palette + type */
+.b3{background:#fff;display:grid;grid-template-columns:1.1fr 1fr;}
+.pal{display:grid;grid-template-rows:2.2fr 1fr 1fr 1fr 1fr}
+.sw{display:flex;justify-content:space-between;align-items:end;padding:1.4cqw 2cqw;font:500 1.05cqw "DM Mono",monospace;letter-spacing:.04em}
+.sw b{font:700 1.7cqw Sora;letter-spacing:-.02em}
+.type{padding:3.4cqw 3.6cqw;display:flex;flex-direction:column;justify-content:space-between}
+.type .aa{font-size:12cqw;font-weight:700;letter-spacing:-.06em;line-height:.9}
+.type .lbl{position:static;color:var(--g);margin-bottom:.8cqw}
+.type h3{font-size:2.6cqw;letter-spacing:-.03em;line-height:1.1}
+.type p{font-size:1.25cqw;line-height:1.6;color:#4a4e72;max-width:36ch}
+.type .m{font:400 1.3cqw "DM Mono",monospace;color:var(--v)}
+.wts{display:flex;gap:1.6cqw;font-size:1.6cqw}.wts span:nth-child(1){font-weight:300}.wts span:nth-child(2){font-weight:400}.wts span:nth-child(3){font-weight:600}.wts span:nth-child(4){font-weight:800}
+/* board 4 stationery */
+.b4{background:radial-gradient(120% 90% at 30% 20%,#2a2e66,var(--n) 60%)}
+.card{position:absolute;width:30cqw;aspect-ratio:85/55;border-radius:.8cqw;box-shadow:0 2.4cqw 4cqw rgba(0,0,0,.45),0 .3cqw .6cqw rgba(0,0,0,.3)}
+.c-front{left:8cqw;top:9cqw;background:var(--v);transform:rotate(-8deg);display:grid;place-items:center}
+.c-front svg{width:8cqw}
+.c-back{left:24cqw;top:24cqw;background:var(--p);transform:rotate(4deg);padding:2.2cqw 2.4cqw;display:flex;flex-direction:column;justify-content:space-between}
+.c-back .wm{font-size:2cqw}
+.c-back .who b{display:block;font-size:1.5cqw;letter-spacing:-.02em}
+.c-back .who span{font:400 .95cqw "DM Mono",monospace;color:var(--v);letter-spacing:.05em}
+.c-back ul{list-style:none;font:400 .9cqw/1.7 "DM Mono",monospace;color:#4a4e72}
+.c-back .dot{position:absolute;right:2.4cqw;bottom:2.2cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--l);box-shadow:inset 0 0 0 .8cqw var(--v)}
+.phone{position:absolute;right:8cqw;top:6cqw;width:19cqw;aspect-ratio:9/19;border-radius:3cqw;background:#0b0c1f;padding:.7cqw;box-shadow:0 3cqw 5cqw rgba(0,0,0,.5);transform:rotate(3deg)}
+.screen{width:100%;height:100%;border-radius:2.4cqw;background:var(--v);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;color:#fff}
+.screen svg{width:7cqw}.screen b{font-size:2.4cqw;letter-spacing:-.04em}.screen small{font:400 .85cqw "DM Mono",monospace;color:var(--l);letter-spacing:.2em;text-transform:uppercase}
+.b4 .lbl{left:3.2cqw;bottom:3cqw;color:var(--g)}
+.b4 .lbl.tag{left:auto;right:3.2cqw;bottom:3cqw;color:var(--l)}
+footer{text-align:center;font:400 13px "DM Mono",monospace;color:#6a6d8a;padding:20px 12px 40px}
+@media(max-width:700px){.board{border-radius:0;margin:12px auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26" fill="var(--bg,#5B4BFF)"/><path d="M63 25 C63 55 60 66 44 70 C36 72 29 69 25 64" fill="none" stroke="var(--fg,#fff)" stroke-width="12" stroke-linecap="round"/><circle cx="24.5" cy="63" r="9.5" fill="var(--ac,#C6F432)"/><circle cx="24.5" cy="63" r="3.6" fill="var(--bg,#5B4BFF)"/><circle cx="63" cy="17" r="3.4" fill="var(--ac,#C6F432)" opacity=".7"/><circle cx="73" cy="11.5" r="2.2" fill="var(--ac,#C6F432)" opacity=".4"/></symbol>
+</svg>
+<p class="note">Demo project — brand identity concept for a fictional company</p>
+
+<section class="board b1" id="b1" aria-label="Primary logo">
+  <svg class="route" viewBox="0 0 1280 769" aria-hidden="true"><path d="M1290 120 C1060 120 1080 330 900 360 S700 600 520 640 S240 700 -20 690" fill="none" stroke="#5B4BFF" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round" opacity=".55"/><circle cx="900" cy="360" r="9" fill="#C6F432" stroke="#5B4BFF" stroke-width="5"/><circle cx="520" cy="640" r="6" fill="#5B4BFF"/></svg>
+  <div class="wm"><svg><use href="#mark"/></svg><div>trackly<small>Parcel tracking</small></div></div>
+  <span class="lbl tl">Brand identity — concept</span><span class="lbl br">01 / Primary lockup</span>
+</section>
+
+<section class="board b2" id="b2" aria-label="Logo system">
+  <div class="tile t1"><span class="lbl" style="color:var(--g)">Primary · clear space</span><i class="cs"></i><div class="wm"><svg><use href="#mark"/></svg><div>trackly<small>Parcel tracking</small></div></div></div>
+  <div class="tile t2"><span class="lbl">App icon</span><svg style="--bg:#fff;--fg:#5B4BFF;--ac:#C6F432" viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+  <div class="tile t3"><span class="lbl">Reversed</span><div class="wm"><svg><use href="#mark"/></svg><div>trackly<small>Parcel tracking</small></div></div></div>
+  <div class="tile t4"><span class="lbl" style="color:var(--n)">On accent</span><div class="wm"><svg style="--bg:#171A45;--ac:#C6F432"><use href="#mark"/></svg><div>trackly<small>Parcel tracking</small></div></div></div>
+  <div class="tile t5"><span class="lbl">Minimum sizes</span><div class="row"><svg width="96" height="96" style="width:7cqw;height:7cqw"><use href="#mark"/></svg><svg style="width:4.4cqw;height:4.4cqw"><use href="#mark"/></svg><svg style="width:2.6cqw;height:2.6cqw"><use href="#mark"/></svg><svg style="width:1.6cqw;height:1.6cqw"><use href="#mark"/></svg></div></div>
+</section>
+
+<section class="board b3" id="b3" aria-label="Color palette and typography">
+  <div class="pal">
+    <div class="sw" style="background:#5B4BFF;color:#fff"><b>Route Violet</b><span>#5B4BFF<br>RGB 91 75 255</span></div>
+    <div class="sw" style="background:#C6F432;color:#171A45"><b>Signal Lime</b><span>#C6F432</span></div>
+    <div class="sw" style="background:#171A45;color:#fff"><b>Night Navy</b><span>#171A45</span></div>
+    <div class="sw" style="background:#8A8FB3;color:#fff"><b>Fog</b><span>#8A8FB3</span></div>
+    <div class="sw" style="background:#F5F4EF;color:#171A45"><b>Paper</b><span>#F5F4EF</span></div>
+  </div>
+  <div class="type">
+    <div><p class="lbl mono">Primary typeface · Sora</p><div class="aa">Aa</div><div class="wts"><span>Light</span><span>Regular</span><span>Semibold</span><span>Extrabold</span></div></div>
+    <div><h3>Your parcel is two stops away.</h3><p style="margin-top:.8cqw">Friendly, geometric and easy to read on small screens. Paired with a monospaced face for tracking codes and data.</p></div>
+    <div><p class="lbl mono">Secondary · DM Mono</p><p class="m">TRK-4821-0093 · ETA 14:20</p></div>
+  </div>
+</section>
+
+<section class="board b4" id="b4" aria-label="Business cards and app">
+  <div class="card c-front"><svg style="--bg:#fff;--fg:#5B4BFF" viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+  <div class="card c-back">
+    <div class="wm"><svg><use href="#mark"/></svg><div>trackly</div></div>
+    <div class="who"><b>Alex Morgan</b><span>Head of Partnerships</span></div>
+    <ul><li>+1 555 0142</li><li>alex@trackly.example</li><li>trackly.example</li></ul>
+    <i class="dot"></i>
+  </div>
+  <div class="phone"><div class="screen"><svg style="--bg:#fff;--fg:#5B4BFF" viewBox="0 0 100 100"><use href="#mark"/></svg><b>trackly</b><small>Know where it is</small></div></div>
+  <span class="lbl">04 / Stationery &amp; app</span><span class="lbl" style="left:auto;right:3.2cqw;color:var(--l)">Concept — fictional brand</span>
+</section>
+<footer>Trackly is a fictional brand created as a design demo. Logo, palette, typography and mockups are original concept work.</footer>
+</body>
+</html>

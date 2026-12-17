@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amin Mohebbi — Web Design &amp; Interactive Front-End Studio</title>
+<meta name="description" content="Shopino Studio — English portfolio of interactive web design demos by Amin Mohebbi: brand identity, product sites, academies and artisan workshops.">
+<meta name="theme-color" content="#0f1218">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1218; --panel:#171b24; --ink:#eef1f6; --mut:#9aa3b5; --line:rgba(238,241,246,.1);
+  --a:#7cf0c2; --b:#8b7cff; --c:#ffb454;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--a);color:#06110c;padding:.6rem 1rem;border-radius:8px;z-index:20}
+.skip:focus{top:1rem}
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(15,18,24,.82);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{font-weight:800;letter-spacing:-.03em}
+.logo span{color:var(--a)}
+.top nav{margin-left:auto;display:flex;gap:1.1rem;font-size:.92rem;font-weight:600;color:var(--mut)}
+.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.78rem 1.25rem;font-weight:700;font-size:.95rem;border:1px solid transparent;transition:.2s ease}
+.btn-a{background:var(--a);color:#06110c}.btn-a:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-g{border-color:var(--line);color:var(--ink)}.btn-g:hover{border-color:rgba(238,241,246,.35)}
+.hero{padding:5.5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:55vw;height:55vw;background:radial-gradient(circle at center,rgba(139,124,255,.28),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -30% -15%;width:50vw;height:50vw;background:radial-gradient(circle at center,rgba(124,240,194,.18),transparent 65%);pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:1.1rem}
+.kicker i{width:28px;height:1px;background:var(--a);display:inline-block}
+.hero h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;max-width:14ch;margin-bottom:1.1rem}
+.hero h1 em{font-style:italic;color:var(--c)}
+.lead{max-width:42rem;color:var(--mut);font-size:1.08rem;margin-bottom:1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.stats div{padding:.2rem 0}
+.stats b{display:block;font:400 1.8rem/1 "Instrument Serif",Georgia,serif;margin-bottom:.25rem}
+.stats span{color:var(--mut);font-size:.88rem}
+.sec{padding:4.5rem 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
+.sec-h h2{font:400 clamp(1.8rem,3.5vw,2.6rem)/1.1 "Instrument Serif",Georgia,serif}
+.sec-h p{color:var(--mut);max-width:32rem}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.1rem}
+.card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:100%;transition:transform .25s ease, border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,240,194,.35)}
+.card .thumb{aspect-ratio:16/10;background:#0a0c11;overflow:hidden;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.card .body{padding:1.2rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.28rem .6rem}
+.card h3{font:400 1.55rem/1.15 "Instrument Serif",Georgia,serif}
+.card p{color:var(--mut);font-size:.95rem;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.4rem}
+.card .row a{font-weight:700;color:var(--a)}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.cap{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.3rem}
+.cap b{display:block;font-size:1.05rem;margin-bottom:.45rem}
+.cap p{color:var(--mut);font-size:.92rem}
+.contact{background:radial-gradient(circle at 20% 0%,rgba(139,124,255,.22),transparent 45%),radial-gradient(circle at 90% 80%,rgba(124,240,194,.16),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(1.6rem,4vw,2.6rem)}
+.contact h2{font:400 clamp(1.8rem,3.5vw,2.5rem)/1.1 "Instrument Serif",Georgia,serif;margin-bottom:.7rem}
+.contact p{color:var(--mut);max-width:36rem;margin-bottom:1.3rem}
+.foot{padding:2.5rem 0 2.2rem;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:860px){
+  .card{grid-column:span 12}
+  .caps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr;gap:.7rem}
+  .top nav{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">Shopino <span>Studio</span></a>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-a" href="mailto:piroozbashid6@gmail.com">Email Amin</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker"><i></i> Amin Mohebbi · Web design</p>
+      <h1>Interactive sites that feel <em>hand-built</em>, not templated.</h1>
+      <p class="lead">English portfolio of Shopino Studio — product sites, brand systems, learning platforms and artisan brands with real front-end craft: maps, configurators, sound, quizzes and motion.</p>
+      <div class="cta">
+        <a class="btn btn-a" href="#work">View selected work</a>
+        <a class="btn btn-g" href="mailto:piroozbashid6@gmail.com">piroozbashid6@gmail.com</a>
+      </div>
+      <div class="stats" aria-label="Highlights">
+        <div><b>5</b><span>English demo projects</span></div>
+        <div><b>100%</b><span>Custom front-end</span></div>
+        <div><b>LTR</b><span>International-ready</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Selected work</h2>
+        <p>Five converted demos — each keeps its original interaction model, palette and layout language.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <a class="thumb" href="./demos/trackly/"><img src="./assets/thumbs/trackly.png" width="1440" height="900" alt="Trackly brand identity boards" loading="eager"></a>
+          <div class="body">
+            <div class="tags"><span>Brand identity</span><span>Logistics app</span></div>
+            <h3>Trackly</h3>
+            <p>Parcel-tracking brand system: logo, palette, type, stationery and app icon concept boards.</p>
+            <div class="row"><a href="./demos/trackly/">Open live demo →</a><span style="color:var(--mut);font-size:.85rem">Brand system</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="./demos/trailfold/"><img src="./assets/thumbs/trailfold.png" width="1440" height="900" alt="Trailfold highland expedition homepage" loading="lazy"></a>
+          <div class="body">
+            <div class="tags"><span>Experience site</span><span>Map &amp; seasons</span></div>
+            <h3>Trailfold</h3>
+            <p>Highland pastoral expeditions with live drove map, ambient sound, trip matcher and demo bookings.</p>
+            <div class="row"><a href="./demos/trailfold/">Open live demo →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="./demos/lume/"><img src="./assets/thumbs/lume.png" width="1440" height="900" alt="Lumé Ceramics studio homepage" loading="lazy"></a>
+          <div class="body">
+            <div class="tags"><span>Product studio</span><span>Configurator</span></div>
+            <h3>Lumé Ceramics</h3>
+            <p>Provence stoneware studio with glaze builder, ready pieces rail and pottery-wheel class booking.</p>
+            <div class="row"><a href="./demos/lume/">Open live demo →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="./demos/kidkode/"><img src="./assets/thumbs/kidkode.png" width="1440" height="900" alt="Kidkode Academy homepage" loading="lazy"></a>
+          <div class="body">
+            <div class="tags"><span>Education</span><span>Mini-game</span></div>
+            <h3>Kidkode Academy</h3>
+            <p>Kids coding &amp; game-making academy with playable robot puzzle, course finder quiz and tuition toggle.</p>
+            <div class="row"><a href="./demos/kidkode/">Open live demo →</a></div>
+          </div>
+        </article>
+        <article class="card" style="grid-column:span 12">
+          <a class="thumb" href="./demos/quietwood/" style="aspect-ratio:21/9"><img src="./assets/thumbs/quietwood.png" width="1440" height="900" alt="Quietwood luthier workshop homepage" loading="lazy"></a>
+          <div class="body">
+            <div class="tags"><span>Artisan craft</span><span>Web audio</span></div>
+            <h3>Quietwood</h3>
+            <p>Acoustic luthier workshop with playable string canvas, instrument voices, exploded anatomy and commission form.</p>
+            <div class="row"><a href="./demos/quietwood/">Open live demo →</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="capabilities">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Capabilities</h2>
+        <p>What these demos are really showing.</p>
+      </div>
+      <div class="caps">
+        <div class="cap"><b>Product &amp; marketing sites</b><p>Editorial layouts, strong CTAs, pricing, FAQs and conversion-minded structure.</p></div>
+        <div class="cap"><b>Interactive front-end</b><p>Maps, configurators, quizzes, mini-games, web audio and scroll-driven storytelling.</p></div>
+        <div class="cap"><b>Brand systems</b><p>Logo construction, palette, type, mockups and identity boards that feel ready for a pitch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let’s build the next one.</h2>
+        <p>Available for website design, interactive front-end and brand-led product sites for international clients.</p>
+        <div class="cta">
+          <a class="btn btn-a" href="mailto:piroozbashid6@gmail.com">piroozbashid6@gmail.com</a>
+          <a class="btn btn-g" href="https://mmhby6698-dot.github.io/shopino-web/en/" target="_blank" rel="noopener">Main Shopino site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>© 2026 Amin Mohebbi · Shopino Studio</div>
+    <div>English portfolio demos · fictional businesses</div>
+  </div>
+</footer>
+</body>
+</html>

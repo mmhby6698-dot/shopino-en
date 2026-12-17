@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumé Ceramics | Artisan stoneware studio, Provence</title>
+<meta name="description" content="Lumé ceramics studio in Provence: handmade bowls, mugs and vases, custom glaze orders, and small pottery-wheel classes.">
+<meta name="theme-color" content="#f4ede4">
+<meta property="og:title" content="Lumé Ceramics | Stoneware you glaze yourself">
+<meta property="og:description" content="Handmade stoneware, custom glazes and pottery-wheel classes in Provence.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Lumé Ceramics (portfolio demo)","description":"Shopino Studio website design demo; not a real workshop.","address":{"@type":"PostalAddress","addressLocality":"Apt, Provence","addressCountry":"FR"},"url":"https://mmhby6698-dot.github.io/shopino-en/demos/lume/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip">Shopino Studio portfolio demo · orders, bookings and payments on this site are not real</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="Lumé, home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32c0 12-7 22-16 22S8 30 8 18z" fill="#b5653a"/><path d="M8 18h32c0 3-.4 5-1 7-3-2-5 2-8 0s-5 3-8 1-5 2-8 0c-2 1-4 0-6-1-.6-2-1-4-1-7z" fill="#1e8c8c"/><ellipse cx="24" cy="18" rx="16" ry="4" fill="#1c1a19"/></svg>
+    <span>Lumé</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#pieces">Pieces</a>
+    <a href="#glaze">Glaze builder</a>
+    <a href="#classes">Wheel class</a>
+    <a href="#visit">Studio</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-txt">
+    <p class="kick"><span>Stoneware &amp; ceramics studio</span><span>Apt, Provence</span></p>
+    <h1>Clay from the hills,<br>color chosen by <em>you</em>.</h1>
+    <p class="lead">Every piece is thrown on the wheel, fired twice, and finished in a glaze you pick. No two bowls come out the same — and they shouldn’t.</p>
+    <div class="btns">
+      <a class="btn fill" href="#glaze">Build your glaze</a>
+      <a class="btn line" href="#classes">Pottery wheel class</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Glaze firing</dt><dd>1050°C</dd></div>
+      <div><dt>Ready in</dt><dd>18 days</dd></div>
+      <div><dt>This month’s piece</dt><dd>No. 047</dd></div>
+    </dl>
+  </div>
+  <figure class="hero-pic">
+    <picture><source media="(max-width:760px)" srcset="img/hero-sm.webp"><img src="img/hero.webp" width="1067" height="1067" alt="Small ceramic bowls with turquoise glaze and flower motifs, top view" fetchpriority="high"></picture>
+    <figcaption><span class="seal" aria-hidden="true">Lumé<br>47</span>Turquoise bowls, second firing in November.</figcaption>
+  </figure>
+</div></section>
+
+<section class="pieces" id="pieces">
+  <div class="wrap pieces-h">
+    <h2>Ready pieces</h2>
+    <p>From the studio shelf — one of each. Once it’s gone, that exact piece never returns.</p>
+    <div class="arrows"><button type="button" class="arr" data-d="-1" aria-label="Previous pieces">←</button><button type="button" class="arr" data-d="1" aria-label="Next pieces">→</button></div>
+  </div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="Pieces list, horizontal"></ul>
+</section>
+
+<section class="glaze" id="glaze"><div class="wrap glaze-grid">
+  <div class="g-form">
+    <h2>Glaze builder</h2>
+    <p>Pick form, size and glaze. We build from your choices and deliver in eighteen days.</p>
+    <fieldset><legend>Form</legend><div class="opts" id="forms"></div></fieldset>
+    <fieldset><legend>Size</legend><div class="opts" id="sizes"></div></fieldset>
+    <fieldset><legend>Outer glaze</legend><div class="sw" id="glazes"></div></fieldset>
+    <fieldset><legend>Interior</legend><div class="opts" id="inners"></div></fieldset>
+    <label class="chk"><input type="checkbox" id="initials"> Stamp two initials under the piece (+€12)</label>
+  </div>
+  <div class="g-out">
+    <div class="stage" aria-hidden="true"><svg id="pieceSvg" viewBox="0 0 300 260"></svg></div>
+    <p class="g-name" id="gName" aria-live="polite"></p>
+    <p class="g-note" id="gNote"></p>
+    <ol class="kiln" aria-label="Making steps">
+      <li><b>Day 1</b>Thrown on the wheel</li>
+      <li><b>Day 7</b>Bisque fire, 900°</li>
+      <li><b>Day 12</b>Hand-glazed</li>
+      <li><b>Day 16</b>Glaze fire, 1050°</li>
+      <li><b id="gReady">Day 18</b>Ready</li>
+    </ol>
+    <p class="g-price"><span>Price</span><b id="gPrice">—</b></p>
+    <a class="btn fill wide" id="gWa" href="#" target="_blank" rel="noopener">Place order on WhatsApp (demo)</a>
+    <p class="fine">Glazes are lead-free and food-safe. Final color after firing differs slightly from the preview — that is part of handmade work.</p>
+  </div>
+</div></section>
+
+<section class="studio">
+  <img src="img/studio.webp" width="1350" height="900" loading="lazy" alt="Ceramics studio with shelves of raw white ware and tall windows">
+  <div class="wrap studio-txt">
+    <h2>The studio was once a grain loft</h2>
+    <p>We converted a family loft in 2017: three wheels, one electric kiln and a gas kiln for turquoise glazes. Clay comes from nearby hills and we wedge it ourselves.</p>
+    <p class="hand">Every piece gets a studio stamp and a number on the foot — by hand, never by machine.</p>
+  </div>
+</section>
+
+<section class="classes" id="classes"><div class="wrap">
+  <header class="cl-h">
+    <h2>Pottery wheel class</h2>
+    <p>Three-hour class, max six people. Clay, tools, apron and firing of two pieces you make are included. Pieces are ready three weeks later.</p>
+  </header>
+  <div class="cl-grid">
+    <table class="cl-table">
+      <caption class="vh">Upcoming sessions</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Level</th><th scope="col">Seats</th><th scope="col"><span class="vh">Book</span></th></tr></thead>
+      <tbody id="clBody"></tbody>
+    </table>
+    <aside class="cl-box">
+      <h3>Your booking</h3>
+      <p id="clPick">No session selected yet.</p>
+      <label class="ppl">Guests
+        <span class="step"><button type="button" id="pPlus" aria-label="Add one guest">+</button><output id="pN">1</output><button type="button" id="pMinus" aria-label="Remove one guest">−</button></span>
+      </label>
+      <p class="g-price"><span>Total</span><b id="clPrice">—</b></p>
+      <a class="btn fill wide" id="clWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Book on WhatsApp (demo)</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap visit-grid">
+  <img src="img/stack.webp" width="900" height="900" loading="lazy" alt="Stacks of brown ceramic bowls and plates">
+  <div>
+    <h2>Visit the studio</h2>
+    <p>Apt, Rue des Potiers, Cour du Four <small>(demo address)</small></p>
+    <ul class="hrs">
+      <li><span>Mon–Sat</span><span>9:00–19:00</span></li>
+      <li><span>Sunday</span><span>Classes only</span></li>
+      <li><span>Shipping</span><span>Triple-packed, insured post</span></li>
+    </ul>
+    <p>Phone: <a href="tel:+33490000000">+33 4 90 00 00 00</a> · Instagram: <span>@lume.demo</span></p>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><b>Lumé</b> is a fictional studio; this site is a design demo by <a href="https://mmhby6698-dot.github.io/shopino-web/en/">Shopino Studio</a>. Orders, bookings and payments are not real; contact details are illustrative.</p>
+  <p class="cred">Photos from Pexels; list in <a href="PHOTO-CREDITS.txt">PHOTO-CREDITS.txt</a></p>
+</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

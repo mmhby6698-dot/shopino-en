@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trailfold | Highland pastoral trail expeditions — demo</title>
+<meta name="description" content="Portfolio demo: highland pastoral expeditions with interactive seasons, a live drove-route map, ambient sound and a trip matcher. Demo only — not a real operator.">
+<meta name="theme-color" content="#151a33">
+<meta property="og:title" content="Trailfold — demo">
+<meta property="og:description" content="Don't just travel — live another way of moving.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note">Demo sample — operator, routes, dates and contact details on this page are fictional</div>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Trailfold, back to top"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 24 13 6l7 9 5-6 13 15Z" fill="currentColor"/></svg><b>Trailfold</b></a>
+  <button class="sound" id="sound" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> Mountain ambience</button>
+  <nav aria-label="Primary"><a href="#route">Drove route</a><a href="#night">Camp night</a><a href="#quiz">My trail</a><a href="#ethic">Hosts</a><a class="cta" href="#dates">Dates</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="pin">
+    <svg class="land" id="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="hero-copy">
+      <p class="season-tag" id="seasonTag" aria-live="polite">Spring · ascent to summer pasture</p>
+      <h1 id="h1">Don't just travel;<br><em>live another way</em> of moving.</h1>
+      <div class="chapters" id="chapters">
+        <p class="on">Misty morning. The herd moves before sunrise — and we follow.</p>
+        <p>High pasture. Canvas tents by a spring, fresh milk and flatbread.</p>
+        <p>Autumn. The drove turns back — down the passes toward winter valley.</p>
+        <p>Winter in the valley. Stories by the fire until spring returns.</p>
+      </div>
+      <div class="hero-cta"><a class="btn" href="#route">See the drove route</a><a class="link" href="#quiz">Which trail fits me?</a></div>
+    </div>
+    <ol class="season-dots" aria-hidden="true"><li class="on">Spring</li><li>Summer</li><li>Autumn</li><li>Winter</li></ol>
+  </div>
+</section>
+
+<section class="route" id="route" aria-labelledby="r-h">
+  <div class="sec-head"><p class="kicker">01 · Live map</p><h2 id="r-h">The drove, stage by stage</h2><p>Pick a season and hit “Set off”. Each stage is a day on the trail.</p></div>
+  <div class="route-grid">
+    <div class="map-card">
+      <div class="seasons" role="radiogroup" aria-label="Season">
+        <button role="radio" aria-checked="true" data-s="0">Spring</button><button role="radio" aria-checked="false" data-s="1">Summer</button><button role="radio" aria-checked="false" data-s="2">Autumn</button><button role="radio" aria-checked="false" data-s="3">Winter</button>
+      </div>
+      <svg id="map" viewBox="0 0 800 540" role="img" aria-labelledby="mapDesc"><desc id="mapDesc">Hand-drawn schematic of a fictional drove from winter valley to highland summer pasture</desc></svg>
+      <div class="map-ctl"><button class="btn" id="play" type="button">▶ Set off</button><span class="dir" id="dir" aria-live="polite"></span></div>
+      <svg id="elev" viewBox="0 0 800 130" role="img" aria-label="Elevation profile of the route"></svg>
+    </div>
+    <div class="stops">
+      <ol id="stopList" aria-label="Route stages"></ol>
+      <article class="stop-card" id="stopCard" aria-live="polite"></article>
+    </div>
+  </div>
+  <p class="note">Stages and elevations are illustrative. On a real trip, the host family and the weather set the timing and path.</p>
+</section>
+
+<section class="night" id="night" aria-labelledby="n-h">
+  <div class="sec-head"><p class="kicker">02 · Camp night</p><h2 id="n-h">Night under canvas</h2><p>Drag the panorama; circle the fire.</p></div>
+  <div class="pano" id="pano" tabindex="0" role="img" aria-label="Panoramic night view of a highland camp; drag or use arrow keys to look around">
+    <svg id="panoSvg" viewBox="0 0 2400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <canvas id="fire" aria-hidden="true"></canvas>
+  </div>
+  <ul class="night-list">
+    <li><b>Shared supper</b><span>Dinner with the host family — whatever they are eating that night.</span></li>
+    <li><b>Stories &amp; music</b><span>Only if the hosts want; we don't stage a show.</span></li>
+    <li><b>Dark skies</b><span>No city glow — bring a warm sleeping bag.</span></li>
+  </ul>
+</section>
+
+<section class="quiz" id="quiz" aria-labelledby="q-h">
+  <div class="sec-head"><p class="kicker">03 · My trail</p><h2 id="q-h">Which trip is yours?</h2><p>Three honest questions. We won't push a hard trek on someone who isn't ready.</p></div>
+  <form class="q-form" id="qForm">
+    <fieldset><legend>How many days do you have?</legend>
+      <label><input type="radio" name="d" value="0" checked><span>2–3 days</span></label><label><input type="radio" name="d" value="1"><span>5–6 days</span></label><label><input type="radio" name="d" value="2"><span>8 days or more</span></label></fieldset>
+    <fieldset><legend>How far can you walk in a day?</legend>
+      <label><input type="radio" name="f" value="0" checked><span>Under 2 hours</span></label><label><input type="radio" name="f" value="1"><span>3–4 hours</span></label><label><input type="radio" name="f" value="2"><span>6 hours with a pack</span></label></fieldset>
+    <fieldset><legend>Where will you sleep?</legend>
+      <label><input type="radio" name="s" value="0" checked><span>Mountain guesthouse</span></label><label><input type="radio" name="s" value="1"><span>Tent beside the camp</span></label><label><input type="radio" name="s" value="2"><span>Either is fine</span></label></fieldset>
+  </form>
+  <article class="q-res" id="qRes" aria-live="polite"></article>
+</section>
+
+<section class="ethic" id="ethic" aria-labelledby="e-h">
+  <div class="sec-head"><p class="kicker">04 · Hosts</p><h2 id="e-h">Guests, not spectators</h2></div>
+  <ol class="rules">
+    <li><b>Host share is transparent.</b><span>In this demo: <mark>40%</mark> of each guest fee goes directly to the host family <small>(illustrative figure)</small>.</span></li>
+    <li><b>Small groups.</b><span>Max 6 people — the herd and route shouldn't slow for us.</span></li>
+    <li><b>Photos with permission.</b><span>We don't photograph people — especially women and children — without clear consent.</span></li>
+    <li><b>Pack it out.</b><span>Everything we bring returns with us.</span></li>
+    <li><b>The herd sets the plan.</b><span>If weather or the family needs change, the schedule changes too.</span></li>
+  </ol>
+</section>
+
+<section class="dates" id="dates" aria-labelledby="d-h">
+  <div class="sec-head"><p class="kicker">05 · Dates</p><h2 id="d-h">Upcoming drives</h2><p>All dates, capacities and prices are <b>fictional</b>.</p></div>
+  <div class="cards" id="cards"></div>
+</section>
+</main>
+
+<dialog id="book" aria-labelledby="b-h">
+  <form method="dialog" class="book-form" id="bookForm">
+    <h3 id="b-h">Demo booking request</h3>
+    <p id="bTrip" class="note"></p>
+    <label>Name<input name="n" required autocomplete="name"></label>
+    <label>Party size<select name="c"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <p class="note">This form is illustrative; nothing is sent or stored.</p>
+    <div class="row"><button class="btn" value="ok">Submit demo</button><button class="btn ghost" value="cancel" formnovalidate>Close</button></div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  <div><b>Trailfold</b> — web design portfolio demo · fictional operator</div>
+  <div class="ltr">+33 1 00 00 00 00 · hello@trailfold.demo</div>
+  <div><a href="https://mmhby6698-dot.github.io/shopino-web/en/">Designed by Shopino Studio</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

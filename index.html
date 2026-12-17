@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amin Mohebbi — Web Design &amp; Interactive Front-End Studio</title>
-<meta name="description" content="Shopino Studio — English portfolio of interactive web design demos by Amin Mohebbi: brand identity, product sites, academies and artisan workshops.">
+<meta name="description" content="Shopino Studio — Interactive web design portfolio by Amin Mohebbi: brand identity, product sites, learning platforms and artisan workshops.">
 <meta name="theme-color" content="#0f1218">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f1218; --panel:#171b24; --ink:#eef1f6; --mut:#9aa3b5; --line:rgba(238,241,246,.1);
@@ -17,7 +17,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 .wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
@@ -37,17 +37,13 @@ img{display:block;max-width:100%;height:auto}
 .hero::after{content:"";position:absolute;inset:auto auto -30% -15%;width:50vw;height:50vw;background:radial-gradient(circle at center,rgba(124,240,194,.18),transparent 65%);pointer-events:none}
 .kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:1.1rem}
 .kicker i{width:28px;height:1px;background:var(--a);display:inline-block}
-.hero h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;max-width:14ch;margin-bottom:1.1rem}
-.hero h1 em{font-style:italic;color:var(--c)}
+.hero h1{font:800 clamp(2.35rem,5.4vw,4rem)/1.08 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.035em;max-width:16ch;margin-bottom:1.15rem}
+.hero h1 em{font-style:normal;color:var(--a)}
 .lead{max-width:42rem;color:var(--mut);font-size:1.08rem;margin-bottom:1.8rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.stats div{padding:.2rem 0}
-.stats b{display:block;font:400 1.8rem/1 "Instrument Serif",Georgia,serif;margin-bottom:.25rem}
-.stats span{color:var(--mut);font-size:.88rem}
 .sec{padding:4.5rem 0}
 .sec-h{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
-.sec-h h2{font:400 clamp(1.8rem,3.5vw,2.6rem)/1.1 "Instrument Serif",Georgia,serif}
+.sec-h h2{font:700 clamp(1.7rem,3.2vw,2.35rem)/1.15 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.03em}
 .sec-h p{color:var(--mut);max-width:32rem}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.1rem}
 .card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:100%;transition:transform .25s ease, border-color .25s ease}
@@ -57,7 +53,7 @@ img{display:block;max-width:100%;height:auto}
 .card .body{padding:1.2rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}
 .tags span{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.28rem .6rem}
-.card h3{font:400 1.55rem/1.15 "Instrument Serif",Georgia,serif}
+.card h3{font:700 1.3rem/1.25 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.02em}
 .card p{color:var(--mut);font-size:.95rem;flex:1}
 .card .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.4rem}
 .card .row a{font-weight:700;color:var(--a)}
@@ -66,14 +62,13 @@ img{display:block;max-width:100%;height:auto}
 .cap b{display:block;font-size:1.05rem;margin-bottom:.45rem}
 .cap p{color:var(--mut);font-size:.92rem}
 .contact{background:radial-gradient(circle at 20% 0%,rgba(139,124,255,.22),transparent 45%),radial-gradient(circle at 90% 80%,rgba(124,240,194,.16),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(1.6rem,4vw,2.6rem)}
-.contact h2{font:400 clamp(1.8rem,3.5vw,2.5rem)/1.1 "Instrument Serif",Georgia,serif;margin-bottom:.7rem}
+.contact h2{font:700 clamp(1.7rem,3.2vw,2.35rem)/1.15 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:.7rem}
 .contact p{color:var(--mut);max-width:36rem;margin-bottom:1.3rem}
 .foot{padding:2.5rem 0 2.2rem;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
 .foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media (max-width:860px){
   .card{grid-column:span 12}
   .caps{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr;gap:.7rem}
   .top nav{display:none}
 }
 </style>
@@ -97,14 +92,12 @@ img{display:block;max-width:100%;height:auto}
     <div class="wrap">
       <p class="kicker"><i></i> Amin Mohebbi · Web design</p>
       <h1>Interactive sites that feel <em>hand-built</em>, not templated.</h1>
-      <p class="lead">English portfolio of Shopino Studio — product sites, brand systems, learning platforms and artisan brands with real front-end craft: maps, configurators, sound, quizzes and motion.</p>
+      <p class="lead">Selected work by Shopino Studio — product sites, brand systems, learning platforms and artisan brands built with custom front-end craft: maps, configurators, audio, quizzes and motion.</p>
       <div class="cta">
         <a class="btn btn-a" href="#work">View selected work</a>
         <a class="btn btn-g" href="mailto:piroozbashid6@gmail.com">piroozbashid6@gmail.com</a>
       </div>
-      <div class="stats" aria-label="Highlights">
-        <div><b>5</b><span>English demo projects</span></div>
-        <div><b>100%</b><span>Custom front-end</span></div>
+    <div><b>100%</b><span>Custom front-end</span></div>
         <div><b>LTR</b><span>International-ready</span></div>
       </div>
     </div>
@@ -114,7 +107,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="wrap">
       <div class="sec-h">
         <h2>Selected work</h2>
-        <p>Five converted demos — each keeps its original interaction model, palette and layout language.</p>
+        <p>Five live projects — each built around its own interaction model, visual identity and layout system.</p>
       </div>
       <div class="grid">
         <article class="card">
@@ -184,10 +177,9 @@ img{display:block;max-width:100%;height:auto}
     <div class="wrap">
       <div class="contact">
         <h2>Let’s build the next one.</h2>
-        <p>Available for website design, interactive front-end and brand-led product sites for international clients.</p>
+        <p>Available for website design, interactive front-end development and brand-led product sites.</p>
         <div class="cta">
           <a class="btn btn-a" href="mailto:piroozbashid6@gmail.com">piroozbashid6@gmail.com</a>
-          <a class="btn btn-g" href="https://mmhby6698-dot.github.io/shopino-web/en/" target="_blank" rel="noopener">Main Shopino site</a>
         </div>
       </div>
     </div>
@@ -197,7 +189,7 @@ img{display:block;max-width:100%;height:auto}
 <footer class="foot">
   <div class="wrap">
     <div>© 2026 Amin Mohebbi · Shopino Studio</div>
-    <div>English portfolio demos · fictional businesses</div>
+    <div>Selected concept &amp; demo projects</div>
   </div>
 </footer>
 </body>

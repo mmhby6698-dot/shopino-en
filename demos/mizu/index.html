@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizu Tea &amp; Pantry — Single-Cultivar Uji Matcha &amp; Kyoto Provisions</title>
+<meta name="description" content="Stone-milled first-harvest ceremonial matcha, roasted hojicha, handcrafted teaware, and small-batch Japanese pantry provisions.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F2E9;
+  --washi: #ECE5D6;
+  --card: #FBF9F4;
+  --ink: #1A1917;
+  --muted: #646057;
+  --matcha: #2D4F38;
+  --matcha-bright: #3F6D4D;
+  --hojicha: #8C6A4A;
+  --line: rgba(26, 25, 23, 0.12);
+  --line-strong: rgba(26, 25, 23, 0.24);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1240px, calc(100% - 2.5rem)); margin-inline: auto; }
+
+.ticker {
+  background: var(--ink);
+  color: #EAE4D7;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 9px 16px;
+}
+.ticker b { color: #9ED1AC; font-weight: 500; }
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 242, 233, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.brand small {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--matcha);
+}
+.nav { display: flex; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.back-link { font-size: 12px; color: var(--muted); }
+.back-link:hover { color: var(--ink); }
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--matcha);
+  color: #F6F2E9;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .2s;
+}
+.cart-btn:hover { background: var(--matcha-bright); }
+.cart-pill {
+  background: #F6F2E9;
+  color: var(--matcha);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+/* Asymmetric Hero */
+.hero { padding: 48px 0 68px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 56px 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.vertical-meta {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 0;
+}
+.lot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--washi);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--matcha);
+  width: fit-content;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 14px 0 18px;
+}
+.hero h1 em { font-style: italic; color: var(--matcha); }
+.hero-lead { color: var(--muted); font-size: 15.5px; max-width: 44ch; }
+
+/* Featured Hero Subscribe Box */
+.sub-card {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 20px;
+}
+.sub-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.sub-card-top strong { font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.sub-card-top span { font-family: var(--mono); font-size: 11px; color: var(--hojicha); }
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--washi);
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.mode-btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all .2s;
+  text-align: center;
+}
+.mode-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.mode-btn small { display: block; font-family: var(--mono); font-size: 10px; color: var(--matcha); font-weight: 500; }
+.sub-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.hero-price { font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--ink); }
+.hero-price s { font-size: 14px; color: var(--muted); margin-right: 6px; }
+.btn-matcha {
+  background: var(--matcha);
+  color: #F6F2E9;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+}
+.btn-matcha:hover { background: var(--matcha-bright); transform: translateY(-1px); }
+.btn-soft {
+  border: 1px solid var(--line-strong);
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .2s;
+}
+.btn-soft:hover { border-color: var(--ink); }
+
+.hero-media {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--washi);
+  position: relative;
+  min-height: 460px;
+}
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(251, 249, 244, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.hero-caption span { font-family: var(--mono); font-size: 10.5px; color: var(--matcha); }
+
+/* Brewing Ratio Strip */
+.ratio-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--washi);
+  padding: 24px 0;
+}
+.ratio-grid {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.ratio-title { font-family: var(--serif); font-size: 21px; font-style: italic; }
+.ratio-cell { border-left: 1px solid var(--line); padding-left: 18px; }
+.ratio-cell strong { display: block; font-family: var(--mono); font-size: 18px; color: var(--matcha); }
+.ratio-cell span { font-size: 12px; color: var(--muted); }
+
+/* Sections */
+.section { padding: 80px 0; }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.sec-head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.08;
+}
+.sec-head p { color: var(--muted); max-width: 44ch; font-size: 14px; }
+
+.controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all .18s;
+}
+.tab.active { background: var(--ink); border-color: var(--ink); color: #F6F2E9; }
+
+.global-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--washi);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.global-toggle button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.global-toggle button.active { background: var(--matcha); color: #F6F2E9; }
+
+/* Asymmetric Product Grid */
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(26,25,23,0.08); }
+.card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--washi);
+  overflow: hidden;
+  cursor: pointer;
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.card:hover .card-media img { transform: scale(1.04); }
+.card-lot {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(251, 249, 244, 0.92);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--matcha);
+}
+.card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.card-title { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.15; }
+.card-price { font-family: var(--mono); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.card-price s { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.notes-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px; }
+.note-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--washi);
+  color: var(--muted);
+}
+.card-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+.card-foot { display: flex; gap: 8px; }
+.card-foot .btn-matcha { flex: 1; padding: 10px 12px; font-size: 12.5px; }
+.card-foot .btn-soft { padding: 10px 12px; font-size: 12.5px; }
+
+/* Curated Bundles & Tasting Sets */
+.bundles-sec {
+  background: var(--washi);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 84px 0;
+}
+.bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.bundle {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.bundle-img { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
+.bundle-img img { width: 100%; height: 100%; object-fit: cover; }
+.save-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--matcha);
+  color: #F6F2E9;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.bundle-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.bundle-body h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+.bundle-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex: 1; }
+.bundle-items { font-family: var(--mono); font-size: 11px; color: var(--hojicha); margin-bottom: 18px; line-height: 1.6; }
+.bundle-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bundle-price { font-family: var(--mono); font-size: 18px; font-weight: 500; }
+.bundle-price s { font-size: 13px; color: var(--muted); margin-right: 6px; }
+
+/* Footer */
+.footer { padding: 44px 0 36px; font-size: 13px; color: var(--muted); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+/* Modal & Cart Drawer */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 19, 17, 0.56);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s;
+}
+.overlay.open { opacity: 1; pointer-events: auto; }
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  width: min(820px, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 18px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .22s;
+}
+.modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.modal-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; }
+.modal-media { background: var(--washi); }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; }
+.modal-body { padding: 28px; position: relative; }
+.x-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 18px;
+}
+.acc { border-top: 1px solid var(--line); margin-top: 18px; }
+.acc details { border-bottom: 1px solid var(--line); padding: 11px 0; }
+.acc summary { font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.acc summary::after { content: "+"; font-family: var(--mono); }
+.acc details[open] summary::after { content: "−"; }
+.acc p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background: var(--card);
+  z-index: 100;
+  transform: translateX(100%);
+  transition: transform .28s cubic-bezier(.22,1,.36,1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 44px rgba(0,0,0,0.16);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head { padding: 20px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { font-family: var(--serif); font-size: 25px; font-weight: 500; }
+.ship-bar { padding: 13px 22px; background: var(--washi); border-bottom: 1px solid var(--line); font-size: 12px; }
+.ship-track { height: 5px; background: rgba(45,79,56,0.15); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+.ship-fill { height: 100%; background: var(--matcha); border-radius: 999px; transition: width .3s; }
+.drawer-list { flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 15px; }
+.c-item { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.c-item img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; }
+.c-title { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+.c-meta { font-family: var(--mono); font-size: 10.5px; color: var(--matcha); margin: 4px 0 8px; }
+.c-row { display: flex; justify-content: space-between; align-items: center; }
+.qty { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; }
+.qty button { width: 27px; height: 26px; }
+.qty span { min-width: 22px; text-align: center; font-family: var(--mono); font-size: 12px; line-height: 26px; }
+.rem-btn { font-size: 11px; color: var(--muted); text-decoration: underline; }
+.drawer-foot { padding: 18px 22px 24px; border-top: 1px solid var(--line); background: var(--bg); }
+.sub-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.savings-line { font-family: var(--mono); font-size: 11px; color: var(--matcha); margin-bottom: 12px; }
+.demo-note { margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(45,79,56,0.09); color: var(--matcha); font-size: 11.5px; text-align: center; }
+
+@media (max-width: 980px) {
+  .hero-grid, .modal-grid { grid-template-columns: 1fr; }
+  .vertical-meta { display: none; }
+  .ratio-grid { grid-template-columns: repeat(2, 1fr); }
+  .ratio-title { grid-column: span 2; }
+  .prod-grid, .bundle-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 1.75rem); }
+  .nav, .back-link { display: none; }
+  .prod-grid, .bundle-grid, .ratio-grid { grid-template-columns: 1fr; }
+  .ratio-title { grid-column: span 1; }
+  .ratio-cell { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 12px; }
+  .section, .bundles-sec { padding: 54px 0; }
+}
+</style>
+</head>
+<body>
+<div class="ticker">SPRING FIRST HARVEST · <b>UJI &amp; KYOTO SINGLE-CULTIVAR LOTS</b> · FREE SHIPPING OVER $60</div>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#">Mizu <small>Tea &amp; Pantry</small></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#provisions">Provisions</a>
+      <a href="#bundles">Tasting Sets</a>
+      <a href="#ratio">Brewing Guide</a>
+    </nav>
+    <div class="header-right">
+      <a class="back-link" href="../../">← Portfolio</a>
+      <button class="cart-btn" id="openCartBtn" type="button">Cart <span class="cart-pill" id="cartCount">1</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="vertical-meta">
+        <span>UJI · KYOTO PREFECTURE</span>
+        <span>LOT UJI-SAMIDORI-26</span>
+      </div>
+
+      <div class="hero-copy">
+        <div>
+          <span class="lot-pill">First-Flush Harvest · Stone-Milled to Order</span>
+          <h1>Vivid Uji matcha &amp; quiet <em>Kyoto</em> pantry staples.</h1>
+          <p class="hero-lead">Shaded for 28 days before hand-picking and granite-milled in small runs. Direct from family gardens in Uji alongside yuzu oils, roasted hojicha, and stoneware.</p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <strong>Samidori Ceremonial Matcha · 30g Tin</strong>
+            <span>Umami · Sweet Pea · Creamy</span>
+          </div>
+          <div class="mode-switch" id="heroModeSwitch">
+            <button type="button" class="mode-btn" data-hmode="once">One-Time Purchase<small>Standard $38</small></button>
+            <button type="button" class="mode-btn active" data-hmode="sub">Subscribe &amp; Save<small>Monthly · Save 15%</small></button>
+          </div>
+          <div class="sub-card-foot">
+            <div class="hero-price" id="heroPrice"><s>$38</s>$32</div>
+            <button class="btn-matcha" id="heroAddBtn" type="button">Add Subscription Tin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="img/hero.jpg" width="864" height="1152" alt="Whisked ceremonial jade matcha in dark stoneware chawan bowl with bamboo chasen whisk" fetchpriority="high">
+        <div class="hero-caption">
+          <strong>Usucha Preparation</strong>
+          <span>SHADED 28 DAYS · GRANITE MILLED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ratio-strip" id="ratio">
+    <div class="wrap ratio-grid">
+      <div class="ratio-title">Daily Usucha Ratio</div>
+      <div class="ratio-cell"><strong>2.0 g</strong><span>Sifted ceremonial matcha</span></div>
+      <div class="ratio-cell"><strong>70 ml</strong><span>Soft filtered water</span></div>
+      <div class="ratio-cell"><strong>78 °C</strong><span>Never boiling water</span></div>
+      <div class="ratio-cell"><strong>15 sec</strong><span>Brisk W-motion whisk</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="provisions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="lot-pill" style="margin-bottom:12px;">Kyoto &amp; Uji Larder</span>
+          <h2>Seasonal Provisions</h2>
+        </div>
+        <p>Toggle between One-Time and Monthly Subscribe &amp; Save (15% off) across all teas and pantry staples.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="tabs" role="tablist" aria-label="Filter provisions">
+          <button class="tab active" data-cat="all" type="button">All Provisions</button>
+          <button class="tab" data-cat="matcha" type="button">Ceremonial Matcha</button>
+          <button class="tab" data-cat="roasted" type="button">Roasted Tea</button>
+          <button class="tab" data-cat="teaware" type="button">Teaware</button>
+          <button class="tab" data-cat="pantry" type="button">Pantry</button>
+        </div>
+
+        <div class="global-toggle" id="globalMode">
+          <button type="button" data-gmode="once">One-Time</button>
+          <button type="button" class="active" data-gmode="sub">Subscribe &amp; Save 15%</button>
+        </div>
+      </div>
+
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <section class="bundles-sec" id="bundles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="lot-pill" style="background:var(--card);margin-bottom:12px;">Curated Gift &amp; Ritual Sets</span>
+          <h2>Tasting Sets &amp; Bundles</h2>
+        </div>
+        <p>Thoughtfully paired sets packed in reusable Paulownia wood or linen gift wraps.</p>
+      </div>
+
+      <div class="bundle-grid">
+        <article class="bundle">
+          <div class="bundle-img">
+            <img src="img/whisk.jpg" width="1000" height="1000" alt="Handcrafted stoneware chawan, bamboo chasen whisk and holder on hinoki tray" loading="lazy">
+            <span class="save-tag">SAVE $18</span>
+          </div>
+          <div class="bundle-body">
+            <h3>First-Harvest Ritual Set</h3>
+            <p>Everything needed to prepare velvety usucha matcha at home with zero guesswork.</p>
+            <div class="bundle-items">Includes: Samidori 30g Tin · Dark Clay Chawan · 80-Prong Bamboo Chasen · Whisk Stand</div>
+            <div class="bundle-foot">
+              <div class="bundle-price"><s>$116</s>$98</div>
+              <button class="btn-matcha" type="button" data-bundle="ritual-set">Add Set</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bundle">
+          <div class="bundle-img">
+            <img src="img/pantry.jpg" width="1000" height="750" alt="Yuzu citrus oil, black sesame paste, flaky sea salt and matcha tin on linen" loading="lazy">
+            <span class="save-tag">SAVE $12</span>
+          </div>
+          <div class="bundle-body">
+            <h3>Kyoto Pantry Trio</h3>
+            <p>Bright Kochi yuzu finishing oil, stone-ground black sesame paste, and mineral sea salt.</p>
+            <div class="bundle-items">Includes: Yuzu Oil 100ml · Black Sesame Paste 140g · Noto Flaky Sea Salt</div>
+            <div class="bundle-foot">
+              <div class="bundle-price"><s>$74</s>$62</div>
+              <button class="btn-matcha" type="button" data-bundle="pantry-trio">Add Trio</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bundle">
+          <div class="bundle-img">
+            <img src="img/hojicha.jpg" width="1000" height="1000" alt="Stoneware kyusu pouring roasted hojicha tea beside roasted tea leaves" loading="lazy">
+            <span class="save-tag">SAVE $10</span>
+          </div>
+          <div class="bundle-body">
+            <h3>Morning &amp; Dusk Tea Flight</h3>
+            <p>Vibrant ceremonial Uji matcha for morning focus paired with low-caffeine roasted hojicha for evenings.</p>
+            <div class="bundle-items">Includes: Samidori Ceremonial 30g · Dark-Roast Hojicha 80g · Bamboo Scoop</div>
+            <div class="bundle-foot">
+              <div class="bundle-price"><s>$68</s>$58</div>
+              <button class="btn-matcha" type="button" data-bundle="tea-flight">Add Flight</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div><strong style="font-family:var(--serif);font-size:20px;color:var(--ink);">Mizu Tea &amp; Pantry</strong> — Artisanal Japanese Provisions Concept Storefront</div>
+    <div>Interactive E-Commerce Demo by <a href="../../" style="color:var(--matcha);text-decoration:underline;">Shopino Studio</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="prodModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-grid">
+    <div class="modal-media"><img id="mImg" src="img/tin.jpg" alt=""></div>
+    <div class="modal-body">
+      <button class="x-btn" id="closeModalBtn" type="button" aria-label="Close product details">×</button>
+      <div id="mLot" style="font-family:var(--mono);font-size:10.5px;color:var(--matcha);margin-bottom:6px;"></div>
+      <h2 id="mTitle" style="font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.12;margin-bottom:8px;"></h2>
+      <div id="mPrice" style="font-family:var(--mono);font-size:18px;margin-bottom:12px;"></div>
+      <p id="mDesc" style="font-size:13.5px;color:var(--muted);margin-bottom:16px;"></p>
+      <div class="mode-switch" id="mModeSwitch">
+        <button type="button" class="mode-btn" data-mmode="once">One-Time</button>
+        <button type="button" class="mode-btn active" data-mmode="sub">Subscribe · -15%</button>
+      </div>
+      <button class="btn-matcha" id="mAddBtn" type="button" style="width:100%;">Add to Cart</button>
+      <div class="acc">
+        <details open>
+          <summary>Origin &amp; Cultivar Notes</summary>
+          <p id="mOrigin"></p>
+        </details>
+        <details>
+          <summary>Brewing &amp; Storage</summary>
+          <p id="mBrew"></p>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
+  <div class="drawer-head">
+    <h2>Your Cart</h2>
+    <button class="x-btn" id="closeCartBtn" type="button" style="position:static;" aria-label="Close cart">×</button>
+  </div>
+  <div class="ship-bar">
+    <div id="shipText">Add $28 more for free shipping.</div>
+    <div class="ship-track"><div class="ship-fill" id="shipFill" style="width:55%"></div></div>
+  </div>
+  <div class="drawer-list" id="cartList"></div>
+  <div class="drawer-foot">
+    <div class="sub-row"><span>Subtotal</span><strong id="cartSub" style="font-family:var(--mono);font-size:19px;">$0</strong></div>
+    <div class="savings-line" id="savingsLine"></div>
+    <button class="btn-matcha" id="checkoutBtn" type="button" style="width:100%;">Proceed to Checkout</button>
+    <div class="demo-note" id="demoNote">Demo Storefront — No real payment or subscription is charged.</div>
+  </div>
+</aside>
+
+<script>
+const CATALOG = [
+  {
+    id: "samidori-matcha",
+    lot: "UJI-SAMIDORI-26",
+    cat: "matcha",
+    name: "Samidori Ceremonial Matcha",
+    price: 38,
+    subEligible: true,
+    img: "img/tin.jpg",
+    notes: ["Umami", "Sweet Pea", "Zero Bitterness"],
+    desc: "Single-cultivar first-harvest Uji tencha stone-milled in small runs for daily usucha.",
+    origin: "Grown by a 4th-generation family farm along the Uji River, shaded 28 days under woven reed.",
+    brew: "Sift 2g into a warmed chawan, add 70ml water at 78°C, whisk briskly for 15 seconds. Store refrigerated once opened."
+  },
+  {
+    id: "okumidori-matcha",
+    lot: "UJI-OKUMIDORI-26",
+    cat: "matcha",
+    name: "Okumidori Reserve Matcha",
+    price: 46,
+    subEligible: true,
+    img: "img/hero.jpg",
+    notes: ["Creamy Pistachio", "Velvet", "Koicha Grade"],
+    desc: "Deep jade competition-grade lot suitable for both thick koicha and ceremonial usucha.",
+    origin: "Hand-harvested late May in Wazuka valley, Kyoto Prefecture.",
+    brew: "For koicha, knead 4g with 30ml water at 75°C slowly until glossy."
+  },
+  {
+    id: "dark-hojicha",
+    lot: "KYOTO-HOJI-14",
+    cat: "roasted",
+    name: "Charcoal-Roasted Hojicha",
+    price: 24,
+    subEligible: true,
+    img: "img/hojicha.jpg",
+    notes: ["Toasted Cacao", "Warm Cedar", "Low Caffeine"],
+    desc: "Slow-roasted bancha stems and leaves delivering a comforting nutty aroma for afternoon or evening.",
+    origin: "Small-batch drum-roasted in Kyoto using first-flush bancha stems.",
+    brew: "Steep 4g in 180ml water at 90°C for 45 seconds. Re-steep up to 3 times."
+  },
+  {
+    id: "chasen-set",
+    lot: "TAKAYAMA-CRAFT",
+    cat: "teaware",
+    name: "Dark Clay Chawan & Bamboo Whisk",
+    price: 78,
+    subEligible: false,
+    img: "img/whisk.jpg",
+    notes: ["80-Prong Bamboo", "Speckled Stoneware"],
+    desc: "Wheel-thrown Shigaraki-style matcha bowl paired with a carved golden bamboo chasen and stand.",
+    origin: "Bowl fired in Shiga; bamboo whisk hand-split by Takayama artisans in Nara.",
+    brew: "Rinse whisk in warm water before use to soften tines; air dry on ceramic holder."
+  },
+  {
+    id: "yuzu-oil",
+    lot: "KOCHI-YUZU-09",
+    cat: "pantry",
+    name: "Cold-Pressed Kochi Yuzu Oil",
+    price: 28,
+    subEligible: true,
+    img: "img/pantry.jpg",
+    notes: ["Bright Citrus", "Aromatic Peel", "Finishing Oil"],
+    desc: "Whole mountain-grown yuzu peel cold-pressed with neutral rice bran oil for noodles, fish, and greens.",
+    origin: "Harvested in Umaji village, Kochi Prefecture.",
+    brew: "Drizzle a few drops over steamed vegetables, soba, or grilled fish right before serving."
+  },
+  {
+    id: "sesame-paste",
+    lot: "KYOTO-GOMA-04",
+    cat: "pantry",
+    name: "Stone-Ground Black Sesame Paste",
+    price: 22,
+    subEligible: true,
+    img: "img/pantry.jpg",
+    notes: ["Rich Roasted", "Silky", "No Added Sugar"],
+    desc: "Slowly milled roasted black sesame seeds for lattes, toast, dressings, and wagashi.",
+    origin: "Stone-milled in Kyoto at low temperature to preserve natural sesame oils.",
+    brew: "Stir well before use. Whisk 1 teaspoon into warm oat milk for a black sesame latte."
+  }
+];
+
+const BUNDLES = {
+  "ritual-set": { id: "ritual-set", name: "First-Harvest Ritual Set", price: 98, orig: 116, img: "img/whisk.jpg" },
+  "pantry-trio": { id: "pantry-trio", name: "Kyoto Pantry Trio", price: 62, orig: 74, img: "img/pantry.jpg" },
+  "tea-flight": { id: "tea-flight", name: "Morning & Dusk Tea Flight", price: 58, orig: 68, img: "img/hojicha.jpg" }
+};
+
+let activeCat = "all";
+let globalMode = "sub";
+let heroMode = "sub";
+let modalItem = null;
+let modalMode = "sub";
+
+let cart = [
+  { id: "samidori-matcha", name: "Samidori Ceremonial Matcha", img: "img/tin.jpg", mode: "sub", unitPrice: 32, origPrice: 38, qty: 1 }
+];
+
+const prodGrid = document.getElementById("prodGrid");
+const overlay = document.getElementById("overlay");
+const prodModal = document.getElementById("prodModal");
+const cartDrawer = document.getElementById("cartDrawer");
+
+function discounted(price) { return Math.round(price * 0.85); }
+
+function renderCatalog() {
+  const list = CATALOG.filter(function(p) { return activeCat === "all" || p.cat === activeCat; });
+  prodGrid.innerHTML = list.map(function(p) {
+    const useSub = globalMode === "sub" && p.subEligible;
+    const displayPrice = useSub ? '<s>$' + p.price + '</s>$' + discounted(p.price) : '$' + p.price;
+    const btnLabel = useSub ? "Subscribe · $" + discounted(p.price) : "Add · $" + p.price;
+    return '<article class="card">' +
+      '<div class="card-media" data-open="' + p.id + '">' +
+        '<img src="' + p.img + '" width="1000" height="1000" alt="' + p.name + '" loading="lazy">' +
+        '<span class="card-lot">' + p.lot + '</span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-top"><h3 class="card-title">' + p.name + '</h3><span class="card-price">' + displayPrice + '</span></div>' +
+        '<div class="notes-row">' + p.notes.map(function(n) { return '<span class="note-chip">' + n + '</span>'; }).join("") + '</div>' +
+        '<p class="card-desc">' + p.desc + '</p>' +
+        '<div class="card-foot">' +
+          '<button class="btn-matcha" type="button" data-add="' + p.id + '">' + btnLabel + '</button>' +
+          '<button class="btn-soft" type="button" data-open="' + p.id + '">Notes</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+function openModal(id) {
+  const p = CATALOG.find(function(x) { return x.id === id; });
+  if (!p) return;
+  modalItem = p;
+  modalMode = (p.subEligible && globalMode === "sub") ? "sub" : "once";
+  document.getElementById("mImg").src = p.img;
+  document.getElementById("mImg").alt = p.name;
+  document.getElementById("mLot").textContent = p.lot;
+  document.getElementById("mTitle").textContent = p.name;
+  document.getElementById("mDesc").textContent = p.desc;
+  document.getElementById("mOrigin").textContent = p.origin;
+  document.getElementById("mBrew").textContent = p.brew;
+  document.getElementById("mModeSwitch").style.display = p.subEligible ? "grid" : "none";
+  updateModalPrice();
+  overlay.classList.add("open");
+  prodModal.classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+
+function updateModalPrice() {
+  const p = modalItem;
+  const isSub = p.subEligible && modalMode === "sub";
+  document.getElementById("mPrice").innerHTML = isSub
+    ? '<s style="color:var(--muted);margin-right:6px;">$' + p.price + '</s>$' + discounted(p.price) + ' <span style="font-size:12px;color:var(--matcha);">/ month</span>'
+    : '$' + p.price;
+  document.querySelectorAll("#mModeSwitch .mode-btn").forEach(function(b) {
+    b.classList.toggle("active", b.dataset.mmode === modalMode);
+  });
+}
+
+function addItemToCart(itemObj) {
+  const ex = cart.find(function(c) { return c.id === itemObj.id && c.mode === itemObj.mode; });
+  if (ex) ex.qty += 1;
+  else cart.push(itemObj);
+  renderCart();
+  openCart();
+}
+
+function addProduct(id, mode) {
+  const p = CATALOG.find(function(x) { return x.id === id; });
+  if (!p) return;
+  const finalMode = (p.subEligible && mode === "sub") ? "sub" : "once";
+  addItemToCart({
+    id: p.id,
+    name: p.name,
+    img: p.img,
+    mode: finalMode,
+    unitPrice: finalMode === "sub" ? discounted(p.price) : p.price,
+    origPrice: p.price,
+    qty: 1
+  });
+}
+
+function openCart() {
+  prodModal.classList.remove("open");
+  overlay.classList.add("open");
+  cartDrawer.classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+
+function closeAll() {
+  overlay.classList.remove("open");
+  prodModal.classList.remove("open");
+  cartDrawer.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+
+function renderCart() {
+  const count = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+  document.getElementById("cartCount").textContent = String(count);
+  let sub = 0;
+  let saved = 0;
+  const list = document.getElementById("cartList");
+  if (!cart.length) {
+    list.innerHTML = '<div style="text-align:center;padding:48px 14px;color:var(--muted);">Your pantry cart is empty.</div>';
+  } else {
+    list.innerHTML = cart.map(function(item, idx) {
+      sub += item.unitPrice * item.qty;
+      saved += (item.origPrice - item.unitPrice) * item.qty;
+      const modeText = item.mode === "sub" ? "Monthly Subscribe · -15%" : (item.mode === "bundle" ? "Curated Bundle" : "One-time purchase");
+      return '<div class="c-item">' +
+        '<img src="' + item.img + '" alt="' + item.name + '">' +
+        '<div>' +
+          '<div class="c-title">' + item.name + '</div>' +
+          '<div class="c-meta">' + modeText + ' · $' + item.unitPrice + '</div>' +
+          '<div class="c-row">' +
+            '<div class="qty">' +
+              '<button type="button" data-dec="' + idx + '">−</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" data-inc="' + idx + '">+</button>' +
+            '</div>' +
+            '<button class="rem-btn" type="button" data-rem="' + idx + '">Remove</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+  document.getElementById("cartSub").textContent = "$" + sub;
+  document.getElementById("savingsLine").textContent = saved > 0 ? "You are saving $" + saved + " with subscriptions & sets." : "";
+  const pct = Math.min(100, Math.round((sub / 60) * 100));
+  document.getElementById("shipFill").style.width = pct + "%";
+  const rem = Math.max(0, 60 - sub);
+  document.getElementById("shipText").textContent = rem > 0
+    ? "Add $" + rem + " more for free chilled express shipping."
+    : "You unlocked free chilled express shipping.";
+}
+
+document.getElementById("heroModeSwitch").addEventListener("click", function(e) {
+  const btn = e.target.closest("[data-hmode]");
+  if (!btn) return;
+  heroMode = btn.dataset.hmode;
+  document.querySelectorAll("#heroModeSwitch .mode-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.hmode === heroMode); });
+  if (heroMode === "sub") {
+    document.getElementById("heroPrice").innerHTML = "<s>$38</s>$32";
+    document.getElementById("heroAddBtn").textContent = "Add Subscription Tin";
+  } else {
+    document.getElementById("heroPrice").textContent = "$38";
+    document.getElementById("heroAddBtn").textContent = "Add One-Time Tin";
+  }
+});
+
+document.getElementById("heroAddBtn").addEventListener("click", function() {
+  addProduct("samidori-matcha", heroMode);
+});
+
+document.querySelectorAll(".tab").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".tab").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    renderCatalog();
+  });
+});
+
+document.getElementById("globalMode").addEventListener("click", function(e) {
+  const btn = e.target.closest("[data-gmode]");
+  if (!btn) return;
+  globalMode = btn.dataset.gmode;
+  document.querySelectorAll("#globalMode button").forEach(function(b) { b.classList.toggle("active", b.dataset.gmode === globalMode); });
+  renderCatalog();
+});
+
+prodGrid.addEventListener("click", function(e) {
+  const a = e.target.closest("[data-add]");
+  if (a) { addProduct(a.dataset.add, globalMode); return; }
+  const o = e.target.closest("[data-open]");
+  if (o) openModal(o.dataset.open);
+});
+
+document.querySelectorAll("[data-bundle]").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    const b = BUNDLES[btn.dataset.bundle];
+    if (!b) return;
+    addItemToCart({ id: b.id, name: b.name, img: b.img, mode: "bundle", unitPrice: b.price, origPrice: b.orig, qty: 1 });
+  });
+});
+
+document.getElementById("mModeSwitch").addEventListener("click", function(e) {
+  const b = e.target.closest("[data-mmode]");
+  if (!b) return;
+  modalMode = b.dataset.mmode;
+  updateModalPrice();
+});
+
+document.getElementById("mAddBtn").addEventListener("click", function() {
+  if (modalItem) addProduct(modalItem.id, modalMode);
+});
+
+document.getElementById("cartList").addEventListener("click", function(e) {
+  const inc = e.target.closest("[data-inc]");
+  const dec = e.target.closest("[data-dec]");
+  const rem = e.target.closest("[data-rem]");
+  if (inc) { cart[Number(inc.dataset.inc)].qty += 1; renderCart(); }
+  else if (dec) {
+    const i = Number(dec.dataset.dec);
+    cart[i].qty -= 1;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  } else if (rem) { cart.splice(Number(rem.dataset.rem), 1); renderCart(); }
+});
+
+document.getElementById("openCartBtn").addEventListener("click", openCart);
+document.getElementById("closeCartBtn").addEventListener("click", closeAll);
+document.getElementById("closeModalBtn").addEventListener("click", closeAll);
+overlay.addEventListener("click", closeAll);
+document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeAll(); });
+document.getElementById("checkoutBtn").addEventListener("click", function() {
+  document.getElementById("demoNote").textContent = "Portfolio demo by Shopino Studio — checkout is disabled and no payment is processed.";
+});
+
+renderCatalog();
+renderCart();
+</script>
+</body>
+</html>

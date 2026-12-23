@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klangwerk Studio — Precision Reference Audio &amp; Desk Hardware</title>
+<meta name="description" content="CNC-milled reference studio monitors, balanced desktop DACs, and modular desk instruments engineered in Zürich.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #111214;
+  --panel: #181A1F;
+  --panel-2: #20232A;
+  --ink: #ECEEF2;
+  --muted: #8E95A3;
+  --line: #282C35;
+  --line-strong: #3C4250;
+  --amber: #FF6A1A;
+  --silver: #C8CDD6;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1280px, calc(100% - 2.5rem)); margin-inline: auto; }
+
+.spec-bar {
+  border-bottom: 1px solid var(--line);
+  background: #0C0D0F;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 8px 0;
+}
+.spec-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(17, 18, 20, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  position: relative;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.nav { display: flex; gap: 26px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.back-link { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.back-link:hover { color: var(--ink); }
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  transition: border-color .2s;
+}
+.cart-btn:hover { border-color: var(--amber); }
+.cart-badge {
+  background: var(--amber);
+  color: #111214;
+  font-weight: 600;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+/* Swiss Grid Hero */
+.hero {
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.hero-left {
+  padding: 56px 44px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.model-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.hero-lead {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 44ch;
+}
+
+/* Hero Finish Configurator */
+.finish-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.finish-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.finish-head span { color: var(--muted); }
+.finish-head strong { color: var(--ink); }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: left;
+  transition: border-color .18s;
+}
+.swatch-btn.active { border-color: var(--amber); background: var(--panel-2); }
+.swatch-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+.finish-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.finish-sku { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.btn-amber {
+  background: var(--amber);
+  color: #111214;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  transition: filter .2s;
+}
+.btn-amber:hover { filter: brightness(1.08); }
+.btn-ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 11px 18px;
+  transition: border-color .2s;
+}
+.btn-ghost:hover { border-color: var(--ink); }
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+}
+.hero-visual {
+  flex: 1;
+  position: relative;
+  background: #0D0E10;
+  overflow: hidden;
+  min-height: 360px;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter .35s ease;
+}
+.hero-visual.finish-silver img { filter: brightness(1.12) contrast(1.04) saturate(0.7); }
+.hero-visual.finish-signal img { filter: contrast(1.08) saturate(1.22); }
+.hero-overlay-tag {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: rgba(17,18,20,0.84);
+  border: 1px solid var(--line-strong);
+  padding: 6px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.hero-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.tele-cell {
+  padding: 18px 22px;
+  border-right: 1px solid var(--line);
+}
+.tele-cell:last-child { border-right: none; }
+.tele-cell dt { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.tele-cell dd { font-family: var(--display); font-size: 20px; font-weight: 600; margin-top: 4px; }
+
+/* Sections */
+.section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.sec-head h2 {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.sec-head p { color: var(--muted); max-width: 46ch; font-size: 14px; }
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.f-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: all .18s;
+}
+.f-btn:hover { border-color: var(--silver); color: var(--ink); }
+.f-btn.active { background: var(--ink); border-color: var(--ink); color: #111214; font-weight: 600; }
+
+/* Product Grid */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.prod {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  transition: background .2s;
+}
+.prod:hover { background: var(--panel); }
+.prod-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #0D0E10;
+  overflow: hidden;
+  cursor: pointer;
+}
+.prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.prod:hover .prod-img img { transform: scale(1.03); }
+.prod-code {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(17,18,20,0.85);
+  border: 1px solid var(--line-strong);
+  padding: 3px 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--silver);
+}
+.prod-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.prod-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.prod-title { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.prod-price { font-family: var(--mono); font-size: 14px; color: var(--amber); font-weight: 600; }
+.prod-spec { font-family: var(--mono); font-size: 11px; color: var(--muted); margin: 6px 0 12px; }
+.prod-desc { font-size: 13px; color: var(--muted); margin-bottom: 18px; flex: 1; }
+.prod-actions { display: flex; gap: 8px; }
+.prod-actions .btn-amber { flex: 1; text-align: center; padding: 10px 12px; }
+.prod-actions .btn-ghost { padding: 10px 12px; }
+
+/* Spec Comparison Table */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 680px;
+}
+.spec-table th, .spec-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: left;
+}
+.spec-table th:last-child, .spec-table td:last-child { border-right: none; }
+.spec-table thead th {
+  background: #14161A;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+}
+.spec-table thead small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.spec-table tbody th {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  width: 22%;
+}
+.spec-table td { font-family: var(--mono); font-size: 12px; color: var(--silver); }
+
+/* Engineering Split */
+.eng-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+.eng-img { border: 1px solid var(--line); overflow: hidden; }
+.eng-list { display: grid; gap: 16px; margin-top: 24px; }
+.eng-item {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+}
+.eng-item b { font-family: var(--mono); font-size: 12px; color: var(--amber); }
+.eng-item h3 { font-family: var(--display); font-size: 18px; margin-bottom: 4px; }
+.eng-item p { font-size: 13px; color: var(--muted); }
+
+/* Footer */
+.footer { padding: 40px 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Overlay / Modal / Drawer */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s;
+}
+.overlay.open { opacity: 1; pointer-events: auto; }
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  width: min(840px, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .22s;
+}
+.modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.modal-media { background: #0C0D0F; }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; }
+.modal-body { padding: 28px; position: relative; }
+.x-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.x-btn:hover { border-color: var(--amber); color: var(--amber); }
+.modal-specs {
+  margin: 16px 0 20px;
+  border-top: 1px solid var(--line);
+}
+.modal-specs div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.modal-specs span { color: var(--muted); }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background: var(--panel);
+  border-left: 1px solid var(--line-strong);
+  z-index: 100;
+  transform: translateX(100%);
+  transition: transform .28s cubic-bezier(.22,1,.36,1);
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head { padding: 20px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { font-family: var(--display); font-size: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+.ship-box { padding: 14px 22px; background: var(--bg); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--silver); }
+.ship-track { height: 4px; background: var(--line); margin-top: 8px; }
+.ship-fill { height: 100%; background: var(--amber); transition: width .3s; }
+.drawer-list { flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
+.c-item { display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.c-item img { width: 72px; height: 72px; object-fit: cover; border: 1px solid var(--line); }
+.c-item-title { font-family: var(--display); font-size: 16px; font-weight: 600; }
+.c-item-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin: 3px 0 8px; }
+.c-item-row { display: flex; justify-content: space-between; align-items: center; }
+.qty { display: inline-flex; border: 1px solid var(--line-strong); }
+.qty button { width: 28px; height: 26px; font-family: var(--mono); }
+.qty span { min-width: 24px; text-align: center; font-family: var(--mono); font-size: 12px; line-height: 26px; }
+.rem-btn { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: underline; }
+.drawer-foot { padding: 18px 22px 24px; border-top: 1px solid var(--line); background: var(--bg); }
+.sub-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-family: var(--mono); }
+.sub-row strong { font-size: 18px; color: var(--amber); }
+.demo-box { margin-top: 10px; padding: 10px; border: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; }
+
+@media (max-width: 980px) {
+  .hero-grid, .eng-grid, .modal-grid { grid-template-columns: 1fr; }
+  .hero-left { border-right: none; border-bottom: 1px solid var(--line); padding: 36px 24px; }
+  .catalog { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 1.5rem); }
+  .nav, .back-link { display: none; }
+  .swatches, .hero-telemetry, .catalog { grid-template-columns: 1fr; }
+  .tele-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .tele-cell:last-child { border-bottom: none; }
+  .section { padding: 52px 0; }
+}
+</style>
+</head>
+<body>
+<div class="spec-bar">
+  <div class="wrap spec-bar-inner">
+    <div><span class="live-dot"></span>ZÜRICH / INDUSTRIAL SERIES 04 · 24-BIT / 192KHZ</div>
+    <div>FREE INSURED COURIER OVER $250 · 5-YEAR HARDWARE WARRANTY</div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#"><span class="brand-mark"></span>KLANGWERK</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#instruments">Instruments</a>
+      <a href="#compare">Spec Matrix</a>
+      <a href="#engineering">Engineering</a>
+    </nav>
+    <div class="header-right">
+      <a class="back-link" href="../../">← PORTFOLIO</a>
+      <button class="cart-btn" id="openCartBtn" type="button">CART <span class="cart-badge" id="cartCount">1</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div>
+          <p class="model-tag">SERIES 04 · REFERENCE DESKTOP SYSTEM</p>
+          <h1>Machined sound for focused desks.</h1>
+          <p class="hero-lead">CNC-milled 6061 aluminum acoustic monitors, balanced Class-A DACs, and tactile desk controllers engineered for studio clarity without visual clutter.</p>
+        </div>
+
+        <div class="finish-box">
+          <div class="finish-head">
+            <span>ACTIVE FINISH</span>
+            <strong id="activeFinishName">Anodized Charcoal</strong>
+          </div>
+          <div class="swatches" id="heroSwatches">
+            <button type="button" class="swatch-btn active" data-finish="Anodized Charcoal" data-sku="KW-01-CHR" data-cls="finish-charcoal" data-note="Bead-blasted matte black aluminum">
+              <span class="swatch-dot" style="background:#23252A"></span>Charcoal
+            </button>
+            <button type="button" class="swatch-btn" data-finish="Brushed Raw Silver" data-sku="KW-01-SLV" data-cls="finish-silver" data-note="Clear-anodized raw 6061 billet">
+              <span class="swatch-dot" style="background:#C9CED6"></span>Raw Silver
+            </button>
+            <button type="button" class="swatch-btn" data-finish="Signal Edition" data-sku="KW-01-SGN" data-cls="finish-signal" data-note="Charcoal chassis + amber encoder">
+              <span class="swatch-dot" style="background:#FF6A1A"></span>Signal
+            </button>
+          </div>
+          <div class="finish-meta">
+            <div>
+              <div class="finish-sku" id="activeSku">SKU: KW-01-CHR · $680 PAIR</div>
+              <div class="finish-sku" id="activeNote">Bead-blasted matte black aluminum</div>
+            </div>
+            <button class="btn-amber" id="heroAddBtn" type="button">Add KW-01 Pair</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-visual" id="heroVisual">
+          <img src="img/hero.jpg" width="1280" height="720" alt="Klangwerk Studio anodized aluminum monitor speaker and rotary DAC controller on slate desk" fetchpriority="high">
+          <span class="hero-overlay-tag" id="heroTag">KW-01 + KW-DAC · CHARCOAL</span>
+        </div>
+        <dl class="hero-telemetry">
+          <div class="tele-cell"><dt>Frequency Response</dt><dd>42Hz – 24kHz</dd></div>
+          <div class="tele-cell"><dt>Total Harmonic Dist.</dt><dd>&lt; 0.0004%</dd></div>
+          <div class="tele-cell"><dt>Chassis Alloy</dt><dd>6061-T6 CNC</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="instruments">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="model-tag">CATALOG / 06 INSTRUMENTS</p>
+          <h2>Precision Audio &amp; Desk Hardware</h2>
+        </div>
+        <p>Every unit is individually calibrated in Zürich and ships with a signed acoustic measurement card.</p>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Filter hardware">
+        <button class="f-btn active" data-cat="all" type="button">All Instruments</button>
+        <button class="f-btn" data-cat="monitors" type="button">Monitors</button>
+        <button class="f-btn" data-cat="dac" type="button">DAC &amp; Amp</button>
+        <button class="f-btn" data-cat="headphones" type="button">Headphones</button>
+        <button class="f-btn" data-cat="desk" type="button">Desk Hardware</button>
+      </div>
+
+      <div class="catalog" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="model-tag">TECHNICAL COMPARISON</p>
+          <h2>Reference Spec Matrix</h2>
+        </div>
+        <p>Compare our three core acoustic instruments side-by-side before building your desk chain.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th><small>KW-01</small>Reference Monitor Pair</th>
+              <th><small>KW-DAC</small>Balanced Desktop Preamp</th>
+              <th><small>KW-H1</small>Open-Back Headphones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>Frequency Range</th><td>42 Hz – 24 kHz (±1.5 dB)</td><td>5 Hz – 80 kHz (-0.1 dB)</td><td>12 Hz – 38 kHz</td></tr>
+            <tr><th>Architecture</th><td>Bi-Amped 120W Class-D</td><td>Dual-Mono R2R + Class-A</td><td>50mm Beryllium Dynamic</td></tr>
+            <tr><th>THD+N</th><td>0.004% @ 1kHz</td><td>0.00038% Balanced XLR</td><td>0.05% @ 100dB SPL</td></tr>
+            <tr><th>Enclosure</th><td>CNC 6061-T6 Monoblock</td><td>Solid Billet Aluminum</td><td>Anodized Alloy + Mesh</td></tr>
+            <tr><th>Inputs / I/O</th><td>XLR, TRS, Optical</td><td>USB-C, Coax, XLR Out</td><td>Dual 3.5mm Balanced</td></tr>
+            <tr><th>Price</th><td>$680 / pair</td><td>$420</td><td>$540</td></tr>
+            <tr>
+              <th>Action</th>
+              <td><button class="btn-amber" type="button" data-quickadd="kw-01">Add KW-01</button></td>
+              <td><button class="btn-amber" type="button" data-quickadd="kw-dac">Add KW-DAC</button></td>
+              <td><button class="btn-amber" type="button" data-quickadd="kw-h1">Add KW-H1</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engineering">
+    <div class="wrap eng-grid">
+      <div class="eng-img">
+        <img src="img/desk.jpg" width="1000" height="750" alt="CNC aluminum macropad with amber rotary encoder, braided audio cable and isolation puck" loading="lazy">
+      </div>
+      <div>
+        <p class="model-tag">INDUSTRIAL PHILOSOPHY</p>
+        <h2 style="font-family:var(--display);font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.08;">Built like lab equipment. Repairable for decades.</h2>
+        <div class="eng-list">
+          <div class="eng-item"><b>01 /</b><div><h3>Zero Glue, Torx Fasteners</h3><p>Every enclosure opens cleanly with a single T8 driver for serviceable boards and replaceable switches.</p></div></div>
+          <div class="eng-item"><b>02 /</b><div><h3>Optical Detent Encoders</h3><p>Weighted aluminum volume dials spin on sealed ball bearings with zero potentiometer scratch over time.</p></div></div>
+          <div class="eng-item"><b>03 /</b><div><h3>Acoustic Desk Isolation</h3><p>Machined elastomer isolation pucks decouple cabinet resonance from wood, glass, or stone desks.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>KLANGWERK STUDIO · PRECISION AUDIO CONCEPT STOREFRONT</div>
+    <div>Interactive E-Commerce Demo by <a href="../../" style="color:var(--amber);text-decoration:underline;">Shopino Studio</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="specModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-grid">
+    <div class="modal-media"><img id="mImg" src="img/dac.jpg" alt=""></div>
+    <div class="modal-body">
+      <button class="x-btn" id="closeModalBtn" type="button" aria-label="Close specification">×</button>
+      <div class="model-tag" id="mCode" style="margin-bottom:6px;"></div>
+      <h2 id="mTitle" style="font-family:var(--display);font-size:26px;margin-bottom:6px;"></h2>
+      <div id="mPrice" style="font-family:var(--mono);font-size:18px;color:var(--amber);margin-bottom:12px;"></div>
+      <p id="mDesc" style="font-size:13.5px;color:var(--muted);"></p>
+      <div class="modal-specs" id="mSpecs"></div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">SELECT FINISH</div>
+      <div class="swatches" id="mFinishes" style="margin-bottom:18px;"></div>
+      <button class="btn-amber" id="mAddBtn" type="button" style="width:100%;">Add Instrument to Cart</button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
+  <div class="drawer-head">
+    <h2>Cart</h2>
+    <button class="x-btn" id="closeCartBtn" type="button" style="position:static;" aria-label="Close cart">×</button>
+  </div>
+  <div class="ship-box">
+    <div id="shipMsg">Free insured courier unlocked.</div>
+    <div class="ship-track"><div class="ship-fill" id="shipFill" style="width:100%"></div></div>
+  </div>
+  <div class="drawer-list" id="cartList"></div>
+  <div class="drawer-foot">
+    <div class="sub-row"><span>SUBTOTAL</span><strong id="cartSub">$0</strong></div>
+    <button class="btn-amber" id="checkoutBtn" type="button" style="width:100%;">Proceed to Checkout</button>
+    <div class="demo-box" id="demoBox">DEMO STOREFRONT — NO REAL PAYMENT OR ORDER IS PROCESSED.</div>
+  </div>
+</aside>
+
+<script>
+const ITEMS = [
+  {
+    id: "kw-01",
+    code: "KW-01",
+    cat: "monitors",
+    name: "KW-01 Reference Monitor Pair",
+    price: 680,
+    specLine: "42Hz–24kHz · 120W Bi-Amp · CNC 6061",
+    img: "img/monitor.jpg",
+    desc: "Ultra-linear nearfield studio monitors machined from solid aluminum blocks for zero cabinet coloration.",
+    finishes: ["Anodized Charcoal", "Brushed Raw Silver", "Signal Edition"],
+    specs: [["Frequency Response", "42 Hz – 24 kHz"], ["Amplification", "120W Class-D Bi-Amp"], ["Weight", "4.8 kg / unit"]]
+  },
+  {
+    id: "kw-dac",
+    code: "KW-DAC",
+    cat: "dac",
+    name: "KW-DAC Balanced Preamp",
+    price: 420,
+    specLine: "32-bit / 384kHz · XLR + 4.4mm · Class-A",
+    img: "img/dac.jpg",
+    desc: "Desktop reference DAC and discrete Class-A headphone amp with weighted optical rotary attenuator.",
+    finishes: ["Brushed Raw Silver", "Anodized Charcoal"],
+    specs: [["THD+N", "0.00038%"], ["Output Power", "2.4W @ 32 Ohm"], ["Inputs", "USB-C, Optical, Coax"]]
+  },
+  {
+    id: "kw-h1",
+    code: "KW-H1",
+    cat: "headphones",
+    name: "KW-H1 Open-Back Reference",
+    price: 540,
+    specLine: "50mm Beryllium · 12Hz–38kHz · 310g",
+    img: "img/headphones.jpg",
+    desc: "Wide-soundstage mixing and mastering headphones with acoustic steel mesh and machined alloy yokes.",
+    finishes: ["Anodized Charcoal", "Brushed Raw Silver"],
+    specs: [["Driver", "50mm Beryllium"], ["Impedance", "64 Ohm"], ["Includes", "Machined Alloy Stand"]]
+  },
+  {
+    id: "kw-pad",
+    code: "KW-PAD",
+    cat: "desk",
+    name: "KW-PAD Studio Macropad",
+    price: 165,
+    specLine: "9 Hot-Swap Keys · Signal Amber Encoder",
+    img: "img/desk.jpg",
+    desc: "Programmable QMK/VIA DAW transport controller with knurled amber volume knob and CNC base.",
+    finishes: ["Signal Edition", "Anodized Charcoal"],
+    specs: [["Switches", "Tactile Silent Linear"], ["Firmware", "Open QMK / VIA"], ["Connection", "USB-C Braided"]]
+  },
+  {
+    id: "kw-iso",
+    code: "KW-ISO",
+    cat: "desk",
+    name: "KW-ISO Acoustic Puck Set (x4)",
+    price: 85,
+    specLine: "Sorbothane Core · Load up to 18 kg",
+    img: "img/desk.jpg",
+    desc: "Precision-turned aluminum desk isolators that eliminate low-end resonance transfer on desktop rigs.",
+    finishes: ["Brushed Raw Silver", "Anodized Charcoal"],
+    specs: [["Material", "6061 Aluminum + Elastomer"], ["Set Count", "4 Isolation Pucks"], ["Diameter", "48 mm"]]
+  },
+  {
+    id: "kw-sys",
+    code: "KW-SYS",
+    cat: "monitors",
+    name: "Complete Desk Reference Bundle",
+    price: 1020,
+    specLine: "KW-01 Pair + KW-DAC + Balanced Cables",
+    img: "img/hero.jpg",
+    desc: "Matched studio monitor pair and balanced DAC preamp calibrated together, saving $80 as a system.",
+    finishes: ["Anodized Charcoal", "Brushed Raw Silver", "Signal Edition"],
+    specs: [["Includes", "KW-01 Pair + KW-DAC"], ["Cables", "2x Braided XLR Included"], ["Warranty", "5-Year Zürich Care"]]
+  }
+];
+
+let activeCat = "all";
+let heroFinish = "Anodized Charcoal";
+let modalItem = null;
+let modalFinish = "";
+let cart = [{ id: "kw-dac", finish: "Brushed Raw Silver", qty: 1 }];
+
+const catalogGrid = document.getElementById("catalogGrid");
+const overlay = document.getElementById("overlay");
+const specModal = document.getElementById("specModal");
+const cartDrawer = document.getElementById("cartDrawer");
+
+function renderCatalog() {
+  const list = ITEMS.filter(function(x) { return activeCat === "all" || x.cat === activeCat; });
+  catalogGrid.innerHTML = list.map(function(p) {
+    return '<article class="prod">' +
+      '<div class="prod-img" data-open="' + p.id + '">' +
+        '<img src="' + p.img + '" width="1000" height="1000" alt="' + p.name + '" loading="lazy">' +
+        '<span class="prod-code">' + p.code + '</span>' +
+      '</div>' +
+      '<div class="prod-body">' +
+        '<div class="prod-head"><h3 class="prod-title">' + p.name + '</h3><span class="prod-price">$' + p.price + '</span></div>' +
+        '<div class="prod-spec">' + p.specLine + '</div>' +
+        '<p class="prod-desc">' + p.desc + '</p>' +
+        '<div class="prod-actions">' +
+          '<button class="btn-amber" type="button" data-add="' + p.id + '">Add to Cart</button>' +
+          '<button class="btn-ghost" type="button" data-open="' + p.id + '">Specs</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+function openSpecModal(id) {
+  const p = ITEMS.find(function(x) { return x.id === id; });
+  if (!p) return;
+  modalItem = p;
+  modalFinish = p.finishes[0];
+  document.getElementById("mImg").src = p.img;
+  document.getElementById("mImg").alt = p.name;
+  document.getElementById("mCode").textContent = p.code + " · SERIES 04";
+  document.getElementById("mTitle").textContent = p.name;
+  document.getElementById("mPrice").textContent = "$" + p.price;
+  document.getElementById("mDesc").textContent = p.desc;
+  document.getElementById("mSpecs").innerHTML = p.specs.map(function(row) {
+    return '<div><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>';
+  }).join("");
+  renderModalFinishes();
+  overlay.classList.add("open");
+  specModal.classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+
+function renderModalFinishes() {
+  document.getElementById("mFinishes").innerHTML = modalItem.finishes.map(function(f) {
+    const color = f.indexOf("Silver") >= 0 ? "#C9CED6" : (f.indexOf("Signal") >= 0 ? "#FF6A1A" : "#23252A");
+    return '<button type="button" class="swatch-btn ' + (f === modalFinish ? "active" : "") + '" data-mf="' + f + '">' +
+      '<span class="swatch-dot" style="background:' + color + '"></span>' + f.replace("Anodized ", "").replace("Brushed ", "") + '</button>';
+  }).join("");
+}
+
+function addToCart(id, finish) {
+  const p = ITEMS.find(function(x) { return x.id === id; });
+  if (!p) return;
+  const f = finish || p.finishes[0];
+  const ex = cart.find(function(c) { return c.id === id && c.finish === f; });
+  if (ex) ex.qty += 1;
+  else cart.push({ id: id, finish: f, qty: 1 });
+  renderCart();
+  openCart();
+}
+
+function openCart() {
+  specModal.classList.remove("open");
+  overlay.classList.add("open");
+  cartDrawer.classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+
+function closeAll() {
+  overlay.classList.remove("open");
+  specModal.classList.remove("open");
+  cartDrawer.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+
+function renderCart() {
+  const count = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+  document.getElementById("cartCount").textContent = String(count);
+  let sub = 0;
+  const list = document.getElementById("cartList");
+  if (!cart.length) {
+    list.innerHTML = '<div style="text-align:center;padding:48px 12px;color:var(--muted);font-family:var(--mono);font-size:12px;">CART IS EMPTY</div>';
+  } else {
+    list.innerHTML = cart.map(function(item, idx) {
+      const p = ITEMS.find(function(x) { return x.id === item.id; });
+      sub += p.price * item.qty;
+      return '<div class="c-item">' +
+        '<img src="' + p.img + '" alt="' + p.name + '">' +
+        '<div>' +
+          '<div class="c-item-title">' + p.name + '</div>' +
+          '<div class="c-item-sub">' + item.finish + ' · $' + p.price + '</div>' +
+          '<div class="c-item-row">' +
+            '<div class="qty">' +
+              '<button type="button" data-dec="' + idx + '">−</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" data-inc="' + idx + '">+</button>' +
+            '</div>' +
+            '<button class="rem-btn" type="button" data-rem="' + idx + '">REMOVE</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+  document.getElementById("cartSub").textContent = "$" + sub;
+  const pct = Math.min(100, Math.round((sub / 250) * 100));
+  document.getElementById("shipFill").style.width = pct + "%";
+  const rem = Math.max(0, 250 - sub);
+  document.getElementById("shipMsg").textContent = rem > 0
+    ? "ADD $" + rem + " FOR FREE INSURED COURIER."
+    : "FREE INSURED COURIER UNLOCKED.";
+}
+
+document.getElementById("heroSwatches").addEventListener("click", function(e) {
+  const btn = e.target.closest(".swatch-btn");
+  if (!btn) return;
+  document.querySelectorAll("#heroSwatches .swatch-btn").forEach(function(b) { b.classList.remove("active"); });
+  btn.classList.add("active");
+  heroFinish = btn.dataset.finish;
+  document.getElementById("activeFinishName").textContent = heroFinish;
+  document.getElementById("activeSku").textContent = "SKU: " + btn.dataset.sku + " · $680 PAIR";
+  document.getElementById("activeNote").textContent = btn.dataset.note;
+  document.getElementById("heroTag").textContent = "KW-01 + KW-DAC · " + heroFinish.toUpperCase();
+  const vis = document.getElementById("heroVisual");
+  vis.className = "hero-visual " + btn.dataset.cls;
+});
+
+document.getElementById("heroAddBtn").addEventListener("click", function() {
+  addToCart("kw-01", heroFinish);
+});
+
+document.querySelectorAll(".f-btn").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".f-btn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    renderCatalog();
+  });
+});
+
+catalogGrid.addEventListener("click", function(e) {
+  const a = e.target.closest("[data-add]");
+  if (a) { addToCart(a.dataset.add); return; }
+  const o = e.target.closest("[data-open]");
+  if (o) openSpecModal(o.dataset.open);
+});
+
+document.querySelectorAll("[data-quickadd]").forEach(function(btn) {
+  btn.addEventListener("click", function() { addToCart(btn.dataset.quickadd); });
+});
+
+document.getElementById("mFinishes").addEventListener("click", function(e) {
+  const b = e.target.closest("[data-mf]");
+  if (!b) return;
+  modalFinish = b.dataset.mf;
+  renderModalFinishes();
+});
+
+document.getElementById("mAddBtn").addEventListener("click", function() {
+  if (modalItem) addToCart(modalItem.id, modalFinish);
+});
+
+document.getElementById("cartList").addEventListener("click", function(e) {
+  const inc = e.target.closest("[data-inc]");
+  const dec = e.target.closest("[data-dec]");
+  const rem = e.target.closest("[data-rem]");
+  if (inc) { cart[Number(inc.dataset.inc)].qty += 1; renderCart(); }
+  else if (dec) {
+    const i = Number(dec.dataset.dec);
+    cart[i].qty -= 1;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  } else if (rem) { cart.splice(Number(rem.dataset.rem), 1); renderCart(); }
+});
+
+document.getElementById("openCartBtn").addEventListener("click", openCart);
+document.getElementById("closeCartBtn").addEventListener("click", closeAll);
+document.getElementById("closeModalBtn").addEventListener("click", closeAll);
+overlay.addEventListener("click", closeAll);
+document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeAll(); });
+document.getElementById("checkoutBtn").addEventListener("click", function() {
+  document.getElementById("demoBox").textContent = "PORTFOLIO DEMO BY SHOPINO STUDIO — CHECKOUT IS DISABLED AND NO PAYMENT IS COLLECTED.";
+});
+
+renderCatalog();
+renderCart();
+</script>
+</body>
+</html>

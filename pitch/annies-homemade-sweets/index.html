@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Annie's Homemade Sweets — Small-Batch Chocolates in Blue Ash, OH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cocoa: #24140F;
+      --cocoa-soft: #362019;
+      --cream: #FDF8F2;
+      --butter: #F4E8D8;
+      --caramel: #C47A2C;
+      --caramel-deep: #9E5E1C;
+      --berry: #8B2F43;
+      --ink: #2B1B15;
+      --muted: #6C564C;
+      --border: #E8D9C7;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(36, 20, 15, 0.96);
+      color: #FDF8F2;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FDF8F2;
+    }
+    .brand span { color: #E5A55D; font-style: italic; font-weight: 600; }
+    nav { display: flex; gap: 26px; }
+    nav a { font-size: 0.9rem; color: #DFCBB9; font-weight: 500; }
+    nav a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-caramel { background: var(--caramel); color: #fff; }
+    .btn-caramel:hover { background: var(--caramel-deep); transform: translateY(-1px); }
+    .btn-light { background: transparent; border-color: rgba(253, 248, 242, 0.45); color: #FDF8F2; }
+    .btn-light:hover { background: rgba(253, 248, 242, 0.12); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--cocoa) 0%, #3A2118 100%);
+      color: #FDF8F2;
+      padding: 56px 0 68px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(196, 122, 44, 0.22);
+      color: #F3C389;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+      line-height: 1.08;
+      margin: 0 0 18px;
+    }
+    .hero p { color: #DECBC0; font-size: 1.04rem; max-width: 49ch; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-note { font-size: 0.86rem; color: #CBB3A4; }
+    .hero-img {
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--berry);
+      display: block;
+      margin-bottom: 6px;
+    }
+    h2.sec-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 3.1vw, 2.55rem);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fp {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .fp.active { background: var(--cocoa); color: #fff; border-color: var(--cocoa); }
+
+    .sweet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .sweet-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sweet-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--butter); }
+    .sweet-img img { width: 100%; height: 100%; object-fit: cover; }
+    .sweet-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .sweet-cat { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--caramel-deep); margin-bottom: 6px; }
+    .sweet-card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.28rem; margin: 0 0 8px; }
+    .sweet-card p { font-size: 0.9rem; color: var(--muted); margin: 0 0 16px; flex: 1; }
+    .sweet-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .req-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--caramel);
+      background: transparent;
+      color: var(--caramel-deep);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .req-btn:hover { background: var(--caramel); color: #fff; }
+
+    /* Occasions */
+    .butter-band { background: var(--butter); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .occ-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .occ {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .occ h3 { font-family: 'Playfair Display', Georgia, serif; margin: 0 0 8px; font-size: 1.25rem; }
+    .occ p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Locations */
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .loc-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .loc-card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; margin: 6px 0 10px; }
+    .hours-list { list-style: none; padding: 0; margin: 14px 0 0; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .hours-list li:last-child { border-bottom: 0; }
+
+    footer {
+      background: var(--cocoa);
+      color: #DFCBB9;
+      padding: 40px 0 26px;
+      font-size: 0.88rem;
+    }
+    .foot-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(36,20,15,0.55);
+      display: none; place-items: center; padding: 16px; z-index: 60;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      width: min(440px, 100%); background: #fff; border-radius: 18px; padding: 26px;
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .sweet-grid, .occ-grid, .loc-grid { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 48px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">Annie's <span>Homemade Sweets</span></a>
+      <nav aria-label="Main">
+        <a href="#sweets">Signature Sweets</a>
+        <a href="#custom">Custom &amp; Gifts</a>
+        <a href="#locations">Two Locations</a>
+      </nav>
+      <a href="#locations" class="btn btn-caramel" style="padding:9px 16px; font-size:0.85rem;">Call 513-899-3651</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Blue Ash &amp; Harper's Point · Cincinnati, OH</span>
+          <h1>Small-batch chocolates &amp; sweets, made fresh by hand.</h1>
+          <p>Everything in one easy-to-browse shop — from our Everyday Signature Sweets and seasonal holiday candy to curbside pickup, nationwide shipping, and custom party favors.</p>
+          <div class="hero-actions">
+            <a href="#sweets" class="btn btn-caramel">Browse Signature Sweets</a>
+            <a href="#locations" class="btn btn-light">Store Hours &amp; Pickup</a>
+          </div>
+          <div class="hero-note">Curbside Pickup · Local Delivery &amp; Shipping · Call or Text Annie daily 10 am – 7 pm</div>
+        </div>
+        <div class="hero-img">
+          <img src="./img/hero-truffles.jpg" alt="Handmade chocolate truffles dusted with cocoa" fetchpriority="high" width="1200" height="800">
+        </div>
+      </div>
+    </section>
+
+    <section id="sweets">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Handcrafted in Small Batches</span>
+            <h2 class="sec-title">Everyday Signature Sweets &amp; Seasonal Favorites</h2>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="fp active" data-f="all">All Sweets</button>
+            <button type="button" class="fp" data-f="chocolates">Chocolates</button>
+            <button type="button" class="fp" data-f="fudge">Fudge &amp; Caramels</button>
+            <button type="button" class="fp" data-f="gifts">Gift Boxes</button>
+          </div>
+        </div>
+
+        <div class="sweet-grid" id="sweetGrid">
+          <article class="sweet-card" data-cat="chocolates">
+            <div class="sweet-img"><img src="./img/handmade-chocs.jpg" alt="Assorted handmade dark and milk chocolates" loading="lazy" width="1200" height="2138"></div>
+            <div class="sweet-body">
+              <span class="sweet-cat">Signature Chocolates</span>
+              <h3>Hand-Dipped Chocolate Assortment</h3>
+              <p>Smooth dark, milk, and white chocolate favorites crafted in small batches for everyday treats or hostess gifts.</p>
+              <div class="sweet-foot">
+                <span style="font-size:0.84rem; color:var(--muted);">Pickup or Ship</span>
+                <button type="button" class="req-btn" data-sweet="Hand-Dipped Chocolate Assortment">Inquire / Order</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sweet-card" data-cat="fudge">
+            <div class="sweet-img"><img src="./img/fudge-squares.jpg" alt="Rich homemade chocolate fudge squares" loading="lazy" width="1200" height="1799"></div>
+            <div class="sweet-body">
+              <span class="sweet-cat">Creamy Fudge</span>
+              <h3>Old-Fashioned Homemade Fudge</h3>
+              <p>Velvety kettle-cooked fudge cut into generous squares — rich chocolate, seasonal swirls, and nutty classics.</p>
+              <div class="sweet-foot">
+                <span style="font-size:0.84rem; color:var(--muted);">Fresh Weekly</span>
+                <button type="button" class="req-btn" data-sweet="Old-Fashioned Homemade Fudge">Inquire / Order</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sweet-card" data-cat="fudge">
+            <div class="sweet-img"><img src="./img/caramel-candies.jpg" alt="Small-batch homemade caramels" loading="lazy" width="1200" height="801"></div>
+            <div class="sweet-body">
+              <span class="sweet-cat">Butter Caramels</span>
+              <h3>Soft Butter Caramels &amp; Pretzel Bites</h3>
+              <p>Slow-simmered golden caramels and sweet-and-salty dipped bites wrapped fresh for grabbing on the go.</p>
+              <div class="sweet-foot">
+                <span style="font-size:0.84rem; color:var(--muted);">Fan Favorite</span>
+                <button type="button" class="req-btn" data-sweet="Soft Butter Caramels & Bites">Inquire / Order</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sweet-card" data-cat="gifts">
+            <div class="sweet-img"><img src="./img/hero-truffles.jpg" alt="Holiday and hostess candy gift box" loading="lazy" width="1200" height="800"></div>
+            <div class="sweet-body">
+              <span class="sweet-cat">Gift Ready</span>
+              <h3>Holiday &amp; Hostess Gift Boxes</h3>
+              <p>Stocking stuffers, thank-you boxes, and curated seasonal candy assortments tied and ready to hand over.</p>
+              <div class="sweet-foot">
+                <span style="font-size:0.84rem; color:var(--muted);">Custom Sizes</span>
+                <button type="button" class="req-btn" data-sweet="Holiday & Hostess Gift Box">Inquire / Order</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sweet-card" data-cat="gifts">
+            <div class="sweet-img"><img src="./img/handmade-chocs.jpg" alt="Wedding and shower party favors" loading="lazy" width="1200" height="2138"></div>
+            <div class="sweet-body">
+              <span class="sweet-cat">Events &amp; Celebrations</span>
+              <h3>Party Favors &amp; Dessert Trays</h3>
+              <p>Individually wrapped chocolates and dessert trays customized for bridal showers, birthdays, and family gatherings.</p>
+              <div class="sweet-foot">
+                <span style="font-size:0.84rem; color:var(--muted);">Made to Order</span>
+                <button type="button" class="req-btn" data-sweet="Party Favors / Dessert Tray">Inquire / Order</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sweet-card" data-cat="gifts">
+            <div class="sweet-img"><img src="./img/fudge-squares.jpg" alt="Corporate client appreciation chocolate gifts" loading="lazy" width="1200" height="1799"></div>
+            <div class="sweet-body">
+              <span class="sweet-cat">Business Gifting</span>
+              <h3>Corporate Client Gift Boxes</h3>
+              <p>Memorable Cincinnati-made sweet boxes for client appreciation, office celebrations, and holiday gifting.</p>
+              <div class="sweet-foot">
+                <span style="font-size:0.84rem; color:var(--muted);">Bulk Pricing</span>
+                <button type="button" class="req-btn" data-sweet="Corporate Client Gift Boxes">Inquire / Order</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="custom" class="butter-band">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Personal Service</span>
+            <h2 class="sec-title">Need a custom order or last-minute gift?</h2>
+          </div>
+          <a href="mailto:AnniesHomemadeSweets@gmail.com?subject=Custom%20Sweet%20Order%20Inquiry" class="btn btn-caramel">Email Annie Directly</a>
+        </div>
+        <div class="occ-grid">
+          <div class="occ">
+            <h3>Curbside &amp; Call-Ahead</h3>
+            <p>Call or text <strong>513-899-3651</strong> any day 10 am – 7 pm. Running errands in Blue Ash? We'll have your order ready for quick curbside pickup.</p>
+          </div>
+          <div class="occ">
+            <h3>Custom Occasion Orders</h3>
+            <p>Tell us your colors, guest count, and favorites — we'll put together party favors, trays, or corporate boxes tailored to your event.</p>
+          </div>
+          <div class="occ">
+            <h3>Shipped to Your Door</h3>
+            <p>Order our Everyday Signature Sweets for local Blue Ash pickup or shipped straight to family and friends.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="locations">
+      <div class="container">
+        <div class="head-row">
+          <div>
+            <span class="kicker">Visit Us in Cincinnati</span>
+            <h2 class="sec-title">Two convenient local spots to shop</h2>
+          </div>
+        </div>
+        <div class="loc-grid">
+          <div class="loc-card">
+            <span class="kicker" style="color:var(--caramel-deep);">Main Store &amp; Kitchen</span>
+            <h3>Blue Ash / Cincinnati Store</h3>
+            <p style="color:var(--muted); margin:0;">10921 Reed Hartman Hwy, Ste. 221, Blue Ash, OH 45242</p>
+            <ul class="hours-list">
+              <li><strong>Tuesday &amp; Thursday</strong><span>10:00 am – 6:00 pm</span></li>
+              <li><strong>Wednesday, Friday &amp; Saturday</strong><span>10:00 am – 2:00 pm</span></li>
+              <li><strong>Phone / Text (Daily 10–7)</strong><span>513-899-3651</span></li>
+              <li><strong>Email</strong><span>AnniesHomemadeSweets@gmail.com</span></li>
+            </ul>
+          </div>
+
+          <div class="loc-card">
+            <span class="kicker" style="color:var(--berry);">2nd Retail Location</span>
+            <h3>The Collective Boutiques (TCB)</h3>
+            <p style="color:var(--muted); margin:0;">Harper's Point — fully stocked with our Everyday Signature Sweets &amp; Seasonal Holiday Candy.</p>
+            <ul class="hours-list">
+              <li><strong>Open Every Day</strong><span>10:00 am – 8:00 pm</span></li>
+              <li><strong>Selection</strong><span>Signature Sweets &amp; Seasonal Gifts</span></li>
+              <li><strong>Great For</strong><span>Last-minute hostess &amp; holiday gifts</span></li>
+              <li><strong>Instagram</strong><span>@annieshomemadesweets</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-flex">
+        <div>
+          <strong class="serif" style="font-size:1.3rem; color:#FDF8F2;">Annie's Homemade Sweets</strong>
+          <div>10921 Reed Hartman Hwy, Ste. 221, Blue Ash, OH 45242 · 513-899-3651</div>
+        </div>
+        <div style="text-align:right;">
+          <div>AnniesHomemadeSweets@gmail.com</div>
+          <div style="margin-top:4px; font-size:0.8rem; color:#B69F8E;">Concept demo by Shopino — not the official website of Annie's Homemade Sweets.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="mBg" role="dialog" aria-modal="true" aria-label="Order inquiry">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong class="serif" style="font-size:1.35rem;" id="mTitle">Order Inquiry</strong>
+        <button type="button" id="mClose" style="border:0;background:none;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.92rem; margin:0 0 18px;" id="mText"></p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a id="mMail" href="#" class="btn btn-caramel" style="width:100%;">Email Annie About This Item</a>
+        <a href="tel:5138993651" class="btn" style="border:1px solid var(--border); color:var(--ink); width:100%;">Call or Text 513-899-3651</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mBg = document.getElementById('mBg');
+    const mTitle = document.getElementById('mTitle');
+    const mText = document.getElementById('mText');
+    const mMail = document.getElementById('mMail');
+
+    document.querySelectorAll('.req-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.sweet;
+        mTitle.textContent = name;
+        mText.textContent = 'Ready to order "' + name + '" for Blue Ash curbside pickup, shipping, or a custom gift box? Reach out directly to Annie.';
+        mMail.href = 'mailto:AnniesHomemadeSweets@gmail.com?subject=' + encodeURIComponent('Order Inquiry: ' + name);
+        mBg.classList.add('open');
+      });
+    });
+    document.getElementById('mClose').addEventListener('click', () => mBg.classList.remove('open'));
+    mBg.addEventListener('click', e => { if (e.target === mBg) mBg.classList.remove('open'); });
+
+    document.querySelectorAll('.fp').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.fp').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.f;
+        document.querySelectorAll('#sweetGrid .sweet-card').forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

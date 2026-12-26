@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Emma's Soap — Natural Ethical Plastic-Free Soap Handmade in Devon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --paper: #FFFFFF;
+      --tint: #EAECE6;
+      --ink: #1D2822;
+      --muted: #56635B;
+      --sage: #446251;
+      --clay: #A86449;
+      --border: #DCE0D7;
+      --radius: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, 100% - 32px); margin-inline: auto; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .promo {
+      background: var(--ink);
+      color: #ECF0EB;
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 9px 16px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      gap: 16px;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .logo small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+    nav { display: flex; gap: 28px; }
+    nav a { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--ink); }
+    .basket-trigger {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .basket-trigger:hover { background: var(--ink); color: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+    }
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.02;
+      font-weight: 600;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 48ch;
+      margin: 0 0 26px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--sage); }
+    .btn-ghost { border-color: var(--border); background: var(--paper); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .trust-strip strong { display: block; color: var(--ink); font-size: 0.92rem; }
+
+    .hero-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--tint);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Products */
+    section { padding: 64px 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 3.3vw, 2.7rem);
+      margin: 4px 0 0;
+      line-height: 1.1;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .prod {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .prod:hover .prod-img img { transform: scale(1.03); }
+    .prod-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .prod-meta { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); margin-bottom: 4px; }
+    .prod h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.38rem; margin: 0 0 6px; line-height: 1.2; }
+    .prod p { font-size: 0.88rem; color: var(--muted); margin: 0 0 16px; flex: 1; }
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .price { font-weight: 600; font-size: 1rem; }
+    .add-cart {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .add-cart:hover { background: var(--ink); color: #fff; }
+
+    /* Ethos band */
+    .ethos {
+      background: var(--tint);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .ethos-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .ethos-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; max-height: 460px; }
+    .ethos-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .ethos-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .ethos-item {
+      background: var(--paper);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .ethos-item strong { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+    .ethos-item span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Dark Subscription Band */
+    .sub-band {
+      background: var(--ink);
+      color: #F2F4F0;
+      border-radius: 20px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .sub-band h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.9rem, 3vw, 2.5rem); margin: 0 0 10px; line-height: 1.1; }
+    .sub-band p { margin: 0; color: #C5CEC8; font-size: 0.95rem; }
+
+    /* Drawer */
+    .drawer-bg {
+      position: fixed; inset: 0; background: rgba(29, 40, 34, 0.45);
+      display: none; justify-content: flex-end; z-index: 60;
+    }
+    .drawer-bg.open { display: flex; }
+    .drawer {
+      width: min(390px, 100%); background: var(--paper); height: 100%;
+      padding: 24px; display: flex; flex-direction: column;
+    }
+    .progress-bar { height: 6px; background: var(--tint); border-radius: 99px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-fill { height: 100%; background: var(--sage); width: 0%; transition: width .25s; }
+
+    footer { padding: 40px 0 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-wrap, .grid-3, .ethos-grid, .sub-band { grid-template-columns: 1fr; }
+      .trust-strip, .ethos-list { grid-template-columns: 1fr 1fr; }
+      .sub-band { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="promo">
+    Handmade in Devon, England · £5.25 per 90g Bar · Free UK Delivery Over £40 · Zero Plastic
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">Emma's Soap <small>Devon · Est. Ethical Craft</small></a>
+      <nav aria-label="Main">
+        <a href="#shop">Shop Soaps</a>
+        <a href="#ethos">Zero-Waste Ethos</a>
+        <a href="#subscriptions">Subscriptions</a>
+        <a href="#wholesale">Wholesale</a>
+      </nav>
+      <button type="button" class="basket-trigger" id="openBasket">Basket (<span id="bCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="kicker">Plastic-Free Botanical Skincare</span>
+          <h1>Pure ecological soap, wrapped in fairtrade cotton.</h1>
+          <p>Handmade in Devon using cold-pressed ecological oils and nothing artificial — no palm oil, no parabens, no SLS, and packaging designed for zero to landfill impact.</p>
+          <div class="cta-row">
+            <a href="#shop" class="btn btn-dark">Browse Soap Bars</a>
+            <a href="#ethos" class="btn btn-ghost">Why Zero Waste?</a>
+          </div>
+          <div class="trust-strip">
+            <div><strong>£5.25</strong>90g Soap Bar</div>
+            <div><strong>Free UK</strong>Orders £40+</div>
+            <div><strong>100% Free</strong>Palm Oil &amp; SLS</div>
+            <div><strong>Devon</strong>Small-Batch</div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="./img/hero-soaps.jpg" alt="Handcrafted natural botanical soap bars" fetchpriority="high" width="1200" height="900">
+        </div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker" style="margin-bottom:4px;">Apothecary Range</span>
+            <h2>Botanical soaps &amp; plastic-free essentials</h2>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="all">All</button>
+            <button type="button" class="tab" data-tab="bars">Soap Bars</button>
+            <button type="button" class="tab" data-tab="home">Hair &amp; Home</button>
+            <button type="button" class="tab" data-tab="gifts">Gifts &amp; Dishes</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="prodGrid">
+          <article class="prod" data-cat="bars">
+            <div class="prod-img"><img src="./img/soap-lavender.jpg" alt="Organic Shea Butter botanical soap bar" loading="lazy" width="1200" height="900"></div>
+            <div class="prod-body">
+              <span class="prod-meta">90g · Organic Fairtrade Cotton Wrap</span>
+              <h3>Organic Shea Butter Soap</h3>
+              <p>Deeply nourishing cold-process bar crafted with organic shea butter and pure ecological oils for sensitive skin.</p>
+              <div class="prod-foot">
+                <span class="price">£5.25</span>
+                <button type="button" class="add-cart" data-name="Organic Shea Butter Soap (90g)" data-price="5.25">Add to Basket</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod" data-cat="bars">
+            <div class="prod-img"><img src="./img/hero-soaps.jpg" alt="Avocado Oil and Rosehip Oil natural soaps" loading="lazy" width="1200" height="900"></div>
+            <div class="prod-body">
+              <span class="prod-meta">90g · Botanical Oil Range</span>
+              <h3>Avocado &amp; Rosehip Oil Soaps</h3>
+              <p>Rich in natural plant lipids and vitamins — also available in Organic Cocoa Butter, Jojoba Oil, and Unscented.</p>
+              <div class="prod-foot">
+                <span class="price">£5.25</span>
+                <button type="button" class="add-cart" data-name="Avocado & Rosehip Oil Soap (90g)" data-price="5.25">Add to Basket</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod" data-cat="bars">
+            <div class="prod-img"><img src="./img/soap-minimal.jpg" alt="Unscented pure natural ethical soap" loading="lazy" width="1200" height="1800"></div>
+            <div class="prod-body">
+              <span class="prod-meta">90g · Fragrance-Free</span>
+              <h3>Pure Unscented Ethical Bar</h3>
+              <p>Gentle, pure ecological oils with zero essential oils or synthetic fragrance — ideal for delicate skin.</p>
+              <div class="prod-foot">
+                <span class="price">£5.25</span>
+                <button type="button" class="add-cart" data-name="Pure Unscented Soap (90g)" data-price="5.25">Add to Basket</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod" data-cat="home">
+            <div class="prod-img"><img src="./img/soap-dish.jpg" alt="Solid shampoo and laundry soap bar on wood" loading="lazy" width="1200" height="1800"></div>
+            <div class="prod-body">
+              <span class="prod-meta">Plastic-Free Bathroom</span>
+              <h3>Solid Shampoo &amp; Laundry Bars</h3>
+              <p>Replace single-use plastic bottles with concentrated, biodegradable shampoo and natural laundry bars.</p>
+              <div class="prod-foot">
+                <span class="price">£6.50</span>
+                <button type="button" class="add-cart" data-name="Solid Shampoo / Laundry Bar" data-price="6.50">Add to Basket</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod" data-cat="gifts">
+            <div class="prod-img"><img src="./img/soap-minimal.jpg" alt="Plastic-free bathroom gift box set" loading="lazy" width="1200" height="1800"></div>
+            <div class="prod-body">
+              <span class="prod-meta">Eco Wrapped Gift Set</span>
+              <h3>Make a Change Gift Box</h3>
+              <p>Curated trio of Devon handmade soaps with eco wrapping and greeting card — ready to gift with zero plastic.</p>
+              <div class="prod-foot">
+                <span class="price">£18.50</span>
+                <button type="button" class="add-cart" data-name="Make a Change Gift Box" data-price="18.50">Add to Basket</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod" data-cat="gifts">
+            <div class="prod-img"><img src="./img/soap-dish.jpg" alt="Wooden soap dish and natural brushes" loading="lazy" width="1200" height="1800"></div>
+            <div class="prod-body">
+              <span class="prod-meta">Bathroom Accessories</span>
+              <h3>Soap Dishes &amp; Natural Brushes</h3>
+              <p>Draining wooden soap dishes and natural-bristle accessories to keep your handmade bars dry and long-lasting.</p>
+              <div class="prod-foot">
+                <span class="price">£8.00</span>
+                <button type="button" class="add-cart" data-name="Wooden Soap Dish" data-price="8.00">Add to Basket</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ethos" class="ethos">
+      <div class="container ethos-grid">
+        <div class="ethos-photo">
+          <img src="./img/soap-minimal.jpg" alt="Minimal plastic-free organic soap packaging" loading="lazy" width="1200" height="1800">
+        </div>
+        <div>
+          <span class="kicker">Reduce · Reuse · Recycle · Return to the Earth</span>
+          <h2 class="serif" style="font-size:clamp(2rem,3.3vw,2.8rem); margin:0 0 14px; line-height:1.1;">What goes on your skin matters as much as what you eat.</h2>
+          <p style="color:var(--muted); margin:0;">Every bar of Emma's Soap is crafted in small batches in Devon using pure ecological oils, with zero synthetic detergents or petroleum derivatives, and wrapped in reusable organic fairtrade cotton.</p>
+          <div class="ethos-list">
+            <div class="ethos-item"><strong>Organic Fairtrade Cotton</strong><span>Zero plastic film — reuse the cloth wrap or compost at end of life.</span></div>
+            <div class="ethos-item"><strong>Zero Palm Oil or SLS</strong><span>No mineral oil, no parabens, no artificial fragrances.</span></div>
+            <div class="ethos-item"><strong>Soap Off-Cuts Available</strong><span>Nothing goes to waste from our Devon cutting table.</span></div>
+            <div class="ethos-item"><strong>Fair Trade Ingredients</strong><span>Ethically sourced cocoa butter, shea, jojoba &amp; avocado oils.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subscriptions">
+      <div class="container">
+        <div class="sub-band" id="wholesale">
+          <div>
+            <span class="kicker" style="color:#A7C4B2;">Subscriptions &amp; UK Stockists</span>
+            <h2>Monthly Soap Boxes or Wholesale for Your Shop</h2>
+            <p>Never run out of plastic-free bars with our Subscription Boxes, or stock Emma's Soap in your independent farm shop, zero-waste refill store, or boutique.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start;">
+            <a href="mailto:hello@emmassoap.co.uk?subject=Soap%20Subscription%20Enquiry" class="btn" style="background:#fff; color:var(--ink);">Subscription Enquiry</a>
+            <a href="mailto:hello@emmassoap.co.uk?subject=Wholesale%20Stockist%20Enquiry" class="btn" style="border-color:rgba(255,255,255,0.4); color:#fff;">Become a Stockist</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-row">
+        <div>
+          <strong class="serif" style="font-size:1.3rem; color:var(--ink);">Emma's Soap</strong>
+          <div>Handmade in Devon, England · Tel: 0781 575 8204 · hello@emmassoap.co.uk</div>
+        </div>
+        <div style="text-align:right;">
+          <div>Instagram: @emmassoap · Free UK delivery over £40</div>
+          <div style="margin-top:4px; font-size:0.8rem;">Concept demo by Shopino — not the official website of Emma's Soap.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-bg" id="bBg" role="dialog" aria-modal="true" aria-label="Shopping basket">
+    <div class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong class="serif" style="font-size:1.45rem;">Your Basket</strong>
+        <button type="button" id="closeBasket" style="border:0;background:none;font-size:1.5rem;cursor:pointer;">&times;</button>
+      </div>
+      <div id="freeShipMsg" style="font-size:0.82rem; color:var(--sage); margin-top:8px;">Add £40.00 more for Free UK Delivery</div>
+      <div class="progress-bar"><div class="progress-fill" id="shipFill"></div></div>
+      <div id="bList" style="flex:1; overflow-y:auto; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:10px 0;"></div>
+      <div style="padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-weight:600; margin-bottom:12px;">
+          <span>Subtotal</span><span id="bTotal">£0.00</span>
+        </div>
+        <a id="bCheckout" href="mailto:hello@emmassoap.co.uk?subject=Emma%27s%20Soap%20Order%20Enquiry" class="btn btn-dark" style="width:100%;">Continue to Order Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const items = [];
+    const bBg = document.getElementById('bBg');
+    const bList = document.getElementById('bList');
+    const bCount = document.getElementById('bCount');
+    const bTotal = document.getElementById('bTotal');
+    const shipFill = document.getElementById('shipFill');
+    const freeShipMsg = document.getElementById('freeShipMsg');
+
+    function renderBasket() {
+      bCount.textContent = items.length;
+      const sum = items.reduce((a, b) => a + b.price, 0);
+      bTotal.textContent = '£' + sum.toFixed(2);
+      const pct = Math.min(100, (sum / 40) * 100);
+      shipFill.style.width = pct + '%';
+      freeShipMsg.textContent = sum >= 40
+        ? 'You unlocked Free UK Delivery!'
+        : 'Add £' + (40 - sum).toFixed(2) + ' more for Free UK Delivery';
+      bList.innerHTML = items.length
+        ? items.map((it, idx) => '<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.88rem;"><span>' + it.name + '</span><span>£' + it.price.toFixed(2) + ' <button type="button" data-i="' + idx + '" style="border:0;background:none;color:var(--clay);cursor:pointer;">&times;</button></span></div>').join('')
+        : '<p style="color:var(--muted);font-size:0.88rem;">Your basket is currently empty.</p>';
+    }
+    renderBasket();
+
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        items.push({ name: btn.dataset.name, price: parseFloat(btn.dataset.price) });
+        renderBasket();
+        const t = btn.textContent;
+        btn.textContent = 'Added ✓';
+        setTimeout(() => btn.textContent = t, 850);
+      });
+    });
+    bList.addEventListener('click', e => {
+      if (e.target.dataset.i !== undefined) { items.splice(Number(e.target.dataset.i), 1); renderBasket(); }
+    });
+    document.getElementById('openBasket').addEventListener('click', () => bBg.classList.add('open'));
+    document.getElementById('closeBasket').addEventListener('click', () => bBg.classList.remove('open'));
+    bBg.addEventListener('click', e => { if (e.target === bBg) bBg.classList.remove('open'); });
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const c = t.dataset.tab;
+        document.querySelectorAll('#prodGrid .prod').forEach(p => {
+          p.style.display = (c === 'all' || p.dataset.cat === c) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

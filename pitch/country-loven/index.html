@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Country L'Oven — Artisan Sourdough Bakery in Sherwood Park, AB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF7F0;
+      --surface: #FFFDF9;
+      --surface-warm: #F3EAD9;
+      --ink: #2C1D13;
+      --muted: #6B5748;
+      --accent: #B85C2A;
+      --accent-dark: #93451B;
+      --sage: #516147;
+      --border: #E5DAC8;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(44, 29, 19, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .serif { font-family: 'Fraunces', Georgia, serif; }
+
+    /* Header */
+    .topbar {
+      background: var(--ink);
+      color: #F6EDE0;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .topbar strong { color: #F2B585; font-weight: 600; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 247, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a { font-size: 0.93rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+    nav a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn-primary { background: var(--accent); color: #FFFDF9; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: #FFFDF9; }
+    .bag-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .bag-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* Hero */
+    .hero { padding: 48px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--sage);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.35rem, 4.6vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 50ch;
+      margin: 0 0 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-meta div span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .hero-meta div strong { font-size: 0.95rem; font-weight: 600; }
+    .hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-width: 280px;
+    }
+    .hero-badge strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .hero-badge span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      margin: 6px 0 0;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #FFFDF9; border-color: var(--ink); }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-warm); }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-tag { color: var(--sage); margin-bottom: 6px; }
+    .card h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .add-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent); color: #fff; }
+
+    /* Story & Schedule */
+    .split-band {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .info-box h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.4rem;
+      margin: 0 0 12px;
+    }
+    .market-list { list-style: none; padding: 0; margin: 16px 0 0; }
+    .market-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    .market-list li:last-child { border-bottom: 0; }
+    .market-list span { color: var(--muted); }
+
+    /* Craft Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .pillar {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .pillar .num { color: var(--accent); font-weight: 600; margin-bottom: 10px; display: block; }
+    .pillar h3 { font-family: 'Fraunces', Georgia, serif; margin: 0 0 8px; font-size: 1.18rem; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 29, 19, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(400px, 100%);
+      background: var(--surface);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(0,0,0,0.15);
+    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .drawer-items { flex: 1; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .drawer-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 0.94rem; }
+    .drawer-row button { border: 0; background: none; color: var(--accent); cursor: pointer; font-weight: 600; }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: #E7DCCB;
+      padding: 44px 0 28px;
+    }
+    .foot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .foot-note {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: #B8A792;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .schedule-grid { grid-template-columns: 1fr; }
+      .menu-grid, .pillars { grid-template-columns: 1fr; }
+      .hero { padding: 32px 0 44px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Small-Batch Home Bakery · <strong>Sherwood Park, AB</strong> · AHS Food Safe Certified
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">CL</span>
+        <span>Country L'Oven</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#menu">Sourdough Menu</a>
+        <a href="#markets">2027 Markets</a>
+        <a href="#pickup">Pickup</a>
+        <a href="#craft">Our Craft</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="bag-btn" id="openBag" aria-label="Open pre-order list">
+          Pre-Order <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow mono">Live · Love · Eat · Sourdough</span>
+          <h1>Slow-fermented sourdough, baked fresh in Sherwood Park.</h1>
+          <p class="lead">Simple ingredients, small batches, and rustic flavors — from crusty classic boules and garlic parmesan herb focaccia to weekend cinnamon rolls, ready for local pickup or Farmers Market days.</p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">Explore This Week's Bake</a>
+            <a href="#markets" class="btn btn-outline">Farmers Market Schedule</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <span>Location</span>
+              <strong>Sherwood Park, AB</strong>
+            </div>
+            <div>
+              <span>Certification</span>
+              <strong>AHS Food Safe</strong>
+            </div>
+            <div>
+              <span>Order Direct</span>
+              <strong>780-907-8378</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="./img/hero-loaf.jpg" alt="Freshly baked crusty artisan sourdough loaf" fetchpriority="high" width="1200" height="800">
+          <div class="hero-badge">
+            <strong>Pre-Orders Open for Pickup</strong>
+            <span>Classic Boule · Cinnamon Rolls · Herb Focaccia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono" style="color:var(--accent)">Small-Batch Menu</span>
+            <h2>Baked fresh for pre-order &amp; market days</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter menu">
+            <button type="button" class="filter-btn active" data-filter="all">All Bakes</button>
+            <button type="button" class="filter-btn" data-filter="loaves">Loaves &amp; Bread</button>
+            <button type="button" class="filter-btn" data-filter="savory">Savory</button>
+            <button type="button" class="filter-btn" data-filter="sweet">Sweet Treats</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <article class="card" data-cat="loaves">
+            <div class="card-img"><img src="./img/hero-loaf.jpg" alt="Classic sourdough boule" loading="lazy" width="1200" height="800"></div>
+            <div class="card-body">
+              <span class="mono card-tag">Signature Loaf</span>
+              <h3>Classic Sourdough Loaf or Boule</h3>
+              <p>Naturally leavened with our house starter for a crisp caramelized crust and open, tender crumb.</p>
+              <div class="card-foot">
+                <span class="mono" style="color:var(--muted)">Pre-Order Favorite</span>
+                <button type="button" class="add-btn" data-item="Classic Sourdough Loaf / Boule">+ Add to Request</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="savory">
+            <div class="card-img"><img src="./img/focaccia.jpg" alt="Garlic parmesan herb sourdough focaccia" loading="lazy" width="1200" height="1798"></div>
+            <div class="card-body">
+              <span class="mono card-tag">Savory Bake</span>
+              <h3>Garlic Parmesan Herb Focaccia</h3>
+              <p>Dimpled olive-oil sourdough focaccia finished with roasted garlic, aged parmesan, and garden herbs.</p>
+              <div class="card-foot">
+                <span class="mono" style="color:var(--muted)">Market Best-Seller</span>
+                <button type="button" class="add-btn" data-item="Garlic Parmesan Herb Focaccia">+ Add to Request</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="sweet">
+            <div class="card-img"><img src="./img/cinnamon-rolls.jpg" alt="Warm sourdough cinnamon rolls" loading="lazy" width="1200" height="2133"></div>
+            <div class="card-body">
+              <span class="mono card-tag">Weekend Sweet</span>
+              <h3>Sourdough Cinnamon Rolls</h3>
+              <p>Pillow-soft naturally fermented rolls swirled with brown sugar and warm cinnamon spice.</p>
+              <div class="card-foot">
+                <span class="mono" style="color:var(--muted)">Small Batch</span>
+                <button type="button" class="add-btn" data-item="Sourdough Cinnamon Rolls">+ Add to Request</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="loaves">
+            <div class="card-img"><img src="./img/bread-display.jpg" alt="Assorted artisan sourdough breads and sandwich loaves" loading="lazy" width="1200" height="900"></div>
+            <div class="card-body">
+              <span class="mono card-tag">Everyday Staples</span>
+              <h3>Sandwich Bread &amp; Pull-Apart Loaf</h3>
+              <p>Soft, sliceable sourdough sandwich loaves plus shareable sweet and savory pull-apart loaves.</p>
+              <div class="card-foot">
+                <span class="mono" style="color:var(--muted)">Family Favorite</span>
+                <button type="button" class="add-btn" data-item="Sandwich Bread / Pull-Apart Loaf">+ Add to Request</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="savory">
+            <div class="card-img"><img src="./img/bread-display.jpg" alt="Sourdough bagels, buns, pretzels and pizza dough" loading="lazy" width="1200" height="900"></div>
+            <div class="card-body">
+              <span class="mono card-tag">Savory &amp; Dough</span>
+              <h3>Bagels, Buns, Pretzels &amp; Pizza Dough</h3>
+              <p>Chewy sourdough bagels, dinner rolls, soft pretzels, and ready-to-stretch sourdough pizza dough.</p>
+              <div class="card-foot">
+                <span class="mono" style="color:var(--muted)">Rotating Flavors</span>
+                <button type="button" class="add-btn" data-item="Sourdough Bagels / Buns / Pizza Dough">+ Add to Request</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="sweet">
+            <div class="card-img"><img src="./img/cinnamon-rolls.jpg" alt="Sourdough cookies, muffins and sweet loaves" loading="lazy" width="1200" height="2133"></div>
+            <div class="card-body">
+              <span class="mono card-tag">Bakery Treats</span>
+              <h3>Sweet Loaves, Cookies &amp; Muffins</h3>
+              <p>Rotating seasonal sweet loaves, tender muffins, and sourdough-discard cookies for coffee mornings.</p>
+              <div class="card-foot">
+                <span class="mono" style="color:var(--muted)">Market Rotation</span>
+                <button type="button" class="add-btn" data-item="Sweet Loaves / Cookies / Muffins">+ Add to Request</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="markets" class="split-band">
+      <div class="container schedule-grid">
+        <div class="info-box">
+          <span class="mono" style="color:var(--accent)">Where To Find Us</span>
+          <h3>2027 Farmers Market &amp; Events</h3>
+          <p style="color:var(--muted); margin:0;">Our menu rotates each market week. Pre-orders are welcome for quick Farmers Market pickup.</p>
+          <ul class="market-list">
+            <li><strong>Sherwood Park Farmers Market</strong><span>Every Wednesday · 3–7 pm</span></li>
+            <li><strong>Wholly Handmade</strong><span>Feb 6–7 · Apr 24–25 · May 22–23</span></li>
+            <li><strong>NOSH Food Festival</strong><span>March 20–21</span></li>
+            <li><strong>Edmonton &amp; Calgary ChocoFest</strong><span>Apr 10–11 · May 14–15</span></li>
+            <li><strong>Canada Day at Festival Place</strong><span>July 1</span></li>
+          </ul>
+        </div>
+
+        <div class="info-box" id="pickup">
+          <span class="mono" style="color:var(--sage)">Local Pickup &amp; Custom Orders</span>
+          <h3>Order Direct in Sherwood Park</h3>
+          <p style="color:var(--muted); margin:0 0 18px;">Build your pre-order list on this page, or text/email directly for special or large event orders.</p>
+          <ul class="market-list">
+            <li><strong>Pickup Point</strong><span>Array Wellness, 211-2 Athabascan Ave</span></li>
+            <li><strong>Outdoor Market</strong><span>Emerald Hills Canadian Tire (to mid-Oct)</span></li>
+            <li><strong>Indoor Market</strong><span>Sherwood Park Community Centre</span></li>
+            <li><strong>Text Orders</strong><span>780-907-8378</span></li>
+            <li><strong>Email</strong><span>sourdough@countryloven.ca</span></li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a href="mailto:sourdough@countryloven.ca?subject=Country%20L%27Oven%20Pre-Order" class="btn btn-primary">Email Pre-Order Request</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono" style="color:var(--accent)">Why Country L'Oven</span>
+            <h2>Honest ingredients, zero shortcuts</h2>
+          </div>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="mono num">01 / Fermentation</span>
+            <h3>Modern &amp; Rustic Technique</h3>
+            <p>Long cold fermentation builds deep sourdough flavor and crisp crust without commercial shortcuts.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono num">02 / Small Batch</span>
+            <h3>Baked Fresh Each Week</h3>
+            <p>Every loaf, focaccia, and cinnamon roll is mixed, shaped, and baked in small batches for peak freshness.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono num">03 / Certified</span>
+            <h3>AHS Food Safe Home Bakery</h3>
+            <p>Proudly serving Sherwood Park families with simple ingredients and AHS Food Safe certification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <strong class="serif" style="font-size:1.3rem;">Country L'Oven</strong>
+          <p style="margin:6px 0 0; color:#C9BBA8; font-size:0.9rem;">Artisan Sourdough Home Bakery · Sherwood Park, Alberta</p>
+        </div>
+        <div style="font-size:0.9rem; color:#C9BBA8;">
+          <div>Text: 780-907-8378</div>
+          <div>Email: sourdough@countryloven.ca</div>
+        </div>
+      </div>
+      <div class="foot-note">
+        <span>Concept demo by Shopino — not the official website of Country L'Oven.</span>
+        <span>Sherwood Park, AB · AHS Food Safe Certified</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-label="Pre-order request">
+    <div class="drawer">
+      <div class="drawer-head">
+        <strong class="serif" style="font-size:1.25rem;">Your Pre-Order List</strong>
+        <button type="button" id="closeBag" style="border:0;background:none;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+      <div class="drawer-items" id="drawerItems">
+        <p style="color:var(--muted); font-size:0.92rem;">No items selected yet. Add loaves or treats from the menu to prepare your email pre-order.</p>
+      </div>
+      <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+        <a id="mailtoSubmit" href="mailto:sourdough@countryloven.ca?subject=Sourdough%20Pre-Order" class="btn btn-primary" style="width:100%;">Send Pre-Order via Email</a>
+        <small style="color:var(--muted); text-align:center;">Opens your email app addressed to sourdough@countryloven.ca</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bag = [];
+    const bagCount = document.getElementById('bagCount');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerItems = document.getElementById('drawerItems');
+    const mailtoSubmit = document.getElementById('mailtoSubmit');
+
+    function renderBag() {
+      bagCount.textContent = bag.length;
+      if (!bag.length) {
+        drawerItems.innerHTML = '<p style="color:var(--muted);font-size:0.92rem;">No items selected yet. Add loaves or treats from the menu to prepare your email pre-order.</p>';
+        mailtoSubmit.href = 'mailto:sourdough@countryloven.ca?subject=Sourdough%20Pre-Order';
+        return;
+      }
+      drawerItems.innerHTML = bag.map((item, i) =>
+        '<div class="drawer-row"><span>' + item + '</span><button type="button" data-rm="' + i + '">Remove</button></div>'
+      ).join('');
+      const body = encodeURIComponent('Hi Country L\'Oven,\n\nI would like to pre-order the following for pickup:\n- ' + bag.join('\n- ') + '\n\nName:\nPhone:\nPreferred pickup (Array Wellness / Farmers Market):');
+      mailtoSubmit.href = 'mailto:sourdough@countryloven.ca?subject=Country%20L%27Oven%20Pre-Order&body=' + body;
+    }
+
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        bag.push(btn.dataset.item);
+        renderBag();
+        const orig = btn.textContent;
+        btn.textContent = 'Added ✓';
+        setTimeout(() => btn.textContent = orig, 900);
+      });
+    });
+
+    drawerItems.addEventListener('click', (e) => {
+      if (e.target.dataset.rm !== undefined) {
+        bag.splice(Number(e.target.dataset.rm), 1);
+        renderBag();
+      }
+    });
+
+    document.getElementById('openBag').addEventListener('click', () => drawerBackdrop.classList.add('open'));
+    document.getElementById('closeBag').addEventListener('click', () => drawerBackdrop.classList.remove('open'));
+    drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open'); });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#menuGrid .card').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

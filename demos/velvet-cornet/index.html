@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass &amp; Velvet Room — Jazz Club on Frenchmen St, New Orleans</title>
+<meta name="description" content="Intimate acoustic jazz listening room and Sazerac bar at 619 Frenchmen Street, Marigny, New Orleans. Two live sets nightly.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0C14;
+  --plum:#181222;
+  --plum-2:#231A31;
+  --cream:#F3ECE0;
+  --muted:#A79FB2;
+  --brass:#D9A441;
+  --crimson:#C43844;
+  --line:rgba(217,164,65,.24);
+  --display:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--cream);
+  font:400 15.5px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1180px,calc(100% - 2.4rem));margin-inline:auto}
+
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(11,12,20,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{
+  display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:1rem;
+}
+.brand{font:600 1.35rem/1 var(--display);color:var(--brass);letter-spacing:.01em}
+.brand small{
+  display:block;font:400 10px/1.3 var(--mono);color:var(--muted);
+  letter-spacing:.18em;text-transform:uppercase;margin-top:2px;
+}
+.nav{
+  display:flex;gap:1.7rem;
+  font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.nav a:hover{color:var(--brass)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.35rem;border:1px solid var(--brass);
+  font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  transition:all .16s ease;
+}
+.btn-brass{background:var(--brass);color:#120D05}
+.btn-brass:hover{background:#E7B657}
+.btn-out{color:var(--brass)}
+.btn-out:hover{background:rgba(217,164,65,.14)}
+
+/* Sultry Stage Hero */
+.hero{
+  padding:3.5rem 0 4.5rem;
+  background:radial-gradient(circle at 75% 25%, rgba(196,56,68,.18), transparent 48%),
+             radial-gradient(circle at 20% 80%, rgba(217,164,65,.12), transparent 50%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;
+}
+.marquee-pill{
+  display:inline-flex;align-items:center;gap:.6rem;
+  border:1px solid var(--crimson);color:#F6959C;background:rgba(196,56,68,.14);
+  padding:.38rem .85rem;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+.hero h1{
+  font:400 clamp(2.8rem,5.6vw,4.7rem)/1.03 var(--display);margin-bottom:1.15rem;
+}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero p{color:var(--muted);max-width:46ch;margin-bottom:1.9rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2rem}
+.tonight-box{
+  border:1px solid var(--line);background:var(--plum);padding:1.15rem 1.3rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.tonight-box small{display:block;font:500 10.5px var(--mono);color:var(--brass);text-transform:uppercase;letter-spacing:.14em}
+.tonight-box b{font:600 1.25rem/1.2 var(--display)}
+.tonight-sets{font:500 12px var(--mono);color:var(--cream)}
+
+.hero-frame{
+  border:1px solid var(--line);padding:10px;background:var(--plum);
+}
+.hero-frame img{width:100%;height:500px;object-fit:cover}
+
+/* Sections */
+.sec{padding:4.8rem 0;border-bottom:1px solid var(--line)}
+.sec-plum{background:var(--plum)}
+.kicker{
+  display:block;font:500 11px/1 var(--mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:.55rem;
+}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+  flex-wrap:wrap;margin-bottom:2.4rem;
+}
+.sec-head h2{font:400 clamp(2.1rem,4vw,3.3rem)/1.06 var(--display)}
+.sec-head p{max-width:44ch;color:var(--muted)}
+
+/* Signature: Perforated Printed-Ticket Gig Calendar */
+.tickets{display:grid;gap:1.25rem}
+.ticket{
+  display:grid;grid-template-columns:150px 1fr 220px;
+  background:var(--plum);border:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.ticket-date{
+  background:var(--plum-2);padding:1.4rem 1.1rem;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  border-right:2px dashed rgba(217,164,65,.4);
+}
+.ticket-date span{font:500 11px var(--mono);color:var(--brass);letter-spacing:.14em;text-transform:uppercase}
+.ticket-date b{font:600 2.5rem/1 var(--display);margin:.2rem 0}
+.ticket-date small{font:400 11px var(--mono);color:var(--muted)}
+
+.ticket-main{padding:1.4rem 1.7rem;display:flex;flex-direction:column;justify-content:center;gap:.4rem}
+.ticket-main h3{font:600 1.6rem/1.15 var(--display)}
+.ticket-inst{font:500 12px var(--mono);color:var(--brass);letter-spacing:.06em;text-transform:uppercase}
+.ticket-main p{font-size:14px;color:var(--muted)}
+
+.ticket-stub{
+  padding:1.3rem 1.4rem;border-left:2px dashed rgba(217,164,65,.4);
+  display:flex;flex-direction:column;justify-content:center;gap:.65rem;
+  background:rgba(11,12,20,.45);
+}
+.stub-meta{font:500 12px/1.5 var(--mono);color:var(--cream)}
+.stub-meta span{color:var(--muted);display:block;font-size:11px}
+
+/* Bar & Acoustics */
+.bar-split{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:center}
+.bar-photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bar-photos img{width:100%;height:340px;object-fit:cover;border:1px solid var(--line)}
+.drink-list{border-top:1px solid var(--line);margin-top:1.3rem}
+.drink{
+  display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;
+  border-bottom:1px solid rgba(217,164,65,.14);
+}
+.drink b{font:600 1.15rem/1.2 var(--display);display:block}
+.drink small{color:var(--muted);font-size:13.5px}
+.drink span{font:500 14px var(--mono);color:var(--brass);white-space:nowrap}
+
+/* Ticket Modal */
+dialog.tmodal{
+  margin:auto;max-width:500px;width:calc(100% - 2rem);
+  background:var(--plum);color:var(--cream);border:1px solid var(--brass);padding:0;
+}
+dialog.tmodal::backdrop{background:rgba(5,6,10,.76);backdrop-filter:blur(5px)}
+.tm-head{
+  padding:1.1rem 1.4rem;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.tm-body{padding:1.5rem;display:grid;gap:.95rem}
+.tm-body label{display:block;font:500 11px var(--mono);text-transform:uppercase;color:var(--brass);margin-bottom:.35rem}
+.tm-body input,.tm-body select{
+  width:100%;padding:.72rem .85rem;background:var(--bg);border:1px solid var(--line);
+  color:var(--cream);font:400 15px var(--sans);
+}
+.tm-msg{
+  padding:.8rem 1rem;border:1px solid var(--brass);background:rgba(217,164,65,.12);
+  color:var(--brass);font:400 12.5px/1.45 var(--mono);display:none;
+}
+.tm-msg.show{display:block}
+
+footer{padding:2.3rem 0;font:400 12.5px var(--mono);color:var(--muted)}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:900px){
+  .hero-grid,.bar-split{grid-template-columns:1fr}
+  .ticket{grid-template-columns:1fr}
+  .ticket-date{border-right:none;border-bottom:2px dashed rgba(217,164,65,.4);flex-direction:row;gap:.8rem}
+  .ticket-stub{border-left:none;border-top:2px dashed rgba(217,164,65,.4)}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .bar-photos{grid-template-columns:1fr}
+  .hero-frame img{height:340px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#">
+      The Brass &amp; Velvet Room
+      <small>619 Frenchmen St · New Orleans</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#calendar">Gig Calendar</a>
+      <a href="#bar">Bar &amp; Room</a>
+      <a href="#visit">House Rules</a>
+    </nav>
+    <button class="btn btn-brass" id="open-quick-book">Reserve Table</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="marquee-pill">Live Tonight · Doors 7:00 PM · 619 Frenchmen St</span>
+        <h1>Acoustic jazz, <em>cold rye</em>, and a Steinway six feet from your table.</h1>
+        <p>A 75-seat Marigny listening room built for unamplified horns, upright bass, and late-night New Orleans standards. Two seated sets every night, Tuesday through Sunday.</p>
+        <div class="hero-actions">
+          <a class="btn btn-brass" href="#calendar">Browse Gig Tickets</a>
+          <a class="btn btn-out" href="#bar">Cocktails &amp; Kitchen</a>
+        </div>
+        <div class="tonight-box">
+          <div>
+            <small>Tonight&rsquo;s Headliner</small>
+            <b>Marigny Brass Quartet ft. Leon Baptiste</b>
+          </div>
+          <div class="tonight-sets">8:00 PM &amp; 10:30 PM · $22 Cover</div>
+        </div>
+      </div>
+      <div class="hero-frame">
+        <img src="img/hero.jpg" alt="Close-up of a gleaming brass saxophone in warm club lighting" width="1400" height="2100">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Admit One · Seated Listening Room</span>
+          <h2>This Week&rsquo;s Gig Tickets</h2>
+        </div>
+        <p>Every ticket guarantees a candlelit bistro table or front-row velvet booth. Select any show to reserve a demo seat.</p>
+      </div>
+      <div class="tickets" id="tickets-list"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-plum" id="bar">
+    <div class="wrap bar-split">
+      <div class="bar-photos">
+        <img src="img/piano.jpg" alt="Black grand piano on the warm timber stage of The Brass and Velvet Room" width="1400" height="2100" loading="lazy">
+        <img src="img/cocktail.jpg" alt="Hand-stirred rye cocktail on the dark bar counter" width="1400" height="1865" loading="lazy">
+      </div>
+      <div>
+        <span class="kicker">Stirred Quietly During Sets</span>
+        <h2 style="font:400 clamp(2rem,3.6vw,3rem)/1.08 var(--display);margin-bottom:.8rem">The Sazerac Bar &amp; Late Kitchen</h2>
+        <p style="color:var(--muted)">No blenders, no noisy shakers while the trio is playing. Classic New Orleans pours and hot Creole plates served until 12:30 AM.</p>
+        <div class="drink-list">
+          <div class="drink">
+            <div><b>House Sazerac</b><small>6-year straight rye, Herbsaint rinse, Peychaud&rsquo;s bitters, lemon oil</small></div>
+            <span>$15</span>
+          </div>
+          <div class="drink">
+            <div><b>Vieux Carré</b><small>Cognac, rye whiskey, sweet vermouth, Bénédictine over hand-cut ice</small></div>
+            <span>$16</span>
+          </div>
+          <div class="drink">
+            <div><b>Frenchmen Street Dark &amp; Gumbo</b><small>Dark roux chicken &amp; andouille gumbo over popcorn rice</small></div>
+            <span>$14</span>
+          </div>
+          <div class="drink">
+            <div><b>Midnight Chicory Espresso &amp; Beignets</b><small>Three warm powdered pillows served after the 10:30 set</small></div>
+            <span>$11</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem">
+      <div>
+        <span class="kicker">Address &amp; Doors</span>
+        <h3 style="font:600 1.4rem var(--display);margin-bottom:.5rem">619 Frenchmen Street</h3>
+        <p style="color:var(--muted)">Faubourg Marigny, New Orleans, LA 70116. Doors open at 7:00 PM Tue–Sun. Walk-ins seated at the bar as space allows.</p>
+      </div>
+      <div>
+        <span class="kicker">Listening Room Etiquette</span>
+        <h3 style="font:600 1.4rem var(--display);margin-bottom:.5rem">Keep Conversation Low</h3>
+        <p style="color:var(--muted)">We ask guests to silence phones and skip flash photography so every solo—from brushed snare to bass—carries naturally across the room.</p>
+      </div>
+      <div>
+        <span class="kicker">Box Office</span>
+        <h3 style="font:600 1.4rem var(--display);margin-bottom:.5rem">(504) 555-0139</h3>
+        <p style="color:var(--muted)">Private quartet bookings &amp; group booths (6–10 guests): bookings@brassandvelvet.example</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="tmodal" id="tmodal">
+  <div class="tm-head">
+    <strong style="font:600 1.15rem var(--display);color:var(--brass)" id="tm-title">Reserve Table</strong>
+    <button id="tm-close" style="font:500 12px var(--mono);color:var(--muted)">CLOSE [×]</button>
+  </div>
+  <form class="tm-body" id="tm-form">
+    <div>
+      <label for="j-show">Selected Show</label>
+      <select id="j-show"></select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+      <div>
+        <label for="j-set">Set Time</label>
+        <select id="j-set"><option>8:00 PM First Set</option><option>10:30 PM Late Set</option></select>
+      </div>
+      <div>
+        <label for="j-seats">Seats</label>
+        <select id="j-seats"><option>2 Guests (Bistro Table)</option><option>4 Guests (Booth)</option><option>1 Guest (Bar Stool)</option></select>
+      </div>
+    </div>
+    <div>
+      <label for="j-name">Name on Door List</label>
+      <input id="j-name" required placeholder="Simone Laurent">
+    </div>
+    <button class="btn btn-brass" type="submit" style="width:100%">Confirm Door List (Demo)</button>
+    <div class="tm-msg" id="tm-msg" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>The Brass &amp; Velvet Room · 619 Frenchmen St, New Orleans, LA · 21+ After 9 PM</span>
+    <span>Concept demo by Shopino Studio — ticket reservations are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const GIGS = [
+  { day: "THU", num: "08", mo: "JAN", band: "Marigny Brass Quartet", inst: "Tenor Sax · Cornet · Upright Bass · Drums", desc: "Hard-swinging New Orleans traditional and 1960s Blue Note deep cuts.", sets: "8:00 PM & 10:30 PM", cover: "$22" },
+  { day: "FRI", num: "09", mo: "JAN", band: "Céleste Delacroix Trio", inst: "Steinway Grand · Bass · Brushed Drums", desc: "Late-night modal ballads, Bill Evans voicings, and original Bayou waltzes.", sets: "8:00 PM & 10:30 PM", cover: "$25" },
+  { day: "SAT", num: "10", mo: "JAN", band: "Treme Midnight Sextet", inst: "Trombone · Clarinet · Trumpet · Rhythm", desc: "Two high-energy sets celebrating classic Preservation-era brass arrangements.", sets: "8:00 PM & 10:45 PM", cover: "$28" },
+  { day: "SUN", num: "11", mo: "JAN", band: "Sunday Organ & Guitar Session", inst: "Hammond B3 · Hollow-Body Guitar · Drums", desc: "Soul-jazz grooves and warm Sunday evening standards. Reduced cover at the bar.", sets: "7:30 PM & 9:45 PM", cover: "$18" }
+];
+
+const listEl = document.getElementById("tickets-list");
+const modal = document.getElementById("tmodal");
+const showSel = document.getElementById("j-show");
+
+showSel.innerHTML = GIGS.map(g => `<option>${g.day} ${g.num} ${g.mo} — ${g.band} (${g.cover})</option>`).join("");
+
+listEl.innerHTML = GIGS.map((g, i) => `
+  <article class="ticket">
+    <div class="ticket-date"><span>${g.day}</span><b>${g.num}</b><small>${g.mo} · 2027</small></div>
+    <div class="ticket-main">
+      <div class="ticket-inst">${g.inst}</div>
+      <h3>${g.band}</h3>
+      <p>${g.desc}</p>
+    </div>
+    <div class="ticket-stub">
+      <div class="stub-meta"><span>SETS</span>${g.sets}</div>
+      <div class="stub-meta"><span>ADMISSION</span>${g.cover} / Seat</div>
+      <button class="btn btn-out book-gig" data-idx="${i}" style="padding:.58rem .9rem">Reserve Table</button>
+    </div>
+  </article>
+`).join("");
+
+function openModal(idx = 0) {
+  showSel.selectedIndex = idx;
+  document.getElementById("tm-msg").classList.remove("show");
+  modal.showModal();
+}
+document.querySelectorAll(".book-gig").forEach(b => b.addEventListener("click", () => openModal(Number(b.dataset.idx))));
+document.getElementById("open-quick-book").addEventListener("click", () => openModal(0));
+document.getElementById("tm-close").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+document.getElementById("tm-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("j-name").value.trim() || "Guest";
+  const show = showSel.value;
+  const set = document.getElementById("j-set").value;
+  const msg = document.getElementById("tm-msg");
+  msg.textContent = `DEMO TICKET HELD — ${name} for ${show} (${set}). No real payment or reservation was made.`;
+  msg.classList.add("show");
+});
+</script>
+</body>
+</html>

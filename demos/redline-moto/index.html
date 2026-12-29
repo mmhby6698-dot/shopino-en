@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazos Iron &amp; Moto — Custom Motorcycle Garage, Austin TX</title>
+<meta name="description" content="Bespoke cafe racers, trackers, engine rebuilds, and vintage motorcycle restoration on East Cesar Chavez in Austin, Texas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121110;
+  --steel:#1D1B18;
+  --steel-2:#272420;
+  --bone:#EDE8DF;
+  --muted:#9E978B;
+  --rust:#D95D24;
+  --brass:#C59B52;
+  --line:rgba(237,232,223,.14);
+  --display:"Bebas Neue",Impact,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--bone);
+  font:400 15.5px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1220px,calc(100% - 2.2rem));margin-inline:auto}
+
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(18,17,16,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{
+  display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:1rem;
+}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand-title{font:400 1.85rem/1 var(--display);letter-spacing:.06em}
+.brand-sub{font:500 10px/1 var(--mono);color:var(--brass);letter-spacing:.16em;text-transform:uppercase;display:block}
+.nav{
+  display:flex;gap:1.6rem;
+  font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+}
+.nav a:hover{color:var(--bone)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem 1.4rem;
+  font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;
+  transition:all .15s;
+}
+.btn-rust{background:var(--rust);color:var(--bone)}
+.btn-rust:hover{background:#BF4E1A}
+.btn-brass{border:1px solid var(--brass);color:var(--brass)}
+.btn-brass:hover{background:var(--brass);color:var(--bg)}
+
+/* Gritty Full-Bleed Workshop Hero */
+.hero{
+  position:relative;border-bottom:1px solid var(--line);
+  padding:4.5rem 0 3.5rem;
+  background:
+    linear-gradient(90deg, rgba(18,17,16,.94) 0%, rgba(18,17,16,.76) 52%, rgba(18,17,16,.38) 100%),
+    url("img/cafe-racer.jpg") center/cover no-repeat;
+  min-height:580px;display:flex;align-items:center;
+}
+.hero-inner{max-width:640px}
+.shop-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  border:1px solid var(--brass);color:var(--brass);
+  padding:.35rem .75rem;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+.hero h1{
+  font:400 clamp(3.6rem,8vw,6.4rem)/.9 var(--display);letter-spacing:.03em;
+  margin-bottom:1rem;
+}
+.hero h1 span{color:var(--rust)}
+.hero p{color:#CBC4B8;font-size:1.05rem;max-width:48ch;margin-bottom:1.85rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.85rem}
+
+.spec-ribbon{
+  background:var(--steel);border-bottom:1px solid var(--line);
+  font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;
+}
+.spec-ribbon .wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.spec-ribbon div{
+  padding:1.05rem .8rem;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:.3rem;
+}
+.spec-ribbon div:last-child{border-right:none}
+.spec-ribbon small{color:var(--muted);font-size:10px}
+.spec-ribbon b{color:var(--brass)}
+
+/* Sections */
+.sec{padding:4.8rem 0;border-bottom:1px solid var(--line)}
+.sec-steel{background:var(--steel)}
+.kicker{
+  display:block;font:600 11px/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--rust);margin-bottom:.55rem;
+}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+  flex-wrap:wrap;margin-bottom:2.4rem;
+}
+.sec-head h2{font:400 clamp(2.4rem,4.8vw,3.9rem)/.92 var(--display);letter-spacing:.03em}
+.sec-head p{max-width:44ch;color:var(--muted)}
+
+/* Signature: Build Spec-Sheet Inspector */
+.build-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.6rem;
+}
+.b-tab{
+  text-align:left;padding:1rem 1.15rem;border:1px solid var(--line);background:var(--steel);
+  transition:all .15s;
+}
+.b-tab:hover{border-color:var(--brass)}
+.b-tab.active{border-color:var(--rust);background:var(--steel-2)}
+.b-tab small{display:block;font:500 10.5px var(--mono);color:var(--brass);text-transform:uppercase;margin-bottom:3px}
+.b-tab b{font:400 1.45rem/1 var(--display);letter-spacing:.04em}
+
+.inspector{
+  display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);background:var(--steel);
+}
+.inspector img{width:100%;height:460px;object-fit:cover}
+.sheet{padding:2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.sheet h3{font:400 2.3rem/.95 var(--display);letter-spacing:.03em}
+.sheet p{color:var(--muted);font-size:.95rem}
+.spec-table{border-top:1px solid var(--line)}
+.spec-row{
+  display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;
+  border-bottom:1px solid var(--line);font:400 13px var(--mono);
+}
+.spec-row span:first-child{color:var(--muted);text-transform:uppercase}
+.spec-row span:last-child{color:var(--bone);text-align:right}
+
+/* Services */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.srv{
+  border:1px solid var(--line);background:var(--bg);padding:1.8rem;
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.srv-num{font:500 11px var(--mono);color:var(--brass)}
+.srv h3{font:400 1.85rem/1 var(--display);letter-spacing:.03em}
+.srv p{color:var(--muted);font-size:.94rem;flex:1}
+.srv-rate{
+  border-top:1px solid var(--line);padding-top:.85rem;
+  font:600 13px var(--mono);color:var(--rust);
+}
+
+/* Booking Form */
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:start}
+.shop-form{
+  border:1px solid var(--line);background:var(--steel);padding:2rem;display:grid;gap:1rem;
+}
+.s-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sfield label{display:block;font:500 11px var(--mono);text-transform:uppercase;color:var(--brass);margin-bottom:.35rem}
+.sfield input,.sfield select,.sfield textarea{
+  width:100%;padding:.75rem .85rem;background:var(--bg);border:1px solid var(--line);
+  color:var(--bone);font:400 15px var(--sans);
+}
+.sfield input:focus,.sfield select:focus,.sfield textarea:focus{outline:2px solid var(--rust)}
+.s-msg{
+  padding:.85rem 1rem;border:1px solid var(--brass);background:rgba(197,155,82,.12);
+  color:var(--brass);font:400 13px/1.4 var(--mono);display:none;
+}
+.s-msg.show{display:block}
+
+footer{padding:2.2rem 0;font:400 12px var(--mono);color:var(--muted)}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:920px){
+  .inspector,.srv-grid,.book-grid,.build-tabs{grid-template-columns:1fr}
+  .spec-ribbon .wrap{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .s-row,.spec-ribbon .wrap{grid-template-columns:1fr}
+  .inspector img{height:280px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="#D95D24" stroke-width="2"/>
+        <circle cx="18" cy="18" r="5" stroke="#C59B52" stroke-width="2"/>
+        <line x1="18" y1="2" x2="18" y2="10" stroke="#EDE8DF" stroke-width="2"/>
+        <line x1="18" y1="26" x2="18" y2="34" stroke="#EDE8DF" stroke-width="2"/>
+      </svg>
+      <span>
+        <span class="brand-title">Brazos Iron &amp; Moto</span>
+        <span class="brand-sub">East Austin · Texas</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#builds">Builds</a>
+      <a href="#services">Shop Work</a>
+      <a href="#book">Build Slots</a>
+    </nav>
+    <a class="btn btn-rust" href="#book">Book A Lift</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="shop-tag">2409 E Cesar Chavez · Austin, TX · Est. 2016</span>
+        <h1>Hand-Formed Steel. <span>Air-Cooled</span> Soul.</h1>
+        <p>We strip, fabricate, and tune vintage British, German, and Japanese twins into daily-ridable cafe racers and Hill Country trackers—built on three lifts in East Austin.</p>
+        <div class="hero-cta">
+          <a class="btn btn-rust" href="#builds">Inspect Recent Builds</a>
+          <a class="btn btn-brass" href="#services">Shop Rates &amp; Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="spec-ribbon">
+    <div class="wrap">
+      <div><small>Shop Rate</small><b>$135 / HR</b></div>
+      <div><small>Next Full Build Slot</small><b>MARCH 2027</b></div>
+      <div><small>Specialty</small><b>TRIUMPH · BMW · HONDA</b></div>
+      <div><small>Walk-In Hours</small><b>TUE–SAT 9AM–6PM</b></div>
+    </div>
+  </div>
+
+  <section class="sec" id="builds">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Shop Archive · Technical Dossiers</span>
+          <h2>Custom Builds Inspector</h2>
+        </div>
+        <p>Select a finished machine to inspect its donor chassis, engine work, exhaust fabrication, and shop hours.</p>
+      </div>
+
+      <div class="build-tabs" role="tablist" aria-label="Select custom motorcycle build">
+        <button class="b-tab active" data-build="0"><small>Build #041 · Cafe Racer</small><b>1979 Honda CB900F &ldquo;Caliche&rdquo;</b></button>
+        <button class="b-tab" data-build="1"><small>Build #038 · Twin Rebuild</small><b>2018 Triumph Bonneville &ldquo;Ironwood&rdquo;</b></button>
+        <button class="b-tab" data-build="2"><small>Build #035 · Garage Tracker</small><b>1976 BMW R90/6 &ldquo;Barton&rdquo;</b></button>
+      </div>
+
+      <div class="inspector" id="inspector"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-steel" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">No Catalog Bolt-Ons · TIG Welded In-House</span>
+          <h2>Garage Services</h2>
+        </div>
+        <p>From full frame-up bespoke builds to carb synchronization and top-end rebuilds before a Hill Country run.</p>
+      </div>
+      <div class="srv-grid">
+        <article class="srv">
+          <span class="srv-num">01 / BESPOKE COMMISSION</span>
+          <h3>Full Custom Build</h3>
+          <p>Subframe fabrication, hand-shaped aluminum tail, Motogadget wiring harness, powder-coated frame, and custom two-stage paint.</p>
+          <div class="srv-rate">FROM $14,500 + DONOR</div>
+        </article>
+        <article class="srv">
+          <span class="srv-num">02 / POWERTRAIN</span>
+          <h3>Engine &amp; Carb Rebuild</h3>
+          <p>Ultrasonic Mikuni/Keihin rebuilds, valve clearances, vapor-blasted cases, electronic ignition upgrades, and dyno jetting.</p>
+          <div class="srv-rate">$135 / HR SHOP LABOR</div>
+        </article>
+        <article class="srv">
+          <span class="srv-num">03 / CHASSIS &amp; METAL</span>
+          <h3>Fabrication &amp; Exhaust</h3>
+          <p>Custom stainless 2-into-1 headers, inverted fork swaps, Ohlins rear shock setup, and bespoke leather saddle upholstery.</p>
+          <div class="srv-rate">QUOTED PER BRIEF</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <span class="kicker">East Austin Shop Floor</span>
+        <h2 style="font:400 clamp(2.4rem,4.5vw,3.6rem)/.94 var(--display);letter-spacing:.03em;margin-bottom:1rem">Reserve A Lift Or Build Slot.</h2>
+        <p style="color:var(--muted);margin-bottom:1.4rem">Tell us what&rsquo;s sitting in your garage—or what you want us to source. We reply with an honest timeline and parts estimate within 48 hours.</p>
+        <p style="font:500 13px/1.8 var(--mono);color:var(--bone)">2409 E CESAR CHAVEZ ST, AUSTIN, TX 78702<br>SHOP LINE: (512) 555-0188<br>WRENCH@BRAZOSIRON.EXAMPLE</p>
+      </div>
+      <form class="shop-form" id="moto-form">
+        <div class="s-row">
+          <div class="sfield"><label for="m-name">Rider Name</label><input id="m-name" required placeholder="Travis Miller"></div>
+          <div class="sfield"><label for="m-email">Email</label><input id="m-email" type="email" required placeholder="travis@example.com"></div>
+        </div>
+        <div class="s-row">
+          <div class="sfield"><label for="m-bike">Year / Make / Model</label><input id="m-bike" required placeholder="1978 BMW R100/7"></div>
+          <div class="sfield">
+            <label for="m-work">Work Requested</label>
+            <select id="m-work">
+              <option>Full Custom Build Commission</option>
+              <option>Engine Rebuild / Carb Tune</option>
+              <option>Custom Exhaust / Fabrication</option>
+              <option>Vintage Restoration</option>
+            </select>
+          </div>
+        </div>
+        <div class="sfield">
+          <label for="m-notes">Build Notes</label>
+          <textarea id="m-notes" rows="3" placeholder="Current condition, riding goals, budget range..."></textarea>
+        </div>
+        <button class="btn btn-rust" type="submit" style="width:100%">Send Shop Ticket</button>
+        <div class="s-msg" id="m-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>BRAZOS IRON &amp; MOTO · 2409 E CESAR CHAVEZ ST, AUSTIN, TX</span>
+    <span>Concept demo by Shopino Studio — shop tickets and forms are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const BUILDS = [
+  {
+    img: "img/cafe-racer.jpg",
+    title: '1979 Honda CB900F "Caliche"',
+    desc: "Stripped to the bare double-cradle frame, fitted with inverted Showa forks, hand-welded 4-into-1 stainless exhaust, and pearl-white aluminum tank.",
+    specs: [
+      ["Engine", "901cc DOHC Inline-4, Keihin CR29 carbs"],
+      ["Front End", "GSX-R750 inverted forks, Cognito triple"],
+      ["Exhaust", "In-house TIG 4-into-1 brushed stainless"],
+      ["Electronics", "Motogadget m.unit Blue + lithium under-tray"],
+      ["Shop Hours", "210 hrs · Delivered Oct 2026"]
+    ]
+  },
+  {
+    img: "img/engine.jpg",
+    title: '2018 Triumph Bonneville "Ironwood"',
+    desc: "Blacked-out parallel twin built for backroad torque: custom ceramic-coated headers, machined engine covers, and Ohlins piggyback rear shocks.",
+    specs: [
+      ["Engine", "1200cc High-Torque Twin, Stage-2 cam"],
+      ["Cases", "Satin wrinkle-black powder & brushed fins"],
+      ["Suspension", "Ohlins Blackline rear + Andreani cartridges"],
+      ["Brakes", "Brembo radial master, floating rotors"],
+      ["Shop Hours", "115 hrs · Delivered Aug 2026"]
+    ]
+  },
+  {
+    img: "img/garage.jpg",
+    title: '1976 BMW R90/6 "Barton"',
+    desc: "An understated East Austin daily tracker: vapor-blasted boxer cases, custom scrambler subframe, high-mount mufflers, and dual-sport rubber.",
+    specs: [
+      ["Engine", "898cc Airhead Boxer, Siebenrock 1000cc kit"],
+      ["Subframe", "Hand-bent 4130 chromoly loop + leather seat"],
+      ["Ignition", "Silent Hektik optical electronic ignition"],
+      ["Tires", "Heidenau K60 Scout dual-sport"],
+      ["Shop Hours", "185 hrs · Delivered Jun 2026"]
+    ]
+  }
+];
+
+const insp = document.getElementById("inspector");
+function renderBuild(i) {
+  const b = BUILDS[i];
+  insp.innerHTML = `
+    <img src="${b.img}" alt="${b.title}" width="1400" height="1400">
+    <div class="sheet">
+      <div>
+        <span class="kicker">Verified Shop Build Sheet</span>
+        <h3>${b.title}</h3>
+        <p style="margin-top:.6rem">${b.desc}</p>
+      </div>
+      <div class="spec-table">
+        ${b.specs.map(([k, v]) => `<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join("")}
+      </div>
+      <a class="btn btn-brass" href="#book" style="width:fit-content">Commission Similar Build</a>
+    </div>
+  `;
+}
+renderBuild(0);
+
+document.querySelectorAll(".b-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".b-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderBuild(Number(btn.dataset.build));
+  });
+});
+
+document.getElementById("moto-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("m-name").value.trim() || "Rider";
+  const bike = document.getElementById("m-bike").value.trim() || "your bike";
+  const msg = document.getElementById("m-msg");
+  msg.textContent = `SHOP TICKET LOGGED (DEMO) — Thanks, ${name}. Noted ${bike} for preview. No real submission was sent.`;
+  msg.classList.add("show");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

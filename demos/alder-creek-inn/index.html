@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Creek Farmhouse — Vermont Inn &amp; Breakfast Table</title>
+<meta name="description" content="An eight-room 1840s farmhouse inn and orchard cabin retreat in Stowe Hollow, Vermont. Wood-fired mornings, meadow trails, and slow seasons.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#F7F3EC;
+  --linen-2:#EFE8DC;
+  --spruce:#24352B;
+  --spruce-dark:#1A271F;
+  --cedar:#8C5E3C;
+  --ink:#1E1D1A;
+  --muted:#635E56;
+  --rule:rgba(30,29,26,.14);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--linen);color:var(--ink);
+  font:400 15.5px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1160px,calc(100% - 2.4rem));margin-inline:auto}
+
+/* Centered Editorial Masthead */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:rgba(247,243,236,.94);
+  backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:40;
+}
+.masthead-inner{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  min-height:76px;gap:1rem;
+}
+.nav-left,.nav-right{
+  display:flex;align-items:center;gap:1.6rem;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+.nav-right{justify-content:flex-end}
+.nav-left a:hover,.nav-right a:hover{color:var(--spruce)}
+.logo{
+  text-align:center;font:500 1.65rem/1 var(--serif);letter-spacing:.04em;
+}
+.logo small{
+  display:block;font:500 10px/1.3 var(--sans);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cedar);margin-top:3px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.76rem 1.45rem;border-radius:2px;
+  font:500 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.btn-spruce{background:var(--spruce);color:var(--linen);border:1px solid var(--spruce)}
+.btn-spruce:hover{background:var(--spruce-dark)}
+.btn-ghost{border:1px solid var(--spruce);color:var(--spruce)}
+.btn-ghost:hover{background:var(--spruce);color:var(--linen)}
+
+/* Editorial Hero */
+.hero{padding:3.4rem 0 4.5rem}
+.hero-top{
+  text-align:center;max-width:740px;margin:0 auto 2.6rem;
+}
+.eyebrow{
+  font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cedar);margin-bottom:1rem;display:inline-block;
+}
+.hero h1{
+  font:400 clamp(2.8rem,5.8vw,4.7rem)/1.04 var(--serif);
+  letter-spacing:-.01em;margin-bottom:1.1rem;
+}
+.hero h1 em{font-style:italic;color:var(--spruce)}
+.hero p{color:var(--muted);max-width:52ch;margin:0 auto 1.6rem}
+.hero-frame{
+  position:relative;overflow:hidden;border:1px solid var(--rule);
+}
+.hero-frame img{width:100%;height:clamp(340px,54vh,560px);object-fit:cover}
+.hero-note{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  padding:.95rem 0;border-bottom:1px solid var(--rule);
+  font-size:13px;color:var(--muted);
+}
+
+/* Sections */
+.sec{padding:4.8rem 0;border-top:1px solid var(--rule)}
+.sec-tint{background:var(--linen-2)}
+.sec-title{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:2.8rem;
+}
+.sec-title h2{font:400 clamp(2.1rem,4vw,3.3rem)/1.06 var(--serif)}
+.sec-title h2 em{font-style:italic;color:var(--cedar)}
+.sec-title p{color:var(--muted);max-width:46ch;justify-self:end}
+
+/* Rooms Editorial Showcase */
+.rooms-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;
+}
+.room-card{
+  background:var(--linen);border:1px solid var(--rule);
+  display:flex;flex-direction:column;
+}
+.room-card img{width:100%;height:260px;object-fit:cover}
+.room-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;gap:.7rem}
+.room-meta{
+  display:flex;justify-content:space-between;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--cedar);
+}
+.room-body h3{font:500 1.75rem/1.1 var(--serif)}
+.room-body p{font-size:.94rem;color:var(--muted);flex:1}
+.room-list{
+  list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0 .8rem;
+}
+.room-list li{
+  font-size:11.5px;padding:.24rem .6rem;background:var(--linen-2);color:var(--ink);
+}
+.room-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:1rem;border-top:1px solid var(--rule);
+}
+.room-price{font:500 1.35rem/1 var(--serif)}
+.room-price small{font:400 12px var(--sans);color:var(--muted)}
+
+/* Breakfast Table */
+.table-split{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+}
+.table-split img{width:100%;height:430px;object-fit:cover;border:1px solid var(--rule)}
+.menu-sheet{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:1.5rem 0;margin-top:1.4rem}
+.menu-item{
+  display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;
+  border-bottom:1px solid var(--rule);
+}
+.menu-item:last-child{border-bottom:none}
+.menu-item b{font:500 1.25rem/1.2 var(--serif);display:block}
+.menu-item span{font-size:.88rem;color:var(--muted)}
+.menu-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cedar);white-space:nowrap;align-self:center}
+
+/* Signature: Stay Estimator & Booking Request */
+.book-wrap{
+  background:var(--spruce);color:var(--linen);padding:3rem;
+  display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:start;
+}
+.book-wrap .eyebrow{color:#D5B99B}
+.book-wrap h2{font:400 clamp(2.1rem,3.6vw,3rem)/1.08 var(--serif);margin-bottom:.9rem}
+.book-wrap p{color:rgba(247,243,236,.78);margin-bottom:1.5rem}
+.estimate-card{
+  border:1px solid rgba(247,243,236,.22);padding:1.4rem;
+  background:rgba(255,255,255,.04);
+}
+.est-row{
+  display:flex;justify-content:space-between;padding:.5rem 0;
+  border-bottom:1px solid rgba(247,243,236,.12);font-size:14px;
+}
+.est-total{
+  display:flex;justify-content:space-between;padding-top:.9rem;margin-top:.3rem;
+  font:500 1.55rem/1 var(--serif);color:#F2DEC4;
+}
+.book-form{display:grid;gap:1rem}
+.book-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bfield{display:flex;flex-direction:column;gap:.35rem}
+.bfield label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D5B99B}
+.bfield input,.bfield select{
+  background:rgba(247,243,236,.08);border:1px solid rgba(247,243,236,.28);
+  color:var(--linen);padding:.74rem .85rem;font:400 14.5px var(--sans);
+}
+.bfield select option{background:var(--spruce);color:var(--linen)}
+.check-row{display:flex;align-items:center;gap:.6rem;font-size:13.5px;color:rgba(247,243,236,.88)}
+.btn-linen{
+  background:var(--linen);color:var(--spruce);border:1px solid var(--linen);
+  padding:.9rem 1.4rem;font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+}
+.btn-linen:hover{background:#EAE1D1}
+.book-confirm{
+  padding:.9rem 1rem;background:rgba(213,185,155,.16);border:1px solid #D5B99B;
+  font-size:13.5px;display:none;
+}
+.book-confirm.show{display:block}
+
+/* Guest Notes (Monograms only, no faces) */
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.note-card{border-top:1px solid var(--ink);padding-top:1.3rem}
+.note-card blockquote{font:italic 400 1.25rem/1.45 var(--serif);margin-bottom:1rem}
+.note-author{display:flex;align-items:center;gap:.75rem;font-size:13px;color:var(--muted)}
+.monogram{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--spruce);
+  display:grid;place-items:center;font:500 13px var(--serif);color:var(--spruce);
+}
+
+footer{
+  border-top:1px solid var(--rule);padding:2.5rem 0;font-size:13px;color:var(--muted);
+}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:920px){
+  .sec-title,.table-split,.book-wrap{grid-template-columns:1fr}
+  .sec-title p{justify-self:start}
+  .rooms-grid,.notes-grid{grid-template-columns:1fr}
+  .masthead-inner{grid-template-columns:1fr auto}
+  .nav-left{display:none}
+  .logo{text-align:left}
+}
+@media (max-width:600px){
+  .book-wrap{padding:1.6rem}
+  .book-row{grid-template-columns:1fr}
+  .nav-right a:not(.btn){display:none}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <nav class="nav-left" aria-label="Primary left">
+      <a href="#rooms">Rooms</a>
+      <a href="#table">Breakfast Table</a>
+    </nav>
+    <a class="logo" href="#">
+      Alder Creek
+      <small>Vermont Farmhouse · 1848</small>
+    </a>
+    <nav class="nav-right" aria-label="Primary right">
+      <a href="#notes">Guestbook</a>
+      <a class="btn btn-spruce" href="#reserve">Book a Stay</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="eyebrow">Stowe Hollow · Green Mountains, Vermont</span>
+        <h1>A quiet <em>1840s farmhouse</em> where mornings smell of woodsmoke and warm sourdough.</h1>
+        <p>Eight linen-dressed guest rooms and two timber orchard cabins on twenty-four acres of maple woods, creek bends, and kitchen garden.</p>
+        <a class="btn btn-spruce" href="#reserve">Check Seasonal Rates</a>
+      </div>
+      <div class="hero-frame">
+        <img src="img/hero.jpg" alt="Autumn foliage and red barn across the Stowe Hollow meadow in Vermont" width="1400" height="933">
+      </div>
+      <div class="hero-note">
+        <span>892 River Road, Stowe Hollow, VT 05672</span>
+        <span>Farmhouse breakfast included daily · 7:30 – 10:00 AM</span>
+        <span>Check-in 3:00 PM · Check-out 11:00 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint" id="rooms">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">The Accommodations</span>
+          <h2>Rooms dressed in <em>washed linen</em> &amp; local hemlock.</h2>
+        </div>
+        <p>No televisions, no fluorescent bulbs—just deep soaking tubs, wool throws woven in Cabot, and windows that open onto the creek.</p>
+      </div>
+
+      <div class="rooms-grid">
+        <article class="room-card">
+          <img src="img/room.jpg" alt="The Hayloft Suite bedroom with timber walls and morning window light" width="1400" height="1867" loading="lazy">
+          <div class="room-body">
+            <div class="room-meta"><span>Main House · 2nd Floor</span><span>Sleeps 2</span></div>
+            <h3>The Hayloft Suite</h3>
+            <p>Original hand-hewn beams, cast-iron woodstove, and an east-facing reading nook overlooking the old apple orchard.</p>
+            <ul class="room-list"><li>King Bed</li><li>Clawfoot Tub</li><li>Woodstove</li></ul>
+            <div class="room-foot">
+              <div class="room-price">$285 <small>/ night</small></div>
+              <button class="btn btn-ghost select-room" data-room="hayloft">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card">
+          <img src="img/cabin.jpg" alt="The Hemlock Orchard Cabin nestled among autumn Vermont trees" width="1400" height="932" loading="lazy">
+          <div class="room-body">
+            <div class="room-meta"><span>Private Cabin · Woods Edge</span><span>Sleeps 2–3</span></div>
+            <h3>The Hemlock Cabin</h3>
+            <p>Standalone cedar-clad cabin with a private deck, outdoor fire bowl, pour-over coffee bar, and direct trail access.</p>
+            <ul class="room-list"><li>Private Deck</li><li>Fire Bowl</li><li>Soaking Tub</li></ul>
+            <div class="room-foot">
+              <div class="room-price">$340 <small>/ night</small></div>
+              <button class="btn btn-ghost select-room" data-room="cabin">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card">
+          <img src="img/hero.jpg" alt="View of the Vermont meadow and historic barn from the Meadow Room" width="1400" height="933" loading="lazy">
+          <div class="room-body">
+            <div class="room-meta"><span>Main House · Garden Wing</span><span>Sleeps 2</span></div>
+            <h3>The Meadow Room</h3>
+            <p>Sunlit corner bedroom with wide-plank pine floors, heirloom quilts, and French doors stepping out to the herb terrace.</p>
+            <ul class="room-list"><li>Queen Bed</li><li>Garden Terrace</li><li>Rain Shower</li></ul>
+            <div class="room-foot">
+              <div class="room-price">$235 <small>/ night</small></div>
+              <button class="btn btn-ghost select-room" data-room="meadow">Select Room</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="table">
+    <div class="wrap table-split">
+      <div>
+        <span class="eyebrow">Included With Every Stay</span>
+        <h2 style="font:400 clamp(2.1rem,3.8vw,3.1rem)/1.08 var(--serif);margin-bottom:.9rem">The Morning Breakfast Table</h2>
+        <p style="color:var(--muted)">Every morning at 7:30, we set the long ash-wood table in the sunroom with laminated pastry, eggs from our neighbor&rsquo;s coop down River Road, and amber syrup tapped from our own sugarbush.</p>
+        <div class="menu-sheet">
+          <div class="menu-item">
+            <div><b>Brown-Butter Croissants &amp; Sourdough</b><span>Cultured Vermont butter, blackcurrant jam</span></div>
+            <span class="menu-tag">Baked 6 AM</span>
+          </div>
+          <div class="menu-item">
+            <div><b>Buckwheat Griddle Cakes</b><span>2026 dark-amber estate maple syrup, toasted pecans</span></div>
+            <span class="menu-tag">Sugarbush</span>
+          </div>
+          <div class="menu-item">
+            <div><b>Baked Pasture Eggs &amp; Chives</b><span>Aged cheddar from Shelburne Farms, roasted fingerlings</span></div>
+            <span class="menu-tag">Local Farm</span>
+          </div>
+          <div class="menu-item">
+            <div><b>Wood-Roasted Coffee &amp; Orchard Cider</b><span>Served hot in stoneware or packed for your morning hike</span></div>
+            <span class="menu-tag">All Morning</span>
+          </div>
+        </div>
+      </div>
+      <img src="img/breakfast.jpg" alt="Warm flaky croissant and dark coffee on a sunlit rustic wooden farmhouse table" width="1400" height="933" loading="lazy">
+    </div>
+  </section>
+
+  <section class="sec sec-tint" id="reserve">
+    <div class="wrap">
+      <div class="book-wrap">
+        <div>
+          <span class="eyebrow">Direct Stay Estimator</span>
+          <h2>Plan your nights in Stowe Hollow.</h2>
+          <p>Booking direct includes full farmhouse breakfast, trail maps, snowshoes or bicycles by season, and flexible 7-day cancellation.</p>
+          <div class="estimate-card" aria-live="polite">
+            <div class="est-row"><span id="est-room-label">The Hayloft Suite × 2 nights</span><span id="est-room-val">$570</span></div>
+            <div class="est-row"><span>Farmhouse Breakfast (Daily)</span><span>Included</span></div>
+            <div class="est-row" id="est-addon-row" style="display:none"><span>Estate Maple &amp; Cider Basket</span><span>$45</span></div>
+            <div class="est-row"><span>Vermont Rooms Tax (9%)</span><span id="est-tax">$51</span></div>
+            <div class="est-total"><span>Estimated Total</span><span id="est-total">$621</span></div>
+          </div>
+        </div>
+
+        <form class="book-form" id="stay-form">
+          <div class="book-row">
+            <div class="bfield">
+              <label for="s-room">Accommodation</label>
+              <select id="s-room">
+                <option value="hayloft" data-rate="285">The Hayloft Suite ($285/nt)</option>
+                <option value="cabin" data-rate="340">The Hemlock Cabin ($340/nt)</option>
+                <option value="meadow" data-rate="235">The Meadow Room ($235/nt)</option>
+              </select>
+            </div>
+            <div class="bfield">
+              <label for="s-nights">Nights</label>
+              <select id="s-nights">
+                <option value="1">1 Night</option>
+                <option value="2" selected>2 Nights</option>
+                <option value="3">3 Nights</option>
+                <option value="4">4 Nights</option>
+                <option value="5">5 Nights</option>
+              </select>
+            </div>
+          </div>
+          <div class="book-row">
+            <div class="bfield">
+              <label for="s-checkin">Check-in Date</label>
+              <input id="s-checkin" type="date" value="2027-02-12" required>
+            </div>
+            <div class="bfield">
+              <label for="s-guests">Guests</label>
+              <select id="s-guests">
+                <option>1 Guest</option>
+                <option selected>2 Guests</option>
+                <option>3 Guests (Cabin only)</option>
+              </select>
+            </div>
+          </div>
+          <div class="book-row">
+            <div class="bfield">
+              <label for="s-name">Full Name</label>
+              <input id="s-name" required placeholder="Claire Donovan">
+            </div>
+            <div class="bfield">
+              <label for="s-email">Email</label>
+              <input id="s-email" type="email" required placeholder="claire@example.com">
+            </div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="s-addon">
+            Add Estate Maple &amp; Warm Cider Welcome Basket (+$45)
+          </label>
+          <button class="btn-linen" type="submit">Request Reservation</button>
+          <div class="book-confirm" id="stay-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="notes">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">From the Parlor Guestbook</span>
+          <h2>Words left by <em>recent travelers</em>.</h2>
+        </div>
+        <p>Handwritten notes copied from the linen ledger beside the front door.</p>
+      </div>
+      <div class="notes-grid">
+        <article class="note-card">
+          <blockquote>&ldquo;Woke up to frost on the meadow and warm croissants waiting downstairs. We didn&rsquo;t check our phones once for three days.&rdquo;</blockquote>
+          <div class="note-author"><span class="monogram">ER</span><span>Elena &amp; Sam R. · Boston, MA</span></div>
+        </article>
+        <article class="note-card">
+          <blockquote>&ldquo;The Hemlock Cabin feels like it was built by someone who actually loves winter—plenty of split birch, thick wool blankets, total silence.&rdquo;</blockquote>
+          <div class="note-author"><span class="monogram">MK</span><span>Martin K. · Montreal, QC</span></div>
+        </article>
+        <article class="note-card">
+          <blockquote>&ldquo;The kind of New England inn you hope still exists. Thoughtful without ever feeling fussy.&rdquo;</blockquote>
+          <div class="note-author"><span class="monogram">JT</span><span>Julia T. · Brooklyn, NY</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>Alder Creek Farmhouse · 892 River Road, Stowe Hollow, VT · (802) 555-0148</span>
+    <span>Concept demo by Shopino Studio — bookings and forms are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const roomEl = document.getElementById("s-room");
+const nightsEl = document.getElementById("s-nights");
+const addonEl = document.getElementById("s-addon");
+
+function updateEstimate() {
+  const opt = roomEl.options[roomEl.selectedIndex];
+  const rate = Number(opt.dataset.rate);
+  const nights = Number(nightsEl.value);
+  const roomName = opt.text.split(" (")[0];
+  const sub = rate * nights;
+  const addon = addonEl.checked ? 45 : 0;
+  const tax = Math.round((sub + addon) * 0.09);
+  const total = sub + addon + tax;
+  document.getElementById("est-room-label").textContent = `${roomName} × ${nights} night${nights > 1 ? "s" : ""}`;
+  document.getElementById("est-room-val").textContent = `$${sub}`;
+  document.getElementById("est-addon-row").style.display = addon ? "flex" : "none";
+  document.getElementById("est-tax").textContent = `$${tax}`;
+  document.getElementById("est-total").textContent = `$${total}`;
+}
+[roomEl, nightsEl, addonEl].forEach(el => el.addEventListener("change", updateEstimate));
+updateEstimate();
+
+document.querySelectorAll(".select-room").forEach(btn => {
+  btn.addEventListener("click", () => {
+    roomEl.value = btn.dataset.room;
+    updateEstimate();
+    document.getElementById("reserve").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+document.getElementById("stay-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("s-name").value.trim() || "Guest";
+  const total = document.getElementById("est-total").textContent;
+  const msg = document.getElementById("stay-msg");
+  msg.textContent = `Demo request received for ${name} (estimated ${total}). This is a Shopino Studio portfolio preview—no real booking was made.`;
+  msg.classList.add("show");
+  e.target.reset();
+  updateEstimate();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Creek Family Dental — Lake Oswego, Oregon</title>
+<meta name="description" content="Gentle preventive, restorative, and family dentistry in Lake Oswego, Oregon. Accepting major PPO insurance, clear pricing, and same-day emergency care.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8FAF9;
+  --white:#FFFFFF;
+  --mint:#E6F1EE;
+  --sand:#F2ECE4;
+  --teal:#1F5E5B;
+  --teal-dark:#164745;
+  --ink:#172423;
+  --muted:#546564;
+  --line:rgba(23,36,35,.11);
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font:400 15.5px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1160px,calc(100% - 2.4rem));margin-inline:auto}
+
+.info-bar{
+  background:var(--teal);color:#EAF4F2;font-size:12.5px;padding:.55rem 0;
+}
+.info-bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(248,250,249,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{
+  display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:1rem;
+}
+.brand{display:flex;align-items:center;gap:.65rem}
+.brand-name{font:400 1.35rem/1 var(--serif);color:var(--ink)}
+.brand-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.nav{display:flex;gap:1.5rem;font-size:14px;font-weight:500;color:var(--muted)}
+.nav a:hover{color:var(--teal)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.35rem;border-radius:10px;font-weight:600;font-size:14px;
+  transition:all .16s ease;
+}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-dark)}
+.btn-out{border:1px solid var(--teal);color:var(--teal)}
+.btn-out:hover{background:var(--mint)}
+
+/* Trust-Forward Hero */
+.hero{padding:3.4rem 0 4.5rem}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:3rem;align-items:center;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--mint);color:var(--teal);
+  padding:.38rem .85rem;border-radius:999px;font-size:12.5px;font-weight:600;
+  margin-bottom:1.15rem;
+}
+.hero h1{
+  font:400 clamp(2.4rem,4.6vw,3.75rem)/1.1 var(--serif);margin-bottom:1rem;
+}
+.hero h1 em{color:var(--teal)}
+.hero p{color:var(--muted);max-width:48ch;margin-bottom:1.75rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2rem}
+.trust-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  border-top:1px solid var(--line);padding-top:1.25rem;
+}
+.trust-strip b{display:block;font-size:15px;font-weight:700;color:var(--teal)}
+.trust-strip span{font-size:12.5px;color:var(--muted)}
+
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hero-visual img{
+  width:100%;height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--line);
+}
+.hero-visual img:last-child{margin-top:2rem;height:388px}
+
+/* Sections */
+.sec{padding:4.6rem 0;border-top:1px solid var(--line)}
+.sec-sand{background:var(--sand)}
+.sec-white{background:var(--white)}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+  flex-wrap:wrap;margin-bottom:2.2rem;
+}
+.kicker{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:.45rem;
+}
+.sec-head h2{font:400 clamp(2rem,3.6vw,2.85rem)/1.12 var(--serif)}
+.sec-head p{max-width:44ch;color:var(--muted)}
+
+/* Signature: Service & Insurance Coverage Explorer */
+.care-layout{
+  display:grid;grid-template-columns:280px 1fr;gap:1.6rem;align-items:start;
+}
+.care-tabs{display:grid;gap:.55rem}
+.care-btn{
+  text-align:left;padding:1rem 1.15rem;border-radius:12px;
+  border:1px solid var(--line);background:var(--white);
+  font-weight:600;font-size:14.5px;color:var(--ink);transition:all .15s;
+}
+.care-btn small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.care-btn:hover{border-color:var(--teal)}
+.care-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.care-btn.active small{color:rgba(255,255,255,.78)}
+
+.care-panel{
+  background:var(--white);border:1px solid var(--line);border-radius:16px;padding:2rem;
+}
+.care-panel h3{font:400 1.9rem/1.15 var(--serif);margin-bottom:.6rem}
+.care-panel p{color:var(--muted);margin-bottom:1.3rem}
+.care-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.4rem;
+}
+.c-metric{background:var(--mint);border-radius:10px;padding:.9rem 1rem}
+.c-metric small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.c-metric b{font-size:15px;color:var(--ink)}
+.care-steps{list-style:none;display:grid;gap:.55rem;margin-bottom:1.4rem}
+.care-steps li{
+  padding-left:1.3rem;position:relative;font-size:14.5px;color:var(--ink);
+}
+.care-steps li::before{
+  content:"";position:absolute;left:0;top:.55rem;width:8px;height:8px;
+  border-radius:50%;background:var(--teal);
+}
+
+/* Insurance & New Patient */
+.ins-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.ppo-list{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.25rem;
+}
+.ppo-chip{
+  background:var(--white);border:1px solid var(--line);border-radius:10px;
+  padding:.85rem .9rem;text-align:center;font-weight:600;font-size:13.5px;color:var(--ink);
+}
+.special-card{
+  background:var(--teal);color:#fff;border-radius:16px;padding:2rem;
+}
+.special-card h3{font:400 1.85rem/1.15 var(--serif);margin-bottom:.5rem}
+.special-price{font:400 2.6rem/1 var(--serif);color:#C7ECE5;margin:.8rem 0}
+.special-card ul{list-style:none;display:grid;gap:.45rem;font-size:14px;color:rgba(255,255,255,.88);margin-bottom:1.4rem}
+
+/* Reviews (Monograms only, zero faces) */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rev{
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.rev p{font-size:14.5px;color:var(--ink);flex:1}
+.rev-foot{display:flex;align-items:center;gap:.75rem}
+.rev-av{
+  width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--teal);
+  display:grid;place-items:center;font-weight:700;font-size:13px;
+}
+.rev-foot small{display:block;color:var(--muted);font-size:12px}
+
+/* Appointment Form */
+.appt-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:start}
+.appt-form{
+  background:var(--white);border:1px solid var(--line);border-radius:16px;padding:2rem;
+  display:grid;gap:1rem;
+}
+.a-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.afield label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.afield input,.afield select,.afield textarea{
+  width:100%;padding:.72rem .85rem;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);font:400 14.5px var(--sans);color:var(--ink);
+}
+.afield input:focus,.afield select:focus,.afield textarea:focus{outline:2px solid var(--teal);background:#fff}
+.a-msg{
+  padding:.85rem 1rem;border-radius:10px;background:var(--mint);border:1px solid var(--teal);
+  color:var(--teal-dark);font-size:13.5px;display:none;
+}
+.a-msg.show{display:block}
+
+footer{
+  background:var(--ink);color:#B5C3C2;padding:2.4rem 0;font-size:13px;
+}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:920px){
+  .hero-grid,.care-layout,.ins-grid,.rev-grid,.appt-grid{grid-template-columns:1fr}
+  .hero-visual img:last-child{margin-top:0;height:300px}
+  .hero-visual img{height:300px}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .a-row,.care-metrics,.ppo-list,.trust-strip,.hero-visual{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="info-bar">
+  <div class="wrap">
+    <span>420 A Avenue, Suite 200 · Lake Oswego, OR 97034</span>
+    <span>Same-Day Dental Emergencies: (503) 555-0162 · Mon–Fri 7:30 AM – 5:30 PM</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#1F5E5B"/>
+        <path d="M12 12 C12 9, 16.5 9, 18 12 C19.5 9, 24 9, 24 12 C24 19, 22 27, 20 27 C18.8 27, 18.6 22, 18 22 C17.4 22, 17.2 27, 16 27 C14 27, 12 19, 12 12 Z" stroke="#F8FAF9" stroke-width="1.8"/>
+      </svg>
+      <span>
+        <span class="brand-name">Willow Creek Dental</span>
+        <span class="brand-sub">Family &amp; Preventive Care</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#insurance">Insurance</a>
+      <a href="#reviews">Patients</a>
+      <a href="#book">Book Visit</a>
+    </nav>
+    <a class="btn btn-teal" href="#book">Request Appointment</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">Accepting New Patients &amp; Families · Lake Oswego</span>
+        <h1>Calm, honest dentistry for <em>every generation</em>.</h1>
+        <p>Unrushed 60-minute cleanings, digital low-dose X-rays, and clear treatment plans explained in plain English—never pushy, always transparent on cost.</p>
+        <div class="hero-cta">
+          <a class="btn btn-teal" href="#book">Book Online</a>
+          <a class="btn btn-out" href="#insurance">Check Insurance &amp; Fees</a>
+        </div>
+        <div class="trust-strip">
+          <div><b>4.9 / 5 Rating</b><span>Across 410+ local families</span></div>
+          <div><b>In-Network PPO</b><span>Delta, MetLife, Cigna &amp; more</span></div>
+          <div><b>Same-Day Relief</b><span>Reserved daily emergency slots</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="img/hero.jpg" alt="Bright, clean modern dental treatment suite at Willow Creek Family Dental" width="1400" height="2100">
+        <img src="img/lobby.jpg" alt="Sunlit calm reception lounge with indoor greenery" width="1400" height="933">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-white" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Interactive Care Guide</span>
+          <h2>Explore Services &amp; Typical Coverage</h2>
+        </div>
+        <p>Select a care category to see visit length, what happens during your appointment, and how most PPO plans cover it.</p>
+      </div>
+
+      <div class="care-layout">
+        <div class="care-tabs" role="tablist" aria-label="Dental service categories">
+          <button class="care-btn active" data-care="preventive">Preventive &amp; Hygiene<small>Cleanings, exams &amp; digital X-rays</small></button>
+          <button class="care-btn" data-care="restorative">Restorative &amp; Crowns<small>Tooth-colored fillings &amp; ceramic crowns</small></button>
+          <button class="care-btn" data-care="pediatric">Kids &amp; Family Visits<small>Gentle first visits from age 3+</small></button>
+          <button class="care-btn" data-care="cosmetic">Whitening &amp; Aligners<small>Clear aligners &amp; conservative bonding</small></button>
+          <button class="care-btn" data-care="emergency">Same-Day Emergency<small>Toothaches, chipped teeth &amp; swelling</small></button>
+        </div>
+        <div class="care-panel" id="care-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-sand" id="insurance">
+    <div class="wrap ins-grid">
+      <div>
+        <span class="kicker">No Surprise Bills</span>
+        <h2 style="font:400 clamp(1.9rem,3.4vw,2.7rem)/1.12 var(--serif);margin-bottom:.75rem">Insurance Verified Before You Sit Down.</h2>
+        <p style="color:var(--muted)">We submit all PPO claims electronically on your behalf and give you a written out-of-pocket estimate before any restorative treatment begins.</p>
+        <div class="ppo-list">
+          <div class="ppo-chip">Delta Dental PPO</div>
+          <div class="ppo-chip">MetLife PDP Plus</div>
+          <div class="ppo-chip">Cigna Radius</div>
+          <div class="ppo-chip">Aetna PPO</div>
+          <div class="ppo-chip">Regence BlueCross</div>
+          <div class="ppo-chip">Moda &amp; HSA/FSA</div>
+        </div>
+      </div>
+      <div class="special-card">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B8E2DA">Uninsured? No Problem.</span>
+        <h3>New-Patient Preventive Visit</h3>
+        <div class="special-price">$149 <span style="font-size:14px;font-family:var(--sans);color:rgba(255,255,255,.78)">all-inclusive</span></div>
+        <ul>
+          <li>— Comprehensive doctor exam &amp; gum health chart</li>
+          <li>— Full digital low-radiation X-ray set</li>
+          <li>— Gentle ultrasonic cleaning &amp; polish</li>
+          <li>— Written care plan with transparent cash fees</li>
+        </ul>
+        <a class="btn" style="background:#fff;color:var(--teal);width:100%" href="#book">Claim New-Patient Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-white" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Lake Oswego Neighbors</span>
+          <h2>Why Families Stay With Us</h2>
+        </div>
+        <p>Verified notes from multi-generational patients in Lake Oswego, West Linn, and Tigard.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev">
+          <p>&ldquo;First dentist office where my eight-year-old actually asked when we get to go back. They explained every step and never rushed us.&rdquo;</p>
+          <div class="rev-foot"><span class="rev-av">KP</span><div><strong>Karen P.</strong><small>Patient since 2022</small></div></div>
+        </article>
+        <article class="rev">
+          <p>&ldquo;I cracked a molar on a Thursday morning and they fit me in at 11:30 AM the same day. Transparent quote before they touched a thing.&rdquo;</p>
+          <div class="rev-foot"><span class="rev-av">DM</span><div><strong>David M.</strong><small>Same-day restorative care</small></div></div>
+        </article>
+        <article class="rev">
+          <p>&ldquo;Calm, sunlit rooms, zero sales pressure for cosmetic add-ons, and my Delta Dental claim was handled without a single phone call.&rdquo;</p>
+          <div class="rev-foot"><span class="rev-av">SL</span><div><strong>Sandra L.</strong><small>Patient since 2021</small></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="book">
+    <div class="wrap appt-grid">
+      <div>
+        <span class="kicker">Schedule In 60 Seconds</span>
+        <h2 style="font:400 clamp(2rem,3.6vw,2.85rem)/1.12 var(--serif);margin-bottom:.8rem">Request Your Appointment.</h2>
+        <p style="color:var(--muted);margin-bottom:1.4rem">Pick your preferred day and time window. Our front-desk coordinator will confirm by text or phone within two business hours.</p>
+        <p style="font-size:14px;font-weight:600;color:var(--ink)">Willow Creek Family Dental<br><span style="font-weight:400;color:var(--muted)">420 A Avenue, Suite 200, Lake Oswego, OR 97034<br>Free patient parking behind the building<br>Phone: (503) 555-0162</span></p>
+      </div>
+      <form class="appt-form" id="dental-form">
+        <div class="a-row">
+          <div class="afield"><label for="d-name">Patient Name</label><input id="d-name" required placeholder="Rachel Cooper"></div>
+          <div class="afield"><label for="d-phone">Phone or Email</label><input id="d-phone" required placeholder="(503) 555-0199"></div>
+        </div>
+        <div class="a-row">
+          <div class="afield">
+            <label for="d-reason">Visit Reason</label>
+            <select id="d-reason">
+              <option>New-Patient Cleaning &amp; Exam</option>
+              <option>Routine 6-Month Checkup</option>
+              <option>Child / Family Visit</option>
+              <option>Toothache / Same-Day Emergency</option>
+              <option>Clear Aligners / Whitening Consult</option>
+            </select>
+          </div>
+          <div class="afield">
+            <label for="d-time">Preferred Window</label>
+            <select id="d-time">
+              <option>Early Morning (7:30 – 10:00 AM)</option>
+              <option>Midday (10:00 AM – 2:00 PM)</option>
+              <option>Afternoon (2:00 – 5:30 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="afield">
+          <label for="d-ins">Dental Insurance (Optional)</label>
+          <input id="d-ins" placeholder="e.g., Delta Dental PPO, MetLife, or Self-Pay ($149)">
+        </div>
+        <button class="btn btn-teal" type="submit" style="width:100%">Request Appointment</button>
+        <div class="a-msg" id="d-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>Willow Creek Family Dental · 420 A Ave, Suite 200, Lake Oswego, OR · (503) 555-0162</span>
+    <span>Concept demo by Shopino Studio — appointment requests are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const CARE = {
+  preventive: {
+    title: "Preventive Cleanings & Digital Exams",
+    desc: "Our cornerstone 60-minute visits focus on catching small issues early with zero lectures and gentle ultrasonic scaling.",
+    time: "60 Minutes", coverage: "80% – 100% PPO", cash: "$149 New Patient",
+    steps: [
+      "Low-dose digital X-rays & intraoral photos you can view on screen",
+      "Gentle warm-water ultrasonic cleaning and polish",
+      "Oral cancer screening & gum-pocket health chart",
+      "Clear, pressure-free review with your dentist"
+    ]
+  },
+  restorative: {
+    title: "Restorative Fillings, Crowns & Bridges",
+    desc: "Natural-looking composite fillings and single-visit ceramic crowns matched to your exact tooth shade.",
+    time: "45 – 90 Minutes", coverage: "50% – 80% PPO", cash: "Written Quote First",
+    steps: [
+      "3D optical scan—no messy putty impressions",
+      "Buffered local anesthetic for comfortable numbing",
+      "Mercury-free composite or milled porcelain restoration",
+      "Bite calibration and follow-up check"
+    ]
+  },
+  pediatric: {
+    title: "Kids & Multi-Generational Family Care",
+    desc: "Warm, patient appointments designed for children ages 3 and up—including side-by-side parent/child scheduling.",
+    time: "40 Minutes", coverage: "90% – 100% PPO", cash: "$95 Child Exam",
+    steps: [
+      "Tell-show-do introduction to every instrument",
+      "Gentle polish, fluoride varnish, and cavity check",
+      "Molar sealants to protect permanent teeth",
+      "Parent Q&A on brushing habits and jaw growth"
+    ]
+  },
+  cosmetic: {
+    title: "Clear Aligners & Conservative Whitening",
+    desc: "Subtle, natural-looking improvements that preserve healthy enamel—never over-bleached or artificial.",
+    time: "30-Min Consult", coverage: "Ortho / HSA Eligible", cash: "From $295 Whitening",
+    steps: [
+      "Digital 3D smile preview before you commit",
+      "Custom take-home or in-office sensitivity-safe whitening",
+      "Clear aligner trays checked every 6–8 weeks",
+      "Conservative edge bonding for minor chips"
+    ]
+  },
+  emergency: {
+    title: "Same-Day Emergency Relief",
+    desc: "We hold dedicated blocks every morning and afternoon for sudden toothaches, broken crowns, or knocked teeth.",
+    time: "30 – 60 Minutes", coverage: "Most PPOs Accepted", cash: "$95 Exam + X-Ray",
+    steps: [
+      "Priority same-day triage when you call before 2 PM",
+      "Targeted digital X-ray to pinpoint the source of pain",
+      "Immediate stabilization, smoothing, or temporary crown",
+      "Clear next-step plan with exact cost breakdown"
+    ]
+  }
+};
+
+const panel = document.getElementById("care-panel");
+function renderCare(key) {
+  const c = CARE[key];
+  panel.innerHTML = `
+    <h3>${c.title}</h3>
+    <p>${c.desc}</p>
+    <div class="care-metrics">
+      <div class="c-metric"><small>Typical Visit</small><b>${c.time}</b></div>
+      <div class="c-metric"><small>Typical PPO</small><b>${c.coverage}</b></div>
+      <div class="c-metric"><small>Direct / Cash</small><b>${c.cash}</b></div>
+    </div>
+    <ul class="care-steps">${c.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+    <a class="btn btn-teal" href="#book">Schedule This Visit</a>
+  `;
+}
+renderCare("preventive");
+
+document.querySelectorAll(".care-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".care-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCare(btn.dataset.care);
+  });
+});
+
+document.getElementById("dental-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("d-name").value.trim() || "Patient";
+  const reason = document.getElementById("d-reason").value;
+  const msg = document.getElementById("d-msg");
+  msg.textContent = `Demo request logged for ${name} (${reason}). This is a Shopino Studio portfolio preview—no real medical appointment was booked.`;
+  msg.classList.add("show");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

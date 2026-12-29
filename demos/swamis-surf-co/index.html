@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swami&rsquo;s Point Surf School &amp; Quiver — Encinitas, California</title>
+<meta name="description" content="Beginner and intermediate surf lessons, hand-shaped longboard & fish rentals, and daily North County San Diego surf reports in Encinitas, CA.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#FAF4E6;
+  --sand-2:#F1E7D2;
+  --ink:#10232E;
+  --muted:#4D616B;
+  --cobalt:#165B7A;
+  --coral:#E25B3A;
+  --kelp:#2C6E58;
+  --line:rgba(16,35,46,.14);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--sand);color:var(--ink);
+  font:400 15.5px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1180px,calc(100% - 2.4rem));margin-inline:auto}
+
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,244,230,.94);backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--ink);
+}
+.header .wrap{
+  display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:1rem;
+}
+.brand{
+  display:flex;align-items:center;gap:.65rem;
+  font:800 1.35rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);
+}
+.brand-sun{
+  width:28px;height:28px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);
+  display:inline-block;
+}
+.nav{
+  display:flex;gap:1.5rem;font-size:14px;font-weight:600;color:var(--muted);
+}
+.nav a:hover{color:var(--cobalt)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.35rem;border-radius:999px;border:2px solid var(--ink);
+  font:700 13.5px/1 var(--sans);transition:transform .12s,box-shadow .12s;
+}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.btn-coral:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn-cobalt{background:var(--cobalt);color:#fff}
+.btn-cobalt:hover{background:#114861}
+.btn-out{background:var(--sand);color:var(--ink)}
+.btn-out:hover{background:var(--sand-2)}
+
+/* Sunny Coastal Hero */
+.hero{padding:3.2rem 0 4.5rem;border-bottom:2px solid var(--ink)}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--cobalt);color:#fff;padding:.35rem .85rem;border-radius:999px;
+  font:700 11px/1 var(--mono);text-transform:uppercase;margin-bottom:1.15rem;
+}
+.hero h1{
+  font:800 clamp(2.8rem,5.6vw,4.6rem)/.98 var(--display);letter-spacing:-.03em;
+  margin-bottom:1.1rem;
+}
+.hero h1 span{color:var(--coral)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:46ch;margin-bottom:1.8rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.85rem}
+
+.hero-cards{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem}
+.hero-cards img{
+  width:100%;height:420px;object-fit:cover;border-radius:18px;border:2px solid var(--ink);
+}
+.hero-cards img:last-child{height:420px}
+
+/* Sections */
+.sec{padding:4.6rem 0;border-bottom:2px solid var(--ink)}
+.sec-ocean{background:var(--cobalt);color:#FAF4E6}
+.sec-tint{background:var(--sand-2)}
+.kicker{
+  display:block;font:700 11px/1 var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--coral);margin-bottom:.5rem;
+}
+.sec-ocean .kicker{color:#FFD399}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+  flex-wrap:wrap;margin-bottom:2.2rem;
+}
+.sec-head h2{font:800 clamp(2.1rem,4vw,3.2rem)/1.02 var(--display);letter-spacing:-.025em}
+.sec-head p{max-width:44ch;color:var(--muted)}
+.sec-ocean .sec-head p{color:rgba(250,244,230,.82)}
+
+/* Signature: Surf Conditions & Tide Widget */
+.spot-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem}
+.spot-btn{
+  padding:.58rem 1.15rem;border-radius:999px;border:2px solid rgba(250,244,230,.35);
+  color:#FAF4E6;font:700 12px/1 var(--mono);text-transform:uppercase;transition:all .15s;
+}
+.spot-btn:hover{border-color:#FAF4E6}
+.spot-btn.active{background:var(--coral);border-color:var(--coral);color:#fff}
+
+.cond-box{
+  background:rgba(16,35,46,.52);border:2px solid rgba(250,244,230,.28);border-radius:20px;
+  padding:1.8rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.cond-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1.1rem;
+}
+.cstat{
+  background:rgba(250,244,230,.08);border:1px solid rgba(250,244,230,.2);
+  border-radius:12px;padding:.9rem 1rem;
+}
+.cstat small{display:block;font:400 10.5px var(--mono);text-transform:uppercase;color:#FFD399}
+.cstat b{font:700 1.45rem/1.2 var(--display)}
+.tide-card{
+  background:rgba(250,244,230,.07);border:1px solid rgba(250,244,230,.2);
+  border-radius:14px;padding:1.2rem;
+}
+.tide-card header{
+  display:flex;justify-content:space-between;font:700 11px var(--mono);
+  text-transform:uppercase;color:#FFD399;margin-bottom:.7rem;
+}
+
+/* Lessons */
+.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.lesson{
+  background:var(--sand);border:2px solid var(--ink);border-radius:18px;
+  padding:1.7rem;display:flex;flex-direction:column;gap:.8rem;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.l-tag{
+  display:inline-block;width:fit-content;padding:.28rem .65rem;border-radius:999px;
+  background:var(--kelp);color:#fff;font:700 10.5px var(--mono);text-transform:uppercase;
+}
+.lesson h3{font:800 1.55rem/1.1 var(--display)}
+.lesson p{color:var(--muted);font-size:14.5px;flex:1}
+.l-price{
+  border-top:1px dashed var(--ink);padding-top:.85rem;
+  display:flex;justify-content:space-between;align-items:center;
+  font:700 1.25rem var(--mono);
+}
+
+/* Quiver Board Rental Selector */
+.q-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.q-btn{
+  padding:.5rem 1rem;border-radius:999px;border:2px solid var(--ink);
+  font:700 12px/1 var(--mono);text-transform:uppercase;background:var(--sand);
+}
+.q-btn.active{background:var(--ink);color:var(--sand)}
+.quiver-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.board{
+  background:var(--sand);border:2px solid var(--ink);border-radius:16px;padding:1.3rem;
+  display:flex;flex-direction:column;gap:.55rem;
+}
+.board-dims{font:700 12px var(--mono);color:var(--cobalt)}
+.board h3{font:800 1.25rem/1.15 var(--display)}
+.board p{font-size:13.5px;color:var(--muted);flex:1}
+.board-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:.7rem;border-top:1px solid var(--line);font:700 13px var(--mono);
+}
+
+/* Booking Form */
+.book-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:2.5rem;align-items:center}
+.surf-form{
+  background:var(--sand);border:2px solid var(--ink);border-radius:18px;
+  padding:2rem;box-shadow:5px 5px 0 var(--ink);display:grid;gap:1rem;
+}
+.sf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sfield label{display:block;font:700 11px var(--mono);text-transform:uppercase;margin-bottom:.35rem}
+.sfield input,.sfield select{
+  width:100%;padding:.72rem .85rem;border:2px solid var(--ink);border-radius:10px;
+  background:#fff;font:400 14.5px var(--sans);color:var(--ink);
+}
+.s-msg{
+  padding:.85rem 1rem;border-radius:10px;background:#DFF0E8;border:2px solid var(--kelp);
+  color:#153D30;font:600 13px/1.4 var(--sans);display:none;
+}
+.s-msg.show{display:block}
+
+footer{
+  background:var(--ink);color:#B4C8D1;padding:2.3rem 0;font:400 13px var(--mono);
+}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:940px){
+  .hero-grid,.cond-box,.lesson-grid,.book-grid{grid-template-columns:1fr}
+  .quiver-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .quiver-grid,.sf-row,.hero-cards,.cond-stats{grid-template-columns:1fr}
+  .hero-cards img,.hero-cards img:last-child{height:280px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#"><i class="brand-sun"></i>Swami&rsquo;s Point Surf Co.</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#conditions">Conditions</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#quiver">Board Quiver</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a class="btn btn-coral" href="#book">Book a Session</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Hwy 101 · Encinitas, CA · Wetsuits Included</span>
+        <h1>Catch clean <span>Pacific</span> peelers with local lifeguards.</h1>
+        <p>Small-group surf lessons, 1-on-1 coaching, and a hand-picked rental quiver of soft-tops, single-fin logs, and twin-fin fishes two minutes from Moonlight Beach.</p>
+        <div class="hero-cta">
+          <a class="btn btn-coral" href="#book">Reserve Lesson or Board</a>
+          <a class="btn btn-out" href="#conditions">Check Today&rsquo;s Tide</a>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <img src="img/hero.jpg" alt="Turquoise beginner surfboards lined up on warm California beach sand" width="1400" height="2091">
+        <img src="img/wave.jpg" alt="Golden sunset swell rolling across the Encinitas coastline" width="1400" height="970">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-ocean" id="conditions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Simulated Daily Buoy Feed · North County SD</span>
+          <h2>Encinitas Surf &amp; Tide Check</h2>
+        </div>
+        <p>Switch between our three local breaks to see today&rsquo;s sample swell, wind, water temp, and tide window.</p>
+      </div>
+
+      <div class="spot-tabs" role="tablist" aria-label="Select surf break">
+        <button class="spot-btn active" data-spot="moonlight">Moonlight Beach (Beginner)</button>
+        <button class="spot-btn" data-spot="swamis">Swami&rsquo;s Reef (Longboard)</button>
+        <button class="spot-btn" data-spot="cardiff">Cardiff Reef (All Levels)</button>
+      </div>
+
+      <div class="cond-box" id="cond-box"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint" id="lessons">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">CPR-Certified Local Instructors · Max 4:1 Ratio</span>
+          <h2>Surf Lessons</h2>
+        </div>
+        <p>Every 90-minute session includes a fitted 3/2mm wetsuit, rash guard, reef-safe sunscreen, and the right board for your height.</p>
+      </div>
+      <div class="lesson-grid">
+        <article class="lesson">
+          <span class="l-tag">First Timers</span>
+          <h3>First Wave Group</h3>
+          <p>20 minutes on the sand covering pop-up mechanics and ocean safety, followed by 70 minutes catching mellow whitewater and green waves.</p>
+          <div class="l-price"><span>$85 / person</span><a class="btn btn-out" href="#book" style="padding:.5rem .9rem;font-size:12px">Book</a></div>
+        </article>
+        <article class="lesson">
+          <span class="l-tag" style="background:var(--coral)">Most Popular</span>
+          <h3>Private 1-on-1 Coaching</h3>
+          <p>Tailored to your exact stage—whether standing up for the first time or dialing in cross-stepping and bottom turns on a 9&prime;2&Prime; log.</p>
+          <div class="l-price"><span>$135 / 90m</span><a class="btn btn-coral" href="#book" style="padding:.5rem .9rem;font-size:12px">Book</a></div>
+        </article>
+        <article class="lesson">
+          <span class="l-tag" style="background:var(--cobalt)">Ages 7 – 14</span>
+          <h3>Weekend Grom Session</h3>
+          <p>Confidence-building ocean skills, wave reading, and fun beach games taught by Encinitas junior lifeguard alumni.</p>
+          <div class="l-price"><span>$75 / grom</span><a class="btn btn-out" href="#book" style="padding:.5rem .9rem;font-size:12px">Book</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="quiver">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Leash, Wax &amp; Soft Racks Included</span>
+          <h2>The Rental Quiver</h2>
+        </div>
+        <p>Demo real fiberglass shapes crafted by North County shapers—or grab a forgiving foamie for Moonlight Beach.</p>
+      </div>
+      <div class="q-filters" role="tablist" aria-label="Filter rental boards">
+        <button class="q-btn active" data-q="all">All Boards</button>
+        <button class="q-btn" data-q="soft">Soft-Tops</button>
+        <button class="q-btn" data-q="log">Longboards</button>
+        <button class="q-btn" data-q="fish">Fish &amp; Mid</button>
+      </div>
+      <div class="quiver-grid" id="quiver-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <span class="kicker">942 S Coast Hwy 101 · Encinitas</span>
+        <h2 style="font:800 clamp(2.1rem,4vw,3.1rem)/1.02 var(--display);margin-bottom:.85rem">Paddle out with us this week.</h2>
+        <p style="color:var(--muted);margin-bottom:1.4rem">Open daily 6:30 AM – 6:00 PM. Dawn-patrol board pickups available with advance booking. Free outdoor hot shower behind the shop.</p>
+        <img src="img/coast.jpg" alt="Sunset light over rocky California surf coastline" width="1400" height="2100" loading="lazy" style="width:100%;height:260px;object-fit:cover;border-radius:16px;border:2px solid var(--ink)">
+      </div>
+      <form class="surf-form" id="surf-form">
+        <h3 style="font:800 1.6rem/1.1 var(--display)">Quick Lesson or Board Hold</h3>
+        <div class="sf-row">
+          <div class="sfield"><label for="su-name">Name</label><input id="su-name" required placeholder="Maya Chen"></div>
+          <div class="sfield"><label for="su-email">Email</label><input id="su-email" type="email" required placeholder="maya@example.com"></div>
+        </div>
+        <div class="sf-row">
+          <div class="sfield">
+            <label for="su-type">Booking Type</label>
+            <select id="su-type">
+              <option>First Wave Group Lesson ($85)</option>
+              <option>Private 1-on-1 Coaching ($135)</option>
+              <option>Weekend Grom Session ($75)</option>
+              <option>Full-Day Board Rental ($35–$50)</option>
+            </select>
+          </div>
+          <div class="sfield"><label for="su-date">Preferred Date</label><input id="su-date" type="date" value="2027-01-18"></div>
+        </div>
+        <div class="sfield">
+          <label for="su-exp">Surf Experience &amp; Wetsuit Size</label>
+          <input id="su-exp" placeholder="e.g., First timer, 5'7 / Medium wetsuit">
+        </div>
+        <button class="btn btn-coral" type="submit" style="width:100%">Hold My Session</button>
+        <div class="s-msg" id="su-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>Swami&rsquo;s Point Surf School &amp; Quiver · 942 S Coast Hwy 101, Encinitas, CA · (760) 555-0144</span>
+    <span>Concept demo by Shopino Studio — surf report and bookings are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const SPOTS = {
+  moonlight: {
+    name: "Moonlight State Beach",
+    rating: "Clean · Ideal For Beginners",
+    summary: "Sandy beach break with forgiving rolling shoulders and lifeguard tower right in front of our lesson zone.",
+    swell: "2–3 ft", period: "13s WNW", wind: "4 kt Offshore", water: "62°F (3/2mm)",
+    highTide: "9:40 AM (5.1 ft)", lowTide: "4:05 PM (0.4 ft)",
+    path: "M10,85 C65,80 95,22 150,24 C205,26 240,92 310,94"
+  },
+  swamis: {
+    name: "Swami's Point Reef",
+    rating: "Fair-Good · Longboard Peelers",
+    summary: "Classic right-hand cobblestone point break offering long, glassy walls best suited for intermediate surfers on logs or mid-lengths.",
+    swell: "3–5 ft", period: "15s WNW", wind: "6 kt ENE", water: "61°F (3/2mm)",
+    highTide: "9:40 AM (5.1 ft)", lowTide: "4:05 PM (0.4 ft)",
+    path: "M10,78 C70,74 100,16 155,18 C215,20 250,90 310,92"
+  },
+  cardiff: {
+    name: "Cardiff Reef",
+    rating: "Fun & Mellow · All Levels",
+    summary: "Gentle reef peak with both lefts and rights—our favorite spot for progressing onto a single-fin log or twin fish.",
+    swell: "2–4 ft", period: "14s W", wind: "5 kt Offshore", water: "62°F (3/2mm)",
+    highTide: "9:40 AM (5.1 ft)", lowTide: "4:05 PM (0.4 ft)",
+    path: "M10,82 C60,76 105,28 160,30 C215,32 245,86 310,88"
+  }
+};
+
+const condBox = document.getElementById("cond-box");
+function renderSpot(key) {
+  const s = SPOTS[key];
+  condBox.innerHTML = `
+    <div>
+      <span style="font:700 11px var(--mono);text-transform:uppercase;color:#FFD399">${s.rating}</span>
+      <h3 style="font:800 1.9rem/1.1 var(--display);margin:.3rem 0 .5rem">${s.name}</h3>
+      <p style="color:rgba(250,244,230,.82);font-size:14.5px">${s.summary}</p>
+      <div class="cond-stats">
+        <div class="cstat"><small>Swell Height</small><b>${s.swell}</b></div>
+        <div class="cstat"><small>Period &amp; Dir</small><b>${s.period}</b></div>
+        <div class="cstat"><small>Morning Wind</small><b>${s.wind}</b></div>
+        <div class="cstat"><small>Water Temp</small><b>${s.water}</b></div>
+      </div>
+    </div>
+    <div class="tide-card">
+      <header><span>Tide Curve (Sample)</span><span>Best: Mid-Rising</span></header>
+      <svg viewBox="0 0 320 115" width="100%" height="125" fill="none" aria-label="Sample tide curve">
+        <line x1="10" y1="98" x2="310" y2="98" stroke="rgba(250,244,230,.22)" stroke-dasharray="4 4"/>
+        <path d="${s.path}" stroke="#FFD399" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="152" cy="24" r="5" fill="#E25B3A"/>
+        <text x="14" y="112" font-family="Space Mono,monospace" font-size="9" fill="#B4C8D1">6AM</text>
+        <text x="138" y="112" font-family="Space Mono,monospace" font-size="9" fill="#FFD399">10AM HIGH</text>
+        <text x="274" y="112" font-family="Space Mono,monospace" font-size="9" fill="#B4C8D1">4PM LOW</text>
+      </svg>
+      <div style="display:flex;justify-content:space-between;font:400 11.5px var(--mono);color:rgba(250,244,230,.8);margin-top:.5rem">
+        <span>High: ${s.highTide}</span><span>Low: ${s.lowTide}</span>
+      </div>
+    </div>
+  `;
+}
+renderSpot("moonlight");
+
+document.querySelectorAll(".spot-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".spot-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderSpot(btn.dataset.spot);
+  });
+});
+
+const BOARDS = [
+  { cat: "soft", dims: "8′0″ × 23″ · 86L", name: "Moonlight Cruiser Soft-Top", desc: "Ultra-stable foam deck for effortless paddling and first pop-ups.", rate: "$35 / day" },
+  { cat: "log", dims: "9′4″ × 23″ · Single Fin", name: "Encinitas Noserider", desc: "Hand-glassed 10oz volan noserider built for trimming down Swami's.", rate: "$50 / day" },
+  { cat: "fish", dims: "5′10″ × 21″ · Twin Keel", name: "San Elijo Retro Fish", desc: "Fast down-the-line skatey twin fin for waist-to-head-high walls.", rate: "$48 / day" },
+  { cat: "fish", dims: "7′2″ × 21.5″ · 2+1 Fin", name: "Coast Hwy Mid-Length", desc: "Smooth egg outline that bridges beginner soft-tops and performance turns.", rate: "$45 / day" }
+];
+
+const qGrid = document.getElementById("quiver-grid");
+function renderQuiver(cat) {
+  const list = cat === "all" ? BOARDS : BOARDS.filter(b => b.cat === cat);
+  qGrid.innerHTML = list.map(b => `
+    <article class="board">
+      <div class="board-dims">${b.dims}</div>
+      <h3>${b.name}</h3>
+      <p>${b.desc}</p>
+      <div class="board-foot"><span>${b.rate}</span><a href="#book" style="color:var(--coral)">Hold →</a></div>
+    </article>
+  `).join("");
+}
+renderQuiver("all");
+
+document.querySelectorAll(".q-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".q-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderQuiver(btn.dataset.q);
+  });
+});
+
+document.getElementById("surf-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("su-name").value.trim() || "Surfer";
+  const type = document.getElementById("su-type").value;
+  const msg = document.getElementById("su-msg");
+  msg.textContent = `Demo hold confirmed for ${name}: ${type}. This is a Shopino Studio portfolio preview—no real reservation was made.`;
+  msg.classList.add("show");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gowanus Ironworks Brewing Co. — Brooklyn Taproom &amp; Brewery</title>
+<meta name="description" content="Small-batch ales, lagers and barrel-aged stouts brewed on Nevins Street in Gowanus, Brooklyn. Taproom open Tuesday through Sunday.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4EFE6;
+  --paper-2:#EAE2D3;
+  --ink:#171513;
+  --ink-soft:#4B463F;
+  --copper:#C85A17;
+  --red:#A62B1F;
+  --stout:#12110F;
+  --line:#171513;
+  --line-soft:rgba(23,21,19,.18);
+  --display:"Anton",Impact,sans-serif;
+  --sans:"Work Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1220px,calc(100% - 2.2rem));margin-inline:auto}
+
+/* Top industrial ticker strip */
+.strip{
+  background:var(--ink);
+  color:var(--paper);
+  font:500 12px/1 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border-bottom:2px solid var(--copper);
+}
+.strip .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.65rem 0;flex-wrap:wrap;
+}
+.status-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#5DD37A;margin-right:7px;vertical-align:middle;
+}
+
+/* Masthead */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,239,230,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--line);
+}
+.nav .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:70px;gap:1rem;
+}
+.brand{
+  display:flex;align-items:center;gap:.7rem;
+}
+.brand-mark{
+  width:38px;height:38px;border:2px solid var(--ink);
+  background:var(--copper);color:var(--paper);
+  display:grid;place-items:center;
+  font:400 20px/1 var(--display);letter-spacing:.04em;
+}
+.brand-name{
+  font:400 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;
+}
+.brand-sub{
+  display:block;font:500 10px/1.2 var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+.nav-links{
+  display:flex;align-items:center;gap:1.5rem;
+  font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;
+}
+.nav-links a{padding:.25rem 0;border-bottom:2px solid transparent;transition:border-color .15s}
+.nav-links a:hover{border-color:var(--copper)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.3rem;border:2px solid var(--ink);
+  font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;
+  transition:transform .12s ease,box-shadow .12s ease,background .15s;
+}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--copper)}
+.btn-ink:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--copper)}
+.btn-out{background:var(--paper);color:var(--ink)}
+.btn-out:hover{background:var(--paper-2)}
+.btn-copper{background:var(--copper);color:var(--paper);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-copper:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+
+/* Poster Hero */
+.hero{
+  border-bottom:2px solid var(--line);
+  padding:2.5rem 0 3.2rem;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:stretch;
+}
+.poster{
+  border:2px solid var(--ink);
+  background:var(--paper-2);
+  padding:2.2rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;
+}
+.stamp{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:2px solid var(--red);color:var(--red);
+  padding:.32rem .75rem;
+  font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  width:fit-content;margin-bottom:1.25rem;
+  transform:rotate(-1.2deg);
+}
+.hero h1{
+  font:400 clamp(3.3rem,7.2vw,6.2rem)/.93 var(--display);
+  text-transform:uppercase;letter-spacing:.01em;
+  margin-bottom:1.25rem;
+}
+.hero h1 span{color:var(--copper)}
+.hero-lead{
+  font-size:1.08rem;color:var(--ink-soft);max-width:46ch;margin-bottom:1.8rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2rem}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:2px solid var(--ink);padding-top:1.1rem;gap:1rem;
+}
+.hero-meta dt{
+  font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:.35rem;
+}
+.hero-meta dd{font:600 14px/1.3 var(--mono)}
+
+.hero-visual{
+  display:grid;grid-template-rows:1fr auto;border:2px solid var(--ink);background:var(--stout);
+}
+.hero-visual img{
+  width:100%;height:100%;min-height:420px;max-height:580px;object-fit:cover;
+}
+.hero-caption{
+  padding:1rem 1.25rem;background:var(--stout);color:var(--paper);
+  border-top:2px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font:500 12px/1.4 var(--mono);
+}
+.hero-caption b{color:var(--copper)}
+
+/* Sections */
+.sec{padding:4.5rem 0;border-bottom:2px solid var(--line)}
+.sec-dark{background:var(--stout);color:var(--paper)}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;margin-bottom:2.2rem;
+}
+.kicker{
+  font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--copper);margin-bottom:.55rem;display:block;
+}
+.sec-head h2{
+  font:400 clamp(2.2rem,4.4vw,3.5rem)/.98 var(--display);
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.sec-head p{max-width:44ch;color:var(--ink-soft)}
+.sec-dark .sec-head p{color:#B8B2A7}
+
+/* Signature: Beer-Label Tap List */
+.filters{
+  display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem;
+}
+.filter-btn{
+  padding:.55rem 1rem;border:2px solid var(--ink);
+  font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;
+  background:var(--paper);transition:all .15s;
+}
+.filter-btn:hover{background:var(--paper-2)}
+.filter-btn.active{background:var(--ink);color:var(--paper)}
+
+.tap-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem;
+}
+.label-card{
+  border:2px solid var(--ink);
+  background:var(--paper);
+  display:flex;flex-direction:column;
+  box-shadow:5px 5px 0 rgba(23,21,19,.9);
+  transition:transform .15s ease;
+}
+.label-card:hover{transform:translate(-2px,-2px)}
+.label-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.65rem 1rem;border-bottom:2px solid var(--ink);
+  font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+}
+.label-top.ipa{background:#E8B949;color:var(--ink)}
+.label-top.lager{background:#D8CFC0;color:var(--ink)}
+.label-top.stout{background:#171513;color:#F4EFE6}
+.label-top.sour{background:#C85A17;color:#F4EFE6}
+.label-top.na{background:#2F5D4A;color:#F4EFE6}
+.label-body{padding:1.2rem 1.1rem;flex:1;display:flex;flex-direction:column;gap:.85rem}
+.label-title{
+  font:400 1.75rem/1.02 var(--display);text-transform:uppercase;letter-spacing:.02em;
+}
+.label-style{font:600 12px/1.2 var(--mono);color:var(--copper);text-transform:uppercase}
+.label-notes{font-size:.93rem;color:var(--ink-soft)}
+.bars{display:grid;gap:.45rem;margin-top:auto;padding-top:.4rem}
+.bar-row{
+  display:grid;grid-template-columns:64px 1fr 28px;align-items:center;gap:.5rem;
+  font:500 11px/1 var(--mono);text-transform:uppercase;color:var(--ink-soft);
+}
+.bar-track{height:7px;background:var(--paper-2);border:1px solid var(--ink)}
+.bar-fill{height:100%;background:var(--ink)}
+.label-foot{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:2px solid var(--ink);
+  font:600 12px/1.2 var(--mono);text-align:center;
+}
+.label-foot div{padding:.65rem .4rem;border-right:1px solid var(--line-soft)}
+.label-foot div:last-child{border-right:none}
+.label-foot small{display:block;font-size:9px;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:2px}
+
+/* Brewhouse Feature */
+.brew-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;
+}
+.brew-photo{border:2px solid var(--paper);position:relative}
+.brew-photo img{width:100%;height:420px;object-fit:cover}
+.brew-specs{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem;
+}
+.spec-box{
+  border:1px solid rgba(244,239,230,.24);padding:1rem;
+}
+.spec-box b{
+  display:block;font:400 2rem/1 var(--display);color:var(--copper);margin-bottom:.3rem;
+}
+.spec-box span{font:500 12px/1.3 var(--mono);color:#C8C2B8;text-transform:uppercase}
+
+/* Events Flyer Grid */
+.events-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem;
+}
+.flyer{
+  border:2px solid var(--ink);background:var(--paper-2);padding:1.4rem;
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.flyer-date{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:2px dashed var(--ink);padding-bottom:.65rem;
+  font:600 12px/1 var(--mono);text-transform:uppercase;
+}
+.flyer-tag{background:var(--ink);color:var(--paper);padding:.22rem .5rem;font-size:10px}
+.flyer h3{font:400 1.6rem/1.05 var(--display);text-transform:uppercase}
+.flyer p{font-size:.94rem;color:var(--ink-soft);flex:1}
+.flyer-meta{font:600 12px/1.4 var(--mono);color:var(--ink)}
+
+/* Visit & Private Keg Inquiry */
+.visit-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:2.2rem;align-items:start;
+}
+.hours-box{
+  border:2px solid var(--ink);background:var(--paper-2);padding:1.8rem;
+}
+.hours-list{list-style:none;margin:1.2rem 0 1.5rem}
+.hours-list li{
+  display:flex;justify-content:space-between;padding:.6rem 0;
+  border-bottom:1px solid var(--line-soft);font:500 14px/1.4 var(--mono);
+}
+.form-box{
+  border:2px solid var(--ink);background:var(--paper);padding:1.8rem;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field label{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.field input,.field select,.field textarea{
+  border:2px solid var(--ink);background:var(--paper-2);padding:.72rem .85rem;
+  font:400 15px/1.4 var(--sans);color:var(--ink);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:2px solid var(--copper);outline-offset:1px;background:#fff;
+}
+.form-msg{
+  margin-top:1rem;padding:.85rem 1rem;border:2px solid #2F5D4A;
+  background:#E2F0E8;color:#173427;font:500 13px/1.4 var(--mono);display:none;
+}
+.form-msg.show{display:block}
+
+/* Footer */
+footer{
+  background:var(--ink);color:#C9C2B6;padding:2.5rem 0;
+  font:400 13px/1.6 var(--mono);
+}
+.foot-inner{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.demo-note{color:#9E978B;font-size:12px}
+
+@media (max-width:960px){
+  .hero-grid,.brew-split,.visit-grid{grid-template-columns:1fr}
+  .tap-grid,.events-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .tap-grid,.events-grid,.form-row,.hero-meta,.brew-specs{grid-template-columns:1fr}
+  .poster{padding:1.4rem}
+  .hero-visual img{min-height:280px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="strip">
+  <div class="wrap">
+    <span><i class="status-dot"></i>Taproom Open Today · 3:00 PM – 11:00 PM</span>
+    <span>418 Nevins St · Gowanus, Brooklyn · 12 Lines Pouring</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-mark">GI</span>
+      <span>
+        <span class="brand-name">Gowanus Ironworks</span>
+        <span class="brand-sub">Brewing Co. · Est. 2019 · Brooklyn</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#taplist">Tap List</a>
+      <a href="#brewhouse">Brewhouse</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit &amp; Kegs</a>
+    </nav>
+    <a class="btn btn-ink" href="#visit">Book Taproom</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="poster">
+        <div>
+          <span class="stamp">Batch #412 · Freshly Canned</span>
+          <h1>Cold-Conditioned <span>Brooklyn</span> Beer.</h1>
+          <p class="hero-lead">Brewed inside a 1924 brick foundry two blocks off the Gowanus Canal. Unfiltered lagers, dry-hopped IPAs, and oak-aged stouts poured straight from our 15-barrel cellar tanks.</p>
+          <div class="hero-actions">
+            <a class="btn btn-copper" href="#taplist">Inspect Live Tap List</a>
+            <a class="btn btn-out" href="#events">This Week&rsquo;s Events</a>
+          </div>
+        </div>
+        <dl class="hero-meta">
+          <div><dt>Address</dt><dd>418 Nevins St, BK</dd></div>
+          <div><dt>Subway</dt><dd>R to Union St (4 min)</dd></div>
+          <div><dt>Dogs &amp; Food</dt><dd>Patio Dogs · Pretzel Cart</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual">
+        <img src="img/hero.jpg" alt="Freshly poured dark stout and golden pale ale at the Gowanus Ironworks bar" width="1400" height="2104">
+        <div class="hero-caption">
+          <span><b>NOW POURING:</b> Canal Shadow Stout &amp; Nevins Pils</span>
+          <span>16oz / 4-Packs To Go</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="taplist">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Updated Daily · Cellar Direct</span>
+          <h2>On Tap Right Now</h2>
+        </div>
+        <p>Every draft line is short-draw directly from the cold room. Filter by style to inspect grain bill notes, tasting profile, and 4-pack availability.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter beers by style">
+        <button class="filter-btn active" data-style="all" role="tab" aria-selected="true">All 6 Taps</button>
+        <button class="filter-btn" data-style="ipa" role="tab" aria-selected="false">IPAs &amp; Pale</button>
+        <button class="filter-btn" data-style="lager" role="tab" aria-selected="false">Lagers</button>
+        <button class="filter-btn" data-style="stout" role="tab" aria-selected="false">Dark &amp; Stout</button>
+        <button class="filter-btn" data-style="sour" role="tab" aria-selected="false">Farmhouse &amp; Sour</button>
+        <button class="filter-btn" data-style="na" role="tab" aria-selected="false">Non-Alcoholic</button>
+      </div>
+
+      <div class="tap-grid" id="tap-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="brewhouse">
+    <div class="wrap brew-split">
+      <div class="brew-photo">
+        <img src="img/tanks.jpg" alt="Stainless steel fermentation tanks inside the Gowanus Ironworks brewhouse" width="1400" height="933" loading="lazy">
+      </div>
+      <div>
+        <span class="kicker">The Foundry · 15-BBL System</span>
+        <h2 style="font:400 clamp(2.1rem,4vw,3.3rem)/1 var(--display);text-transform:uppercase;margin-bottom:1.1rem">Slow Lagers. Loud Hops. Zero Shortcuts.</h2>
+        <p style="color:#C8C2B8;margin-bottom:1rem">We mill New York State floor-malted barley from Hudson Valley Malt every Monday morning. Our pilsners rest six full weeks in horizontal lagering tanks before they ever touch a faucet.</p>
+        <p style="color:#C8C2B8">The taproom wraps right around the cellar floor—no glass wall between the kettles and your stool. Pull up a bench, grab a warm sourdough pretzel from the yard cart, and watch transfer day happen.</p>
+        <div class="brew-specs">
+          <div class="spec-box"><b>6 WKS</b><span>Minimum horizontal lagering</span></div>
+          <div class="spec-box"><b>100% NY</b><span>Base malt from Hudson Valley</span></div>
+          <div class="spec-box"><b>12 LINES</b><span>Short-draw cellar draft system</span></div>
+          <div class="spec-box"><b>4-PACKS</b><span>Canned cold every Thursday</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Taproom Calendar · Brooklyn</span>
+          <h2>Upcoming Nights</h2>
+        </div>
+        <p>No cover charge, no velvet rope. Just good records, local food pop-ups, and small-batch cask tappings every week.</p>
+      </div>
+      <div class="events-grid">
+        <article class="flyer">
+          <div class="flyer-date"><span>THU · JAN 08</span><span class="flyer-tag">FOOD POP-UP</span></div>
+          <h3>Red Hook Oyster &amp; Stout Night</h3>
+          <p>Fresh Long Island Blue Points shucked to order on the patio alongside our first-pour Nitro Canal Shadow Stout.</p>
+          <div class="flyer-meta">5:30 PM – 9:30 PM · Back Yard</div>
+        </article>
+        <article class="flyer">
+          <div class="flyer-date"><span>SAT · JAN 10</span><span class="flyer-tag">VINYL SET</span></div>
+          <h3>Foundry Wax: 70s Soul &amp; Dub</h3>
+          <p>All-vinyl rotary mixer set by neighborhood selectors. Half-price 10oz lagers during the first hour.</p>
+          <div class="flyer-meta">7:00 PM – 11:30 PM · Main Hall</div>
+        </article>
+        <article class="flyer">
+          <div class="flyer-date"><span>TUE · JAN 13</span><span class="flyer-tag">TRIVIA</span></div>
+          <h3>Nevins Street Pub Quiz</h3>
+          <p>Six rounds of film, music, and NYC history. Teams up to 6 players. $75 bar tab for first place, 4-packs for second.</p>
+          <div class="flyer-meta">7:30 PM Sharp · Free Entry</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap visit-grid">
+      <div class="hours-box">
+        <span class="kicker">Find The Taproom</span>
+        <h2 style="font:400 2.3rem/1 var(--display);text-transform:uppercase;margin-bottom:.6rem">418 Nevins Street</h2>
+        <p style="color:var(--ink-soft)">Between Degraw &amp; Sackett, Gowanus, Brooklyn NY 11217. Bike racks inside the courtyard gate.</p>
+        <ul class="hours-list">
+          <li><span>Monday</span><span>Closed (Brew Day)</span></li>
+          <li><span>Tue – Thu</span><span>3:00 PM – 11:00 PM</span></li>
+          <li><span>Friday</span><span>2:00 PM – 12:30 AM</span></li>
+          <li><span>Saturday</span><span>12:00 PM – 12:30 AM</span></li>
+          <li><span>Sunday</span><span>12:00 PM – 9:00 PM</span></li>
+        </ul>
+        <p style="font:600 13px/1.5 var(--mono)">TAPROOM DESK: (718) 555-0194<br>WHOLESALE: kegs@gowanusironworks.example</p>
+      </div>
+
+      <div class="form-box">
+        <span class="kicker">Private Tables &amp; Sixtel Kegs</span>
+        <h2 style="font:400 2.1rem/1 var(--display);text-transform:uppercase;margin-bottom:1.1rem">Reserve a Table or Keg</h2>
+        <form id="keg-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="g-name">Your Name</label>
+              <input id="g-name" name="name" required placeholder="Hannah Brooks">
+            </div>
+            <div class="field">
+              <label for="g-email">Email</label>
+              <input id="g-email" name="email" type="email" required placeholder="hannah@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="g-type">Request Type</label>
+              <select id="g-type" name="type">
+                <option>Group Table (8–24 guests)</option>
+                <option>Private Cellar Buyout</option>
+                <option>Sixtel Keg Pickup (5.16 gal)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="g-date">Preferred Date</label>
+              <input id="g-date" name="date" type="date" value="2027-01-16">
+            </div>
+          </div>
+          <div class="field">
+            <label for="g-notes">Beer Preferences or Notes</label>
+            <textarea id="g-notes" rows="3" placeholder="Party size, favorite tap line, or keg pickup time..."></textarea>
+          </div>
+          <button class="btn btn-ink" type="submit" style="width:100%">Send Taproom Request</button>
+          <div class="form-msg" id="keg-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><strong>GOWANUS IRONWORKS BREWING CO.</strong> · 418 Nevins St, Brooklyn, NY · Drink Responsibly (21+)</div>
+    <div class="demo-note">Concept demo by Shopino Studio — forms and bookings are simulated for preview.</div>
+  </div>
+</footer>
+
+<script>
+const BEERS = [
+  {
+    batch: "BATCH #412", style: "ipa", styleLabel: "West Coast IPA",
+    name: "Steel Bridge IPA",
+    notes: "Resinous pine, pink grapefruit zest, and a bone-dry snap from Simcoe, Centennial, and Chinook hops.",
+    abv: "6.8%", ibu: "64", pint: "$8.50", pack: "$18",
+    bars: { Hoppy: 92, Malty: 36, Crisp: 78 }
+  },
+  {
+    batch: "BATCH #409", style: "lager", styleLabel: "Bohemian Pilsner",
+    name: "Nevins Street Pils",
+    notes: "Decoction-mashed with floor-malted barley and Saaz hops. Bready crust, floral spice, six weeks cold-lagered.",
+    abv: "4.9%", ibu: "34", pint: "$7.50", pack: "$15",
+    bars: { Hoppy: 48, Malty: 54, Crisp: 95 }
+  },
+  {
+    batch: "BATCH #405", style: "stout", styleLabel: "Nitro Dry Stout",
+    name: "Canal Shadow",
+    notes: "Velvety nitrogen pour with dark espresso crema, roasted barley, and a clean bittersweet cocoa finish.",
+    abv: "5.2%", ibu: "38", pint: "$8.00", pack: "$17",
+    bars: { Hoppy: 22, Malty: 88, Crisp: 42 }
+  },
+  {
+    batch: "BATCH #414", style: "ipa", styleLabel: "Hazy Pale Ale",
+    name: "Foundry Fog",
+    notes: "Soft oat body double dry-hopped with Citra and Nelson Sauvin. White grape, tangerine peel, low bitterness.",
+    abv: "5.6%", ibu: "28", pint: "$8.50", pack: "$18",
+    bars: { Hoppy: 80, Malty: 48, Crisp: 60 }
+  },
+  {
+    batch: "BATCH #401", style: "sour", styleLabel: "Foeder Saison",
+    name: "Orchard Rust",
+    notes: "Mixed-culture farmhouse ale aged four months in French oak with Finger Lakes tart cherries and peppery yeast.",
+    abv: "6.1%", ibu: "18", pint: "$9.00", pack: "$20",
+    bars: { Hoppy: 25, Malty: 40, Crisp: 86 }
+  },
+  {
+    batch: "BATCH #411", style: "na", styleLabel: "Non-Alcoholic Hop Water",
+    name: "Zero-Proof Citra",
+    notes: "Sparkling Catskill water infused with Citra cryo hops and yuzu peel. Zero alcohol, zero sugar, full aroma.",
+    abv: "<0.5%", ibu: "12", pint: "$6.00", pack: "$13",
+    bars: { Hoppy: 68, Malty: 10, Crisp: 98 }
+  }
+];
+
+const grid = document.getElementById("tap-grid");
+function renderTaps(filter) {
+  const list = filter === "all" ? BEERS : BEERS.filter(b => b.style === filter);
+  grid.innerHTML = list.map(b => `
+    <article class="label-card">
+      <div class="label-top ${b.style}">
+        <span>${b.batch}</span>
+        <span>${b.abv} ABV</span>
+      </div>
+      <div class="label-body">
+        <div>
+          <div class="label-style">${b.styleLabel}</div>
+          <h3 class="label-title">${b.name}</h3>
+        </div>
+        <p class="label-notes">${b.notes}</p>
+        <div class="bars">
+          ${Object.entries(b.bars).map(([k, v]) => `
+            <div class="bar-row">
+              <span>${k}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div>
+              <span>${v}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <div class="label-foot">
+        <div><small>IBU</small>${b.ibu}</div>
+        <div><small>16oz Draft</small>${b.pint}</div>
+        <div><small>4-Pack</small>${b.pack}</div>
+      </div>
+    </article>
+  `).join("");
+}
+renderTaps("all");
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    renderTaps(btn.dataset.style);
+  });
+});
+
+document.getElementById("keg-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("g-name").value.trim() || "Friend";
+  const type = document.getElementById("g-type").value;
+  const msg = document.getElementById("keg-msg");
+  msg.textContent = `Demo confirmed — thanks, ${name}. Your ${type.toLowerCase()} inquiry has been logged for preview (no real reservation was submitted).`;
+  msg.classList.add("show");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow &amp; Bough Botanicals — Wedding &amp; Event Florist, Charleston</title>
+<meta name="description" content="Garden-gathered wedding florals, candlelit dinner installations, and seasonal botanical design in Charleston, South Carolina.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF8F4;
+  --ivory-2:#F3EDE5;
+  --blush:#E9D8D2;
+  --sage:#6D7B68;
+  --olive:#2A3327;
+  --ink:#242721;
+  --taupe:#7A7066;
+  --rule:rgba(42,51,39,.14);
+  --display:"Playfair Display",Georgia,serif;
+  --serif:"Lora",Georgia,serif;
+  --ui:"Jost",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ivory);color:var(--ink);
+  font:400 15.5px/1.75 var(--serif);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1140px,calc(100% - 2.4rem));margin-inline:auto}
+
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,248,244,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.header .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:76px;gap:1rem;
+}
+.brand{font:500 1.45rem/1 var(--display);letter-spacing:.02em;color:var(--olive)}
+.brand em{font-style:italic;font-weight:400}
+.nav{
+  display:flex;gap:1.8rem;
+  font:500 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);
+}
+.nav a:hover{color:var(--olive)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.82rem 1.55rem;border-radius:999px;
+  font:500 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;
+  transition:all .2s ease;
+}
+.btn-olive{background:var(--olive);color:var(--ivory);border:1px solid var(--olive)}
+.btn-olive:hover{background:#1F271D}
+.btn-soft{border:1px solid var(--olive);color:var(--olive)}
+.btn-soft:hover{background:var(--olive);color:var(--ivory)}
+
+/* Fine-Art Botanical Hero */
+.hero{padding:3.8rem 0 5rem}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:3.2rem;align-items:center;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font:500 11.5px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sage);margin-bottom:1.1rem;
+}
+.hero h1{
+  font:400 clamp(2.7rem,5.2vw,4.35rem)/1.07 var(--display);
+  color:var(--olive);margin-bottom:1.15rem;
+}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero p{color:var(--taupe);max-width:44ch;margin-bottom:1.9rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.85rem}
+
+.hero-collage{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:1.1rem;align-items:end;
+}
+.hero-collage img{width:100%;object-fit:cover;border-radius:180px 180px 8px 8px;border:1px solid var(--rule)}
+.hero-collage .img-main{height:470px}
+.hero-collage .img-side{height:340px;border-radius:8px}
+
+/* Sections */
+.sec{padding:5rem 0;border-top:1px solid var(--rule)}
+.sec-blush{background:var(--ivory-2)}
+.sec-center{text-align:center;max-width:650px;margin:0 auto 2.8rem}
+.sec-center h2{font:400 clamp(2.1rem,3.8vw,3.1rem)/1.12 var(--display);color:var(--olive);margin-bottom:.7rem}
+.sec-center h2 em{font-style:italic}
+.sec-center p{color:var(--taupe)}
+
+/* Signature: Seasonal Stem Palette */
+.season-tabs{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin-bottom:2.2rem;
+}
+.season-btn{
+  padding:.62rem 1.3rem;border-radius:999px;border:1px solid var(--rule);
+  background:var(--ivory);font:500 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--taupe);transition:all .18s;
+}
+.season-btn:hover{border-color:var(--olive);color:var(--olive)}
+.season-btn.active{background:var(--olive);color:var(--ivory);border-color:var(--olive)}
+
+.palette-card{
+  background:var(--ivory);border:1px solid var(--rule);border-radius:14px;
+  padding:2.2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;
+}
+.swatches{display:flex;gap:.7rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.swatch{
+  display:flex;align-items:center;gap:.45rem;
+  font:500 11px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);
+}
+.swatch i{
+  width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.1);display:inline-block;
+}
+.palette-card h3{font:400 2rem/1.15 var(--display);color:var(--olive);margin-bottom:.65rem}
+.stem-list{
+  list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.2rem;
+}
+.stem-list li{
+  padding:.5rem .75rem;background:var(--ivory-2);border-radius:6px;
+  font:400 13.5px var(--serif);color:var(--olive);
+}
+.palette-photo img{width:100%;height:340px;object-fit:cover;border-radius:10px}
+
+/* Packages */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.pkg{
+  border:1px solid var(--rule);background:var(--ivory);padding:2rem 1.7rem;
+  border-radius:12px;display:flex;flex-direction:column;gap:.85rem;
+}
+.pkg.highlight{background:var(--olive);color:var(--ivory);border-color:var(--olive)}
+.pkg.highlight p,.pkg.highlight .pkg-sub{color:rgba(251,248,244,.78)}
+.pkg.highlight li{border-color:rgba(251,248,244,.16)}
+.pkg-sub{font:500 11px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+.pkg h3{font:400 1.8rem/1.15 var(--display)}
+.pkg-price{font:400 1.6rem/1 var(--display);font-style:italic}
+.pkg ul{list-style:none;margin:.4rem 0 auto}
+.pkg li{padding:.5rem 0;border-bottom:1px solid var(--rule);font-size:14px}
+.pkg li:last-child{border-bottom:none}
+
+/* Floral Inquiry Form */
+.inq-wrap{
+  max-width:780px;margin:0 auto;background:var(--ivory);
+  border:1px solid var(--rule);border-radius:14px;padding:2.5rem;
+}
+.inq-form{display:grid;gap:1.1rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ffield label{
+  display:block;font:500 11px/1 var(--ui);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--taupe);margin-bottom:.4rem;
+}
+.ffield input,.ffield select,.ffield textarea{
+  width:100%;padding:.78rem .95rem;border:1px solid var(--rule);border-radius:6px;
+  background:var(--ivory-2);font:400 15px var(--serif);color:var(--ink);
+}
+.ffield input:focus,.ffield select:focus,.ffield textarea:focus{outline:2px solid var(--sage);background:#fff}
+.f-msg{
+  padding:.9rem 1.1rem;border-radius:8px;background:#E8EFE6;border:1px solid var(--sage);
+  color:var(--olive);font-size:14px;display:none;
+}
+.f-msg.show{display:block}
+
+footer{
+  border-top:1px solid var(--rule);padding:2.5rem 0;
+  font:400 13px var(--ui);color:var(--taupe);
+}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:900px){
+  .hero-inner,.palette-card,.pkg-grid{grid-template-columns:1fr}
+  .hero-collage .img-main{height:340px}
+  .hero-collage .img-side{height:260px}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .f-row,.stem-list{grid-template-columns:1fr}
+  .inq-wrap{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#">Meadow <em>&amp;</em> Bough</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#seasons">Seasonal Stems</a>
+      <a href="#packages">Packages</a>
+      <a href="#inquire">Inquire</a>
+    </nav>
+    <a class="btn btn-olive" href="#inquire">2027 Inquiries</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="kicker">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21V9M12 9C12 5 16 3 20 3C20 7 18 11 12 9ZM12 13C12 9 8 7 4 7C4 11 6 15 12 13Z"/></svg>
+          Charleston, South Carolina · Foam-Free Studio
+        </span>
+        <h1>Garden-gathered florals for <em>unhurried</em> celebrations.</h1>
+        <p>We design movement-rich bridal bouquets, ceremony arches, and candlelit tablescapes using locally grown Lowcountry blooms, wild branches, and heirloom stoneware vessels.</p>
+        <div class="hero-cta">
+          <a class="btn btn-olive" href="#inquire">Begin Your Inquiry</a>
+          <a class="btn btn-soft" href="#seasons">Explore Seasonal Stems</a>
+        </div>
+      </div>
+      <div class="hero-collage">
+        <img class="img-main" src="img/table.jpg" alt="Candlelit wedding reception table with soft white garden floral centerpiece" width="1400" height="2100">
+        <img class="img-side" src="img/hero.jpg" alt="Organic white rose and foliage floral arrangement on a wooden banquet table" width="1400" height="935">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-blush" id="seasons">
+    <div class="wrap">
+      <div class="sec-center">
+        <span class="kicker">What Blooms When</span>
+        <h2>Our <em>Seasonal Stem</em> Palette</h2>
+        <p>We never force out-of-season stems. Select your wedding season to preview the colors, textures, and local varieties we source from Carolinas flower farms.</p>
+      </div>
+
+      <div class="season-tabs" role="tablist" aria-label="Select wedding season">
+        <button class="season-btn active" data-season="spring">Spring (Mar–May)</button>
+        <button class="season-btn" data-season="summer">Summer (Jun–Aug)</button>
+        <button class="season-btn" data-season="autumn">Autumn (Sep–Nov)</button>
+        <button class="season-btn" data-season="winter">Winter (Dec–Feb)</button>
+      </div>
+
+      <div class="palette-card" id="palette-card"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-center">
+        <span class="kicker">Transparent Investment</span>
+        <h2>Wedding &amp; Event <em>Offerings</em></h2>
+        <p>Every proposal is custom-sketched for your venue, guest count, and linen palette—100% floral-foam free.</p>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg">
+          <span class="pkg-sub">Up to 40 Guests</span>
+          <h3>Intimate &amp; Elopement</h3>
+          <div class="pkg-price">Starting at $1,850</div>
+          <p style="font-size:14px;color:var(--taupe)">Ideal for courtyard ceremonies, private dining rooms, and weekday Charleston elopements.</p>
+          <ul>
+            <li>Bridal bouquet &amp; companion boutonniere</li>
+            <li>Six footed compote table arrangements</li>
+            <li>Taper candles in brass &amp; glass holders</li>
+            <li>Studio pickup or local peninsula delivery</li>
+          </ul>
+          <a class="btn btn-soft" href="#inquire">Inquire for Intimate</a>
+        </article>
+
+        <article class="pkg highlight">
+          <span class="pkg-sub">Most Requested · 60–180 Guests</span>
+          <h3>Full-Service Estate Wedding</h3>
+          <div class="pkg-price">Starting at $5,400</div>
+          <p style="font-size:14px">Complete floral direction, site walk-through, on-site installation, and late-night strike.</p>
+          <ul>
+            <li>Full bridal party bouquets &amp; lapel florals</li>
+            <li>Grounded ceremony meadow or floral arbor</li>
+            <li>Reception centerpieces, bud vases &amp; bar piece</li>
+            <li>Dedicated design board &amp; venue walk-through</li>
+          </ul>
+          <a class="btn" style="background:var(--ivory);color:var(--olive)" href="#inquire">Reserve 2027 Date</a>
+        </article>
+
+        <article class="pkg">
+          <span class="pkg-sub">Brand Dinners &amp; Milestones</span>
+          <h3>Editorial Gatherings</h3>
+          <div class="pkg-price">Starting at $1,200</div>
+          <p style="font-size:14px;color:var(--taupe)">Rehearsal dinners, welcome cocktails, and intimate brand luncheons across Charleston &amp; Savannah.</p>
+          <ul>
+            <li>Long-table botanical runner or compotes</li>
+            <li>Entryway sculptural branch installation</li>
+            <li>Curated vessel rental &amp; next-day pickup</li>
+          </ul>
+          <a class="btn btn-soft" href="#inquire">Plan a Gathering</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-blush" id="inquire">
+    <div class="wrap">
+      <div class="sec-center">
+        <span class="kicker">Now Booking 2027 &amp; Early 2028</span>
+        <h2>Tell us about your <em>celebration</em>.</h2>
+        <p>We take on twenty full-service weddings per year so every arrangement is conditioned and placed by our core studio team.</p>
+      </div>
+      <div class="inq-wrap">
+        <form class="inq-form" id="floral-form">
+          <div class="f-row">
+            <div class="ffield"><label for="fl-name">Couple / Host Name</label><input id="fl-name" required placeholder="Camille &amp; Nathan"></div>
+            <div class="ffield"><label for="fl-email">Email Address</label><input id="fl-email" type="email" required placeholder="camille@example.com"></div>
+          </div>
+          <div class="f-row">
+            <div class="ffield"><label for="fl-date">Event Date</label><input id="fl-date" type="date" value="2027-05-15"></div>
+            <div class="ffield"><label for="fl-venue">Venue / City</label><input id="fl-venue" placeholder="Lowndes Grove, Charleston"></div>
+          </div>
+          <div class="f-row">
+            <div class="ffield">
+              <label for="fl-pkg">Offering</label>
+              <select id="fl-pkg">
+                <option>Full-Service Estate Wedding ($5,400+)</option>
+                <option>Intimate &amp; Elopement ($1,850+)</option>
+                <option>Editorial Dinner / Gathering ($1,200+)</option>
+              </select>
+            </div>
+            <div class="ffield">
+              <label for="fl-guests">Estimated Guest Count</label>
+              <select id="fl-guests">
+                <option>Under 40 Guests</option>
+                <option selected>40 – 100 Guests</option>
+                <option>100 – 180 Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="ffield">
+            <label for="fl-vision">Color Mood &amp; Notes</label>
+            <textarea id="fl-vision" rows="3" placeholder="Tell us about your dress, linens, favorite flowers, or overall feeling..."></textarea>
+          </div>
+          <button class="btn btn-olive" type="submit" style="width:100%">Send Floral Inquiry</button>
+          <div class="f-msg" id="fl-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>Meadow &amp; Bough Botanicals · 164 King Street, Suite B, Charleston, SC · hello@meadowbough.example</span>
+    <span>Concept demo by Shopino Studio — inquiries and forms are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const SEASONS = {
+  spring: {
+    title: "Spring · Peonies, Sweet Pea & Flowering Branches",
+    desc: "Airy, fragrant arrangements built around ruffled heirloom blooms, jasmine vine, and soft buttermilk-and-blush tones.",
+    img: "img/hero.jpg",
+    swatches: [["#F7F2E8","Ivory"],["#E7CFC7","Blush"],["#87967E","Sage"],["#D9B982","Butter"]],
+    stems: ["Coral Charm Peonies", "Clooney Ranunculus", "Fragrant Sweet Pea", "Spirea Branches", "Garden Roses", "Trailing Jasmine"]
+  },
+  summer: {
+    title: "Summer · Garden Roses, Cosmos & Wild Grasses",
+    desc: "Sun-warmed palettes with fluttering cosmos, heirloom zinnias, and sculptural local greenery that holds beautifully in warm evenings.",
+    img: "img/table.jpg",
+    swatches: [["#FAF6EE","Cream"],["#E6B89C","Apricot"],["#6F8169","Eucalyptus"],["#C48B7B","Terracotta"]],
+    stems: ["Cafe au Lait Dahlias", "Chocolate Cosmos", "David Austin Roses", "Queen Anne’s Lace", "Blackberry Vine", "Lisianthus"]
+  },
+  autumn: {
+    title: "Autumn · Dried Botanicals, Dahlias & Copper Beech",
+    desc: "Rich, tactile compositions pairing late-harvest dahlias with bleached lunaria, rosehips, and amber-toned autumn foliage.",
+    img: "img/stems.jpg",
+    swatches: [["#EFE4D4","Oat"],["#B97C56","Amber"],["#6E4239","Fig"],["#4D5A48","Moss"]],
+    stems: ["Copper Beech Foliage", "Koko Loko Roses", "Heirloom Dahlias", "Dried Lunaria", "Rosehip Branches", "Amaranthus"]
+  },
+  winter: {
+    title: "Winter · Hellebores, Anemones & Candlelit Evergreens",
+    desc: "Moody, romantic winter tables anchored by dark-centered anemones, paperwhites, cedar boughs, and tall beeswax tapers.",
+    img: "img/table.jpg",
+    swatches: [["#F5F1EA","Chalk"],["#2A3327","Pine"],["#8B5E5E","Claret"],["#C7B08A","Brass"]],
+    stems: ["Panda Anemones", "Winter Hellebores", "Paperwhite Narcissus", "Blue Atlas Cedar", "White Majolica", "Olive Branches"]
+  }
+};
+
+const pCard = document.getElementById("palette-card");
+function renderSeason(key) {
+  const s = SEASONS[key];
+  pCard.innerHTML = `
+    <div>
+      <div class="swatches">
+        ${s.swatches.map(([hex, lbl]) => `<span class="swatch"><i style="background:${hex}"></i>${lbl}</span>`).join("")}
+      </div>
+      <h3>${s.title}</h3>
+      <p style="color:var(--taupe)">${s.desc}</p>
+      <ul class="stem-list">${s.stems.map(st => `<li>${st}</li>`).join("")}</ul>
+    </div>
+    <div class="palette-photo"><img src="${s.img}" alt="${s.title}" width="1400" height="1400"></div>
+  `;
+}
+renderSeason("spring");
+
+document.querySelectorAll(".season-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".season-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderSeason(btn.dataset.season);
+  });
+});
+
+document.getElementById("floral-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("fl-name").value.trim() || "Friends";
+  const msg = document.getElementById("fl-msg");
+  msg.textContent = `Demo inquiry received for ${name}. This is a Shopino Studio portfolio preview—no real message was sent.`;
+  msg.classList.add("show");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

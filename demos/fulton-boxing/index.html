@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fulton Street Boxing Club — Boxing &amp; Strength Gym, Chicago</title>
+<meta name="description" content="Old-school boxing fundamentals, heavy bag conditioning, and barbell strength training in Fulton Market, Chicago.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0D0D;
+  --panel:#161618;
+  --panel-2:#1F1F23;
+  --chalk:#F5F3EF;
+  --muted:#9E9CA3;
+  --red:#E02F21;
+  --yellow:#E6B800;
+  --line:rgba(245,243,239,.14);
+  --display:"Barlow Condensed",Impact,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--chalk);
+  font:400 15.5px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1220px,calc(100% - 2.2rem));margin-inline:auto}
+
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(13,13,13,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{
+  display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:1rem;
+}
+.brand{
+  display:flex;align-items:center;gap:.65rem;
+  font:800 1.55rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;
+}
+.brand-bar{width:6px;height:28px;background:var(--red);display:inline-block}
+.nav{
+  display:flex;gap:1.5rem;
+  font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+}
+.nav a:hover{color:var(--chalk)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.82rem 1.4rem;
+  font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;
+  transition:transform .12s,background .15s;
+}
+.btn-red{background:var(--red);color:var(--chalk)}
+.btn-red:hover{background:#C82619;transform:translateY(-1px)}
+.btn-chalk{background:var(--chalk);color:var(--bg)}
+.btn-chalk:hover{background:#E2DFD9}
+.btn-out{border:1px solid var(--chalk);color:var(--chalk)}
+.btn-out:hover{background:var(--chalk);color:var(--bg)}
+
+/* High-Contrast Hero */
+.hero{
+  border-bottom:1px solid var(--line);
+  padding:3rem 0 0;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:end;
+}
+.hero-left{padding-bottom:3.5rem}
+.bell-tag{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--yellow);color:var(--bg);
+  padding:.35rem .75rem;font:700 11px/1 var(--mono);text-transform:uppercase;
+  margin-bottom:1.3rem;
+}
+.hero h1{
+  font:800 clamp(3.6rem,8vw,6.8rem)/.88 var(--display);
+  text-transform:uppercase;letter-spacing:-.01em;margin-bottom:1.25rem;
+}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero-lead{color:var(--muted);font-size:1.05rem;max-width:46ch;margin-bottom:2rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2.4rem}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  border-top:1px solid var(--line);padding-top:1.3rem;
+}
+.hero-stats b{display:block;font:800 2.1rem/1 var(--display);color:var(--chalk)}
+.hero-stats span{font:400 11.5px/1.3 var(--mono);color:var(--muted);text-transform:uppercase}
+
+.hero-right{
+  position:relative;border-top:3px solid var(--red);border-left:1px solid var(--line);border-right:1px solid var(--line);
+}
+.hero-right img{width:100%;height:540px;object-fit:cover;filter:contrast(1.06)}
+.round-badge{
+  position:absolute;bottom:16px;left:16px;right:16px;
+  background:rgba(13,13,13,.9);border:1px solid var(--line);
+  padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;
+  font:700 12px/1 var(--mono);
+}
+.round-badge span:last-child{color:var(--yellow)}
+
+/* Sections */
+.sec{padding:4.8rem 0;border-bottom:1px solid var(--line)}
+.sec-alt{background:var(--panel)}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+  flex-wrap:wrap;margin-bottom:2.2rem;
+}
+.kicker{
+  display:block;font:700 11px/1 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--red);margin-bottom:.5rem;
+}
+.sec-head h2{
+  font:800 clamp(2.4rem,4.6vw,3.9rem)/.92 var(--display);text-transform:uppercase;
+}
+.sec-head p{max-width:44ch;color:var(--muted)}
+
+/* Signature: Weekly Class Timetable */
+.day-tabs{
+  display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem;
+}
+.day-btn{
+  padding:.62rem 1.05rem;border:1px solid var(--line);background:var(--panel);
+  font:700 12px/1 var(--mono);text-transform:uppercase;transition:all .15s;
+}
+.day-btn:hover{border-color:var(--chalk)}
+.day-btn.active{background:var(--red);border-color:var(--red);color:var(--chalk)}
+
+.timetable{border-top:2px solid var(--chalk)}
+.tt-row{
+  display:grid;grid-template-columns:130px 1.3fr 140px 130px auto;
+  gap:1rem;align-items:center;padding:1.15rem .8rem;
+  border-bottom:1px solid var(--line);
+  transition:background .15s;
+}
+.tt-row:hover{background:rgba(245,243,239,.03)}
+.tt-time{font:700 14px var(--mono);color:var(--yellow)}
+.tt-title b{font:700 1.4rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em;display:block}
+.tt-title small{color:var(--muted);font-size:13px}
+.tt-level{
+  font:700 11px/1 var(--mono);text-transform:uppercase;
+  padding:.3rem .55rem;border:1px solid var(--line);width:fit-content;
+}
+.tt-coach{font-size:13.5px;color:var(--muted)}
+.spot-btn{
+  padding:.55rem .95rem;border:1px solid var(--chalk);
+  font:700 11.5px/1 var(--mono);text-transform:uppercase;
+}
+.spot-btn:hover{background:var(--chalk);color:var(--bg)}
+.spot-btn.booked{background:var(--yellow);border-color:var(--yellow);color:var(--bg)}
+
+/* Floor Gallery */
+.floor-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+}
+.floor-card{border:1px solid var(--line);background:var(--bg)}
+.floor-card img{width:100%;height:340px;object-fit:cover}
+.floor-body{padding:1.4rem}
+.floor-body h3{font:800 1.8rem/1 var(--display);text-transform:uppercase;margin-bottom:.45rem}
+.floor-body p{color:var(--muted);font-size:.94rem}
+
+/* Pricing with Billing Toggle */
+.bill-toggle{
+  display:inline-flex;border:1px solid var(--line);background:var(--bg);padding:4px;
+}
+.bill-btn{
+  padding:.5rem 1rem;font:700 11.5px/1 var(--mono);text-transform:uppercase;color:var(--muted);
+}
+.bill-btn.active{background:var(--chalk);color:var(--bg)}
+
+.price-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;
+}
+.plan{
+  border:1px solid var(--line);background:var(--panel);padding:2rem 1.6rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.plan.featured{border:2px solid var(--red);background:var(--panel-2)}
+.plan-tag{font:700 11px/1 var(--mono);text-transform:uppercase;color:var(--yellow)}
+.plan h3{font:800 2rem/1 var(--display);text-transform:uppercase}
+.plan-num{font:800 3.2rem/1 var(--display)}
+.plan-num small{font:400 13px var(--mono);color:var(--muted)}
+.plan ul{list-style:none;display:grid;gap:.55rem;margin:.4rem 0 auto;font-size:14px;color:#D4D1CC}
+.plan ul li::before{content:"— ";color:var(--red);font-weight:700}
+
+/* Free Trial Form */
+.trial-wrap{
+  display:grid;grid-template-columns:.95fr 1.05fr;gap:2.5rem;align-items:start;
+}
+.trial-form{
+  border:1px solid var(--line);background:var(--panel);padding:2rem;
+  display:grid;gap:1rem;
+}
+.t-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tfield label{display:block;font:700 11px/1 var(--mono);text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.tfield input,.tfield select{
+  width:100%;padding:.78rem .9rem;background:var(--bg);border:1px solid var(--line);
+  color:var(--chalk);font:400 15px var(--sans);
+}
+.tfield input:focus,.tfield select:focus{outline:2px solid var(--red);border-color:var(--red)}
+.t-msg{
+  padding:.85rem 1rem;background:rgba(230,184,0,.14);border:1px solid var(--yellow);
+  color:var(--yellow);font:400 13px/1.4 var(--mono);display:none;
+}
+.t-msg.show{display:block}
+
+footer{padding:2.2rem 0;font:400 12.5px var(--mono);color:var(--muted)}
+.foot-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:940px){
+  .hero-grid,.floor-grid,.price-grid,.trial-wrap{grid-template-columns:1fr}
+  .tt-row{grid-template-columns:1fr 1fr;gap:.6rem}
+  .tt-row .spot-btn{grid-column:1 / -1;width:100%}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .t-row,.hero-stats{grid-template-columns:1fr}
+  .hero-right img{height:360px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#"><i class="brand-bar"></i>Fulton St. Boxing</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#schedule">Timetable</a>
+      <a href="#floor">The Gym</a>
+      <a href="#pricing">Memberships</a>
+      <a href="#trial">Free Trial</a>
+    </nav>
+    <a class="btn btn-red" href="#trial">First Class Free</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <span class="bell-tag">1140 W Fulton Market · Chicago · Open 5:30 AM Daily</span>
+        <h1>Real Footwork. <em>Heavy Iron.</em> Zero Fluff.</h1>
+        <p class="hero-lead">A working Chicago boxing and barbell gym built around technical bag work, coached sparring, and compound strength. No nightclub lasers—just leather bags, chalk, and a 3-minute bell.</p>
+        <div class="hero-btns">
+          <a class="btn btn-red" href="#schedule">View Class Timetable</a>
+          <a class="btn btn-out" href="#pricing">Compare Memberships</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>28 BAGS</b><span>100 lb leather heavy bags</span></div>
+          <div><b>20 FT</b><span>Competition boxing ring</span></div>
+          <div><b>6 RACKS</b><span>Rogue power &amp; kettlebell bay</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="img/hero.jpg" alt="Row of heavy leather punching bags hanging inside Fulton Street Boxing Club" width="1400" height="2100">
+        <div class="round-badge">
+          <span>ROUND TIMER · 3:00 WORK / 1:00 REST</span>
+          <span>NEXT: 6:00 PM BAG WORK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Coached Daily · Max 18 Per Session</span>
+          <h2>Weekly Class Timetable</h2>
+        </div>
+        <p>Select a day to see coached boxing and barbell sessions. Reserve a demo spot to test the live booking toggle.</p>
+      </div>
+
+      <div class="day-tabs" role="tablist" aria-label="Select day of week">
+        <button class="day-btn active" data-day="mon">Mon</button>
+        <button class="day-btn" data-day="tue">Tue</button>
+        <button class="day-btn" data-day="wed">Wed</button>
+        <button class="day-btn" data-day="thu">Thu</button>
+        <button class="day-btn" data-day="fri">Fri</button>
+        <button class="day-btn" data-day="sat">Sat</button>
+      </div>
+
+      <div class="timetable" id="timetable"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="floor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">8,400 Sq Ft Brick Warehouse</span>
+          <h2>Built For Work</h2>
+        </div>
+        <p>Two training zones under one roof: the ring &amp; bag floor on the east side, full strength bay on the west.</p>
+      </div>
+      <div class="floor-grid">
+        <article class="floor-card">
+          <img src="img/gloves.jpg" alt="Red leather boxing gloves resting on the ring apron at Fulton Street Boxing Club" width="1400" height="2100" loading="lazy">
+          <div class="floor-body">
+            <h3>Ring &amp; Technical Boxing</h3>
+            <p>20-foot raised canvas ring, speed bags, double-end bags, and 28 hanging leather bags. Hand wraps and loaner gloves available at the front desk.</p>
+          </div>
+        </article>
+        <article class="floor-card">
+          <img src="img/weights.jpg" alt="Cast-iron kettlebells and rubber flooring in the Fulton Street strength bay" width="1400" height="933" loading="lazy">
+          <div class="floor-body">
+            <h3>Barbell &amp; Kettlebell Bay</h3>
+            <p>Six power racks, competition kettlebells from 8kg to 40kg, sled turf lane, and Concept2 SkiErgs for fighter conditioning.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">No Initiation Fees · Cancel With 14 Days Notice</span>
+          <h2>Memberships</h2>
+        </div>
+        <div class="bill-toggle" role="group" aria-label="Billing interval">
+          <button class="bill-btn active" data-bill="mo">Monthly</button>
+          <button class="bill-btn" data-bill="yr">Annual (Save 15%)</button>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <article class="plan">
+          <span class="plan-tag">Open Gym + 4 Classes</span>
+          <h3>8-Round Pass</h3>
+          <div class="plan-num" data-mo="$119" data-yr="$101">$119 <small>/ mo</small></div>
+          <ul>
+            <li>4 coached boxing or strength classes monthly</li>
+            <li>Full open-gym access 5:30 AM – 9:30 PM</li>
+            <li>Locker room, showers &amp; towel service</li>
+          </ul>
+          <a class="btn btn-out" href="#trial">Start Free Trial</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-tag">Most Popular · Full Access</span>
+          <h3>Unlimited Club</h3>
+          <div class="plan-num" data-mo="$169" data-yr="$144">$169 <small>/ mo</small></div>
+          <ul>
+            <li>Unlimited boxing, bag work &amp; barbell classes</li>
+            <li>Supervised sparring eligibility (coach sign-off)</li>
+            <li>2 guest passes every quarter</li>
+            <li>Free hand-wrap clinic for new members</li>
+          </ul>
+          <a class="btn btn-red" href="#trial">Claim Unlimited Trial</a>
+        </article>
+
+        <article class="plan">
+          <span class="plan-tag">1-on-1 Pad Work &amp; Programming</span>
+          <h3>Fighter Track</h3>
+          <div class="plan-num" data-mo="$340" data-yr="$289">$340 <small>/ mo</small></div>
+          <ul>
+            <li>Everything in Unlimited Club</li>
+            <li>Four 45-minute private mitt &amp; film sessions / mo</li>
+            <li>Custom 8-week strength &amp; conditioning block</li>
+          </ul>
+          <a class="btn btn-chalk" href="#trial">Book Coach Consult</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="trial">
+    <div class="wrap trial-wrap">
+      <div>
+        <span class="kicker">Zero Obligation · Beginners Welcome</span>
+        <h2 style="font:800 clamp(2.4rem,4.4vw,3.8rem)/.92 var(--display);text-transform:uppercase;margin-bottom:1rem">Step In For A Free First Session.</h2>
+        <p style="color:var(--muted);margin-bottom:1.4rem">Show up 15 minutes early. We&rsquo;ll wrap your hands, walk you through stance and guard, and put you on a bag—no prior boxing experience required.</p>
+        <p style="font:700 13px/1.7 var(--mono);color:var(--chalk)">1140 W FULTON MARKET, CHICAGO, IL 60607<br>CTA GREEN/PINK LINE: MORGAN STATION (3 MIN)<br>FRONT DESK: (312) 555-0176</p>
+      </div>
+      <form class="trial-form" id="trial-form">
+        <div class="t-row">
+          <div class="tfield"><label for="f-name">Full Name</label><input id="f-name" required placeholder="Devon Brooks"></div>
+          <div class="tfield"><label for="f-email">Email</label><input id="f-email" type="email" required placeholder="devon@example.com"></div>
+        </div>
+        <div class="t-row">
+          <div class="tfield">
+            <label for="f-class">First Session</label>
+            <select id="f-class">
+              <option>Boxing Fundamentals (Beginner)</option>
+              <option>Heavy Bag Conditioning</option>
+              <option>Barbell &amp; Kettlebell Strength</option>
+            </select>
+          </div>
+          <div class="tfield">
+            <label for="f-gloves">Loaner Gloves?</label>
+            <select id="f-gloves">
+              <option>Yes — need wraps &amp; 14oz/16oz gloves</option>
+              <option>No — bringing my own gear</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-red" type="submit" style="width:100%">Lock In Free Trial</button>
+        <div class="t-msg" id="f-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>FULTON STREET BOXING CLUB · 1140 W FULTON MARKET, CHICAGO, IL</span>
+    <span>Concept demo by Shopino Studio — class reservations and forms are simulated for preview.</span>
+  </div>
+</footer>
+
+<script>
+const SCHEDULE = {
+  mon: [
+    { id: "m1", time: "06:00 AM", name: "Boxing Fundamentals", desc: "Stance, jab-cross mechanics, footwork drills & 6 bag rounds", level: "All Levels", coach: "Coach Ray M." },
+    { id: "m2", time: "12:15 PM", name: "45-Min Lunch Bag Blitz", desc: "High-output 8-round heavy bag + core finisher", level: "All Levels", coach: "Coach Priya S." },
+    { id: "m3", time: "05:30 PM", name: "Barbell & Fighter Strength", desc: "Trap bar deadlifts, landmine press, rotational power", level: "All Levels", coach: "Coach Marcus D." },
+    { id: "m4", time: "06:45 PM", name: "Technical Boxing & Mitts", desc: "Partner defense, slipping counters & pad combinations", level: "Intermediate", coach: "Coach Ray M." }
+  ],
+  tue: [
+    { id: "t1", time: "06:30 AM", name: "Kettlebell Conditioning", desc: "Swings, cleans, carries & SkiErg intervals", level: "All Levels", coach: "Coach Marcus D." },
+    { id: "t2", time: "05:30 PM", name: "Boxing Fundamentals", desc: "Guard discipline, hooks, pivots & bag rounds", level: "Beginner Friendly", coach: "Coach Priya S." },
+    { id: "t3", time: "07:00 PM", name: "Controlled Technical Sparring", desc: "Mouthguard & 16oz gloves required, coach supervised", level: "Cleared Only", coach: "Coach Ray M." }
+  ],
+  wed: [
+    { id: "w1", time: "06:00 AM", name: "Heavy Bag Conditioning", desc: "10 rounds of structured combo intervals + jump rope", level: "All Levels", coach: "Coach Priya S." },
+    { id: "w2", time: "12:15 PM", name: "Express Strength Circuit", desc: "45-min full-body barbell & sled conditioning", level: "All Levels", coach: "Coach Marcus D." },
+    { id: "w3", time: "06:00 PM", name: "Southpaw & Angles Clinic", desc: "Ring generalship, cutting off the ring & counters", level: "Intermediate", coach: "Coach Ray M." }
+  ],
+  thu: [
+    { id: "th1", time: "06:30 AM", name: "Boxing Fundamentals", desc: "Shadowboxing, jab variations & 6 bag rounds", level: "All Levels", coach: "Coach Ray M." },
+    { id: "th2", time: "05:30 PM", name: "Barbell & Fighter Strength", desc: "Back squats, weighted pull-ups & neck/grip work", level: "All Levels", coach: "Coach Marcus D." },
+    { id: "th3", time: "06:45 PM", name: "Heavy Bag & Core", desc: "Power rounds, body-shot mechanics & plank ladders", level: "All Levels", coach: "Coach Priya S." }
+  ],
+  fri: [
+    { id: "f1", time: "06:00 AM", name: "Friday 12-Rounder", desc: "Championship-distance bag & shadowboxing endurance", level: "All Levels", coach: "Coach Ray M." },
+    { id: "f2", time: "12:15 PM", name: "Kettlebell & Sled Burn", desc: "45-min athletic conditioning before the weekend", level: "All Levels", coach: "Coach Marcus D." },
+    { id: "f3", time: "05:30 PM", name: "Open Ring & Coach Mitts", desc: "Drop-in pad rounds with coaches on rotation", level: "All Levels", coach: "All Coaches" }
+  ],
+  sat: [
+    { id: "s1", time: "09:00 AM", name: "Saturday Club Boxing", desc: "Full 60-min technique, partner drills & bag rounds", level: "All Levels", coach: "Coach Priya S." },
+    { id: "s2", time: "10:30 AM", name: "Team Strength & Turf", desc: "Barbell complexes, sled pushes & carry relays", level: "All Levels", coach: "Coach Marcus D." },
+    { id: "s3", time: "12:00 PM", name: "Open Sparring Session", desc: "Supervised ring rounds (16oz gloves + headgear)", level: "Cleared Only", coach: "Coach Ray M." }
+  ]
+};
+
+const ttEl = document.getElementById("timetable");
+const booked = new Set();
+let curDay = "mon";
+
+function renderDay(day) {
+  curDay = day;
+  ttEl.innerHTML = SCHEDULE[day].map(c => {
+    const isBooked = booked.has(c.id);
+    return `
+      <div class="tt-row">
+        <div class="tt-time">${c.time}</div>
+        <div class="tt-title"><b>${c.name}</b><small>${c.desc}</small></div>
+        <div class="tt-level">${c.level}</div>
+        <div class="tt-coach">${c.coach}</div>
+        <button class="spot-btn ${isBooked ? "booked" : ""}" data-id="${c.id}">${isBooked ? "Spot Held ✓" : "Reserve Spot"}</button>
+      </div>
+    `;
+  }).join("");
+  ttEl.querySelectorAll(".spot-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      if (booked.has(id)) booked.delete(id); else booked.add(id);
+      renderDay(curDay);
+    });
+  });
+}
+renderDay("mon");
+
+document.querySelectorAll(".day-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDay(btn.dataset.day);
+  });
+});
+
+document.querySelectorAll(".bill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".bill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const mode = btn.dataset.bill;
+    document.querySelectorAll(".plan-num").forEach(el => {
+      el.innerHTML = `${el.dataset[mode]} <small>/ mo</small>`;
+    });
+  });
+});
+
+document.getElementById("trial-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("f-name").value.trim() || "Fighter";
+  const cls = document.getElementById("f-class").value;
+  const msg = document.getElementById("f-msg");
+  msg.textContent = `DEMO PASS ISSUED — ${name} is listed for ${cls}. This is a Shopino Studio concept preview; no real booking was sent.`;
+  msg.classList.add("show");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

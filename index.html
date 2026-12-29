@@ -5,126 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amin Mohebbi — Web Design &amp; Interactive Front-End Studio</title>
 <meta name="description" content="Shopino Studio — Interactive web design portfolio by Amin Mohebbi: e-commerce storefront redesigns, brand identity, product sites, learning platforms and artisan workshops.">
-<meta name="theme-color" content="#0f1218">
+<meta name="theme-color" content="#f5f2ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="./assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Inter";src:url("./assets/fonts/inter-var-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("./assets/fonts/fraunces-var-latin.woff2") format("woff2");font-weight:400 650;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("./assets/fonts/fraunces-italic-var-latin.woff2") format("woff2");font-weight:400 650;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia");size-adjust:104%;ascent-override:94%;descent-override:25%;line-gap-override:0%}
 :root{
-  --bg:#0f1218; --panel:#171b24; --panel-2:#1d222e; --ink:#eef1f6; --mut:#9aa3b5; --line:rgba(238,241,246,.1);
-  --a:#7cf0c2; --b:#8b7cff; --c:#ffb454;
+  --bg:#f5f2ec; --panel:#fbfaf7; --panel-2:#ece7de; --ink:#1f1d1a; --mut:#5b564e; --line:#e0dad0; --line-2:#c9c1b4;
+  --accent:#3f5347; --accent-soft:#e7ebe4; --dark:#232a25; --on-dark:#f3f0e9; --on-dark-mut:#c3beb3;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 "Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 img{display:block;max-width:100%;height:auto}
 .wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
-.skip{position:absolute;left:1rem;top:-3rem;background:var(--a);color:#06110c;padding:.6rem 1rem;border-radius:8px;z-index:40}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:6px;z-index:40}
 .skip:focus{top:1rem}
-.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(15,18,24,.82);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
-.logo{font-weight:800;letter-spacing:-.03em}
-.logo span{color:var(--a)}
-.top nav{margin-left:auto;display:flex;gap:1.25rem;font-size:.92rem;font-weight:600;color:var(--mut)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{font:560 1.3rem/1 "Fraunces","Fraunces Fallback",Georgia,serif;letter-spacing:-.01em}
+.logo span{font-style:italic;font-weight:440;color:var(--accent)}
+.top nav{margin-left:auto;display:flex;gap:1.6rem;font-size:.92rem;font-weight:500;color:var(--mut)}
 .top nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.78rem 1.25rem;font-weight:700;font-size:.95rem;border:1px solid transparent;transition:.2s ease}
-.btn-a{background:var(--a);color:#06110c}.btn-a:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.btn-g{border-color:var(--line);color:var(--ink)}.btn-g:hover{border-color:rgba(238,241,246,.35)}
-.hero{padding:5.5rem 0 3.5rem;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:55vw;height:55vw;background:radial-gradient(circle at center,rgba(139,124,255,.28),transparent 65%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:auto auto -30% -15%;width:50vw;height:50vw;background:radial-gradient(circle at center,rgba(124,240,194,.18),transparent 65%);pointer-events:none}
-.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:1.1rem}
-.kicker i{width:28px;height:1px;background:var(--a);display:inline-block}
-.hero h1{font:800 clamp(2.35rem,5.4vw,4rem)/1.08 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.035em;max-width:16ch;margin-bottom:1.15rem}
-.hero h1 em{font-style:normal;color:var(--a)}
-.lead{max-width:42rem;color:var(--mut);font-size:1.08rem;margin-bottom:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:8px;padding:.76rem 1.25rem;font-weight:600;font-size:.94rem;border:1px solid transparent;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.btn-a{background:var(--ink);color:var(--bg)}.btn-a:hover{background:var(--accent)}
+.btn-g{border-color:var(--line-2);color:var(--ink)}.btn-g:hover{border-color:var(--ink);background:var(--panel)}
+.top .btn{padding:.55rem 1rem;font-size:.9rem}
+
+.hero{padding:6rem 0 4.5rem;border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.3rem}
+.kicker i{width:28px;height:1px;background:var(--accent);display:inline-block}
+.hero h1{font:480 clamp(2.5rem,5.8vw,4.4rem)/1.04 "Fraunces","Fraunces Fallback",Georgia,serif;letter-spacing:-.02em;max-width:17ch;margin-bottom:1.4rem}
+.hero h1 em{font-style:italic;font-weight:440;color:var(--accent)}
+.lead{max-width:40rem;color:var(--mut);font-size:1.08rem;margin-bottom:2rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
-.sec{padding:4.5rem 0;scroll-margin-top:76px}
-.sec-h{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
-.sec-h h2{font:700 clamp(1.7rem,3.2vw,2.35rem)/1.15 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.03em}
+.sec{padding:4.75rem 0;scroll-margin-top:76px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-h h2{font:500 clamp(1.9rem,3.4vw,2.6rem)/1.12 "Fraunces","Fraunces Fallback",Georgia,serif;letter-spacing:-.015em}
 .sec-h p{color:var(--mut);max-width:34rem}
 
 /* Before & After Storefront Redesigns */
-.ba-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}
-.ba-tab{display:inline-flex;align-items:center;gap:.55rem;padding:.68rem 1.05rem;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font-weight:600;font-size:.92rem;transition:border-color .2s ease, background .2s ease, color .2s ease}
-.ba-tab small{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75;padding:.14rem .48rem;border-radius:999px;border:1px solid var(--line)}
-.ba-tab:hover{border-color:rgba(238,241,246,.28);color:var(--ink)}
-.ba-tab[aria-selected="true"]{background:rgba(124,240,194,.1);border-color:rgba(124,240,194,.48);color:var(--ink)}
-.ba-tab[aria-selected="true"] small{border-color:rgba(124,240,194,.38);color:var(--a);opacity:1}
-.ba-tab:focus-visible,.ba-qbtn:focus-visible,.ba-handle:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.ba-tab{display:inline-flex;align-items:center;gap:.55rem;padding:.62rem 1rem;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--mut);font-weight:550;font-size:.92rem;transition:border-color .2s ease, background-color .2s ease, color .2s ease}
+.ba-tab small{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:.12rem .46rem;border-radius:4px;border:1px solid var(--line-2)}
+.ba-tab:hover{border-color:var(--ink);color:var(--ink)}
+.ba-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ba-tab[aria-selected="true"] small{border-color:rgba(245,242,236,.35);color:var(--bg)}
 
-.ba-shell{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.32)}
-.ba-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.85rem 1.15rem;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.ba-shell{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(31,29,26,.04),0 12px 32px -20px rgba(31,29,26,.18)}
+.ba-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.85rem 1.15rem;border-bottom:1px solid var(--line)}
 .ba-bar-left{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;font-size:.86rem;color:var(--mut)}
-.ba-pill{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a);background:rgba(124,240,194,.1);border:1px solid rgba(124,240,194,.28);border-radius:999px;padding:.22rem .6rem}
+.ba-pill{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:.22rem .55rem}
 .ba-bar-title{color:var(--ink);font-weight:600}
-.ba-pct{font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--mut);padding:.18rem .5rem;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.ba-quick{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.ba-qbtn{padding:.34rem .78rem;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--mut);transition:background .18s ease, color .18s ease}
+.ba-pct{font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--mut);padding:.18rem .5rem;border-radius:4px;border:1px solid var(--line)}
+.ba-quick{display:inline-flex;align-items:center;background:var(--panel-2);border-radius:8px;padding:3px;gap:2px}
+.ba-qbtn{padding:.34rem .78rem;border-radius:6px;font-size:.78rem;font-weight:600;color:var(--mut);transition:background-color .18s ease, color .18s ease}
 .ba-qbtn:hover{color:var(--ink)}
-.ba-qbtn.active{background:var(--a);color:#06110c}
+.ba-qbtn.active{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(31,29,26,.12)}
 
-.ba-stage{position:relative;aspect-ratio:16/10;width:100%;background:#0a0c11;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;--pos:50%}
+.ba-stage{position:relative;aspect-ratio:16/10;width:100%;background:var(--panel-2);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;--pos:50%}
 .ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
-.ba-before-layer{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0);will-change:clip-path}
+.ba-before-layer{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .ba-stage.is-animating .ba-before-layer{transition:clip-path .28s cubic-bezier(.22,1,.36,1)}
 .ba-stage.is-animating .ba-divider{transition:left .28s cubic-bezier(.22,1,.36,1)}
 
-.ba-badge{position:absolute;top:14px;z-index:4;display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .72rem;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(10px);pointer-events:none;transition:opacity .2s ease}
-.ba-badge-before{left:14px;background:rgba(15,18,24,.82);color:#f8fafc;border:1px solid rgba(255,255,255,.18)}
-.ba-badge-before i{width:7px;height:7px;border-radius:50%;background:#ff6b6b}
-.ba-badge-after{right:14px;background:rgba(10,20,16,.84);color:var(--a);border:1px solid rgba(124,240,194,.4)}
-.ba-badge-after i{width:7px;height:7px;border-radius:50%;background:var(--a)}
+.ba-badge{position:absolute;top:14px;z-index:4;display:inline-flex;align-items:center;gap:.45rem;padding:.36rem .7rem;border-radius:6px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transition:opacity .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ba-badge-before{left:14px;background:#2a2723;color:#f5f2ec}
+.ba-badge-before i{width:7px;height:7px;border-radius:50%;background:#c9a08a}
+.ba-badge-after{right:14px;background:#f5f2ec;color:#1f1d1a}
+.ba-badge-after i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
-.ba-divider{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(15,18,24,.45), 0 0 22px rgba(0,0,0,.55);z-index:5;pointer-events:none}
-.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--a);border:2px solid var(--a);box-shadow:0 8px 26px rgba(0,0,0,.55);display:grid;place-items:center;pointer-events:auto;cursor:ew-resize;transition:transform .15s ease, background .15s ease}
-.ba-handle:hover,.ba-stage.dragging .ba-handle{transform:translate(-50%,-50%) scale(1.07);background:var(--a);color:#06110c}
+.ba-divider{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fbfaf7;box-shadow:0 0 0 1px rgba(31,29,26,.25);z-index:5;pointer-events:none}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fbfaf7;color:var(--ink);border:1px solid rgba(31,29,26,.2);box-shadow:0 2px 10px rgba(31,29,26,.22);display:grid;place-items:center;pointer-events:auto;cursor:ew-resize;transition:background-color .15s ease,color .15s ease}
+.ba-handle:hover,.ba-stage.dragging .ba-handle{background:var(--ink);color:var(--bg)}
 .ba-handle svg{width:20px;height:20px}
 
-.ba-meta{padding:1.45rem 1.45rem 1.55rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:1.25rem}
+.ba-meta{padding:1.5rem 1.5rem 1.6rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:1.25rem}
 .ba-meta-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.ba-meta-head h3{font:700 1.4rem/1.2 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.025em;margin-bottom:.25rem}
+.ba-meta-head h3{font:520 1.6rem/1.2 "Fraunces","Fraunces Fallback",Georgia,serif;letter-spacing:-.01em;margin-bottom:.3rem}
 .ba-meta-head p{color:var(--mut);font-size:.95rem;max-width:44rem}
 .ba-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
-.ba-note{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:1rem 1.05rem}
-.ba-note-num{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--a);margin-bottom:.35rem}
+.ba-note{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:1rem 1.05rem}
+.ba-note-num{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--accent);margin-bottom:.35rem}
 .ba-note b{display:block;font-size:.95rem;margin-bottom:.3rem;color:var(--ink)}
 .ba-note p{font-size:.86rem;line-height:1.55;color:var(--mut)}
 .ba-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.2rem}
 .ba-hint{font-size:.84rem;color:var(--mut)}
 
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.1rem}
-.card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:100%;transition:transform .25s ease, border-color .25s ease}
-.card:hover{transform:translateY(-4px);border-color:rgba(124,240,194,.35)}
-.card .thumb{aspect-ratio:16/10;background:#0a0c11;overflow:hidden;position:relative}
-.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.card .body{padding:1.2rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+#work{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem}
+.card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:100%;transition:border-color .25s ease}
+.card:hover{border-color:var(--line-2)}
+.card .thumb{aspect-ratio:16/10;background:var(--panel-2);overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.card:hover .thumb img{transform:scale(1.02)}
+.card .body{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.tags span{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.28rem .6rem}
-.card h3{font:700 1.3rem/1.25 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.tags span{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tags span+span::before{content:"·";margin-right:.4rem;color:var(--line-2)}
+.card h3{font:520 1.5rem/1.2 "Fraunces","Fraunces Fallback",Georgia,serif;letter-spacing:-.01em}
 .card p{color:var(--mut);font-size:.95rem;flex:1}
-.card .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.4rem}
-.card .row a{font-weight:700;color:var(--a)}
-.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.cap{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.3rem}
-.cap b{display:block;font-size:1.05rem;margin-bottom:.45rem}
-.cap p{color:var(--mut);font-size:.92rem}
-.contact{background:radial-gradient(circle at 20% 0%,rgba(139,124,255,.22),transparent 45%),radial-gradient(circle at 90% 80%,rgba(124,240,194,.16),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(1.6rem,4vw,2.6rem)}
-.contact h2{font:700 clamp(1.7rem,3.2vw,2.35rem)/1.15 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:.7rem}
-.contact p{color:var(--mut);max-width:36rem;margin-bottom:1.3rem}
-.foot{padding:2.5rem 0 2.2rem;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.5rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.card .row a{font-weight:600;font-size:.93rem;color:var(--accent);border-bottom:1px solid transparent}
+.card .row a:hover{border-bottom-color:var(--accent)}
+.card .row span{color:var(--mut);font-size:.85rem}
+
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-2)}
+.cap{padding:1.4rem 1.5rem 1.2rem 0;border-bottom:1px solid var(--line)}
+.cap+.cap{padding-left:1.5rem;border-left:1px solid var(--line)}
+.cap b{display:block;font:520 1.25rem/1.25 "Fraunces","Fraunces Fallback",Georgia,serif;margin-bottom:.45rem}
+.cap p{color:var(--mut);font-size:.93rem}
+
+.contact{background:var(--dark);color:var(--on-dark);border-radius:14px;padding:clamp(1.8rem,4.5vw,3.2rem)}
+.contact h2{font:480 clamp(1.9rem,3.6vw,2.8rem)/1.12 "Fraunces","Fraunces Fallback",Georgia,serif;letter-spacing:-.015em;margin-bottom:.7rem}
+.contact p{color:var(--on-dark-mut);max-width:36rem;margin-bottom:1.5rem}
+.contact .btn-a{background:var(--on-dark);color:var(--dark)}.contact .btn-a:hover{background:#fff}
+.foot{padding:2.4rem 0 2.2rem;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
 .foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 @media (max-width:860px){
   .card{grid-column:span 12}
   .caps,.ba-notes{grid-template-columns:1fr}
+  .cap{padding:1.1rem 0}
+  .cap+.cap{padding-left:0;border-left:none}
   .top nav{display:none}
+  .hero{padding:3.5rem 0 3rem}
   .ba-meta{padding:1.15rem}
   .ba-bar{padding:.75rem 1rem}
-  .ba-badge{top:10px;font-size:.66rem;padding:.3rem .58rem}
+  .ba-badge{top:10px;font-size:.64rem;padding:.3rem .55rem}
   .ba-badge-before{left:10px}
   .ba-badge-after{right:10px}
   .ba-handle{width:40px;height:40px}
@@ -136,7 +153,7 @@ img{display:block;max-width:100%;height:auto}
   html{scroll-behavior:auto}
   .ba-stage.is-animating .ba-before-layer,
   .ba-stage.is-animating .ba-divider,
-  .card,.btn,.ba-handle{transition:none!important}
+  .card,.card .thumb img,.btn,.ba-handle{transition:none!important}
 }
 </style>
 </head>
@@ -205,9 +222,9 @@ img{display:block;max-width:100%;height:auto}
         </div>
 
         <div class="ba-stage" id="ba-stage">
-          <img id="ba-img-after" src="./assets/before-after/solva-after.jpg" width="1440" height="900" alt="Sōlva Apothecary redesigned editorial storefront (After)" loading="eager">
+          <img id="ba-img-after" src="./assets/before-after/solva-after.webp" srcset="./assets/before-after/w/solva-after-800.webp 800w, ./assets/before-after/solva-after.webp 1440w" sizes="(max-width: 1160px) calc(100vw - 2.5rem), 1118px" width="1440" height="900" alt="Sōlva Apothecary redesigned editorial storefront (After)" decoding="async">
           <div class="ba-before-layer" id="ba-before-layer">
-            <img id="ba-img-before" src="./assets/before-after/solva-before.jpg" width="1440" height="900" alt="Sōlva Apothecary legacy cluttered storefront template (Before)" loading="eager">
+            <img id="ba-img-before" src="./assets/before-after/solva-before.webp" srcset="./assets/before-after/w/solva-before-800.webp 800w, ./assets/before-after/solva-before.webp 1440w" sizes="(max-width: 1160px) calc(100vw - 2.5rem), 1118px" width="1440" height="900" alt="Sōlva Apothecary legacy cluttered storefront template (Before)" decoding="async">
           </div>
 
           <span class="ba-badge ba-badge-before" id="ba-badge-before"><i></i> Before<span class="ba-sub"> · Legacy template</span></span>
@@ -266,7 +283,7 @@ img{display:block;max-width:100%;height:auto}
       </div>
       <div class="grid">
         <article class="card">
-          <a class="thumb" href="./demos/solva/"><img src="./assets/thumbs/solva.png" width="1440" height="900" alt="Sōlva Apothecary botanical skincare storefront" loading="eager"></a>
+          <a class="thumb" href="./demos/solva/"><img src="./assets/thumbs/solva.webp" srcset="./assets/thumbs/w800/solva.webp 800w, ./assets/thumbs/solva.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Sōlva Apothecary botanical skincare storefront" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>E-Commerce</span><span>Skincare</span></div>
             <h3>Sōlva Apothecary</h3>
@@ -275,7 +292,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/klangwerk/"><img src="./assets/thumbs/klangwerk.png" width="1440" height="900" alt="Klangwerk Studio precision audio storefront" loading="eager"></a>
+          <a class="thumb" href="./demos/klangwerk/"><img src="./assets/thumbs/klangwerk.webp" srcset="./assets/thumbs/w800/klangwerk.webp 800w, ./assets/thumbs/klangwerk.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Klangwerk Studio precision audio storefront" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>E-Commerce</span><span>Audio hardware</span></div>
             <h3>Klangwerk Studio</h3>
@@ -284,7 +301,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/mizu/"><img src="./assets/thumbs/mizu.png" width="1440" height="900" alt="Mizu Tea &amp; Pantry matcha storefront" loading="lazy"></a>
+          <a class="thumb" href="./demos/mizu/"><img src="./assets/thumbs/mizu.webp" srcset="./assets/thumbs/w800/mizu.webp 800w, ./assets/thumbs/mizu.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Mizu Tea &amp; Pantry matcha storefront" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>E-Commerce</span><span>Subscribe &amp; Save</span></div>
             <h3>Mizu Tea &amp; Pantry</h3>
@@ -293,7 +310,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
                 <article class="card">
-          <a class="thumb" href="./demos/ironworks-brewing/"><img src="./assets/thumbs/ironworks-brewing.png" width="1440" height="900" alt="Gowanus Ironworks Brewing Co. Brooklyn craft brewery homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/ironworks-brewing/"><img src="./assets/thumbs/ironworks-brewing.webp" srcset="./assets/thumbs/w800/ironworks-brewing.webp 800w, ./assets/thumbs/ironworks-brewing.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Gowanus Ironworks Brewing Co. Brooklyn craft brewery homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Craft Brewery</span><span>Brooklyn, NY</span></div>
             <h3>Gowanus Ironworks Brewing</h3>
@@ -302,7 +319,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/alder-creek-inn/"><img src="./assets/thumbs/alder-creek-inn.png" width="1440" height="900" alt="Alder Creek Farmhouse Vermont inn homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/alder-creek-inn/"><img src="./assets/thumbs/alder-creek-inn.webp" srcset="./assets/thumbs/w800/alder-creek-inn.webp 800w, ./assets/thumbs/alder-creek-inn.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Alder Creek Farmhouse Vermont inn homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Boutique Inn</span><span>Vermont</span></div>
             <h3>Alder Creek Farmhouse</h3>
@@ -311,7 +328,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/bellwether-books/"><img src="./assets/thumbs/bellwether-books.png" width="1440" height="900" alt="Bellwether Books and Espresso London bookshop homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/bellwether-books/"><img src="./assets/thumbs/bellwether-books.webp" srcset="./assets/thumbs/w800/bellwether-books.webp 800w, ./assets/thumbs/bellwether-books.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Bellwether Books and Espresso London bookshop homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Bookshop &amp; Café</span><span>London</span></div>
             <h3>Bellwether Books &amp; Espresso</h3>
@@ -320,7 +337,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/fulton-boxing/"><img src="./assets/thumbs/fulton-boxing.png" width="1440" height="900" alt="Fulton Street Boxing Club Chicago gym homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/fulton-boxing/"><img src="./assets/thumbs/fulton-boxing.webp" srcset="./assets/thumbs/w800/fulton-boxing.webp 800w, ./assets/thumbs/fulton-boxing.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Fulton Street Boxing Club Chicago gym homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Boxing &amp; Gym</span><span>Chicago, IL</span></div>
             <h3>Fulton Street Boxing Club</h3>
@@ -329,7 +346,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/nordhavn-arkitekter/"><img src="./assets/thumbs/nordhavn-arkitekter.png" width="1440" height="900" alt="Korsholm and Lind Arkitekter Copenhagen architecture studio homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/nordhavn-arkitekter/"><img src="./assets/thumbs/nordhavn-arkitekter.webp" srcset="./assets/thumbs/w800/nordhavn-arkitekter.webp 800w, ./assets/thumbs/nordhavn-arkitekter.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Korsholm and Lind Arkitekter Copenhagen architecture studio homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Architecture</span><span>Copenhagen</span></div>
             <h3>Korsholm &amp; Lind Arkitekter</h3>
@@ -338,7 +355,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/redline-moto/"><img src="./assets/thumbs/redline-moto.png" width="1440" height="900" alt="Brazos Iron and Moto Austin custom motorcycle garage homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/redline-moto/"><img src="./assets/thumbs/redline-moto.webp" srcset="./assets/thumbs/w800/redline-moto.webp 800w, ./assets/thumbs/redline-moto.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Brazos Iron and Moto Austin custom motorcycle garage homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Custom Garage</span><span>Austin, TX</span></div>
             <h3>Brazos Iron &amp; Moto</h3>
@@ -347,7 +364,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/meadow-and-bough/"><img src="./assets/thumbs/meadow-and-bough.png" width="1440" height="900" alt="Meadow and Bough Botanicals Charleston wedding florist homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/meadow-and-bough/"><img src="./assets/thumbs/meadow-and-bough.webp" srcset="./assets/thumbs/w800/meadow-and-bough.webp 800w, ./assets/thumbs/meadow-and-bough.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Meadow and Bough Botanicals Charleston wedding florist homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Event Florist</span><span>Charleston, SC</span></div>
             <h3>Meadow &amp; Bough Botanicals</h3>
@@ -356,7 +373,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/velvet-cornet/"><img src="./assets/thumbs/velvet-cornet.png" width="1440" height="900" alt="The Brass and Velvet Room New Orleans jazz club homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/velvet-cornet/"><img src="./assets/thumbs/velvet-cornet.webp" srcset="./assets/thumbs/w800/velvet-cornet.webp 800w, ./assets/thumbs/velvet-cornet.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="The Brass and Velvet Room New Orleans jazz club homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Jazz Club</span><span>New Orleans, LA</span></div>
             <h3>The Brass &amp; Velvet Room</h3>
@@ -365,7 +382,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/willow-dental/"><img src="./assets/thumbs/willow-dental.png" width="1440" height="900" alt="Willow Creek Family Dental Oregon clinic homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/willow-dental/"><img src="./assets/thumbs/willow-dental.webp" srcset="./assets/thumbs/w800/willow-dental.webp 800w, ./assets/thumbs/willow-dental.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Willow Creek Family Dental Oregon clinic homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Family Dental</span><span>Lake Oswego, OR</span></div>
             <h3>Willow Creek Family Dental</h3>
@@ -374,7 +391,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/swamis-surf-co/"><img src="./assets/thumbs/swamis-surf-co.png" width="1440" height="900" alt="Swami's Point Surf School and Quiver California homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/swamis-surf-co/"><img src="./assets/thumbs/swamis-surf-co.webp" srcset="./assets/thumbs/w800/swamis-surf-co.webp 800w, ./assets/thumbs/swamis-surf-co.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Swami's Point Surf School and Quiver California homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Surf School</span><span>Encinitas, CA</span></div>
             <h3>Swami&rsquo;s Point Surf Co.</h3>
@@ -383,7 +400,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/trackly/"><img src="./assets/thumbs/trackly.png" width="1440" height="900" alt="Trackly brand identity boards" loading="lazy"></a>
+          <a class="thumb" href="./demos/trackly/"><img src="./assets/thumbs/trackly.webp" srcset="./assets/thumbs/w800/trackly.webp 800w, ./assets/thumbs/trackly.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Trackly brand identity boards" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Brand identity</span><span>Logistics app</span></div>
             <h3>Trackly</h3>
@@ -392,7 +409,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/trailfold/"><img src="./assets/thumbs/trailfold.png" width="1440" height="900" alt="Trailfold highland expedition homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/trailfold/"><img src="./assets/thumbs/trailfold.webp" srcset="./assets/thumbs/w800/trailfold.webp 800w, ./assets/thumbs/trailfold.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Trailfold highland expedition homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Experience site</span><span>Map &amp; seasons</span></div>
             <h3>Trailfold</h3>
@@ -401,7 +418,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/lume/"><img src="./assets/thumbs/lume.png" width="1440" height="900" alt="Lumé Ceramics studio homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/lume/"><img src="./assets/thumbs/lume.webp" srcset="./assets/thumbs/w800/lume.webp 800w, ./assets/thumbs/lume.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Lumé Ceramics studio homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Product studio</span><span>Configurator</span></div>
             <h3>Lumé Ceramics</h3>
@@ -410,7 +427,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/kidkode/"><img src="./assets/thumbs/kidkode.png" width="1440" height="900" alt="Kidkode Academy homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/kidkode/"><img src="./assets/thumbs/kidkode.webp" srcset="./assets/thumbs/w800/kidkode.webp 800w, ./assets/thumbs/kidkode.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Kidkode Academy homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Education</span><span>Mini-game</span></div>
             <h3>Kidkode Academy</h3>
@@ -419,7 +436,7 @@ img{display:block;max-width:100%;height:auto}
           </div>
         </article>
         <article class="card">
-          <a class="thumb" href="./demos/quietwood/"><img src="./assets/thumbs/quietwood.png" width="1440" height="900" alt="Quietwood luthier workshop homepage" loading="lazy"></a>
+          <a class="thumb" href="./demos/quietwood/"><img src="./assets/thumbs/quietwood.webp" srcset="./assets/thumbs/w800/quietwood.webp 800w, ./assets/thumbs/quietwood.webp 1440w" sizes="(max-width: 860px) calc(100vw - 2.5rem), (max-width: 1160px) calc(50vw - 2rem), 548px" width="1440" height="900" alt="Quietwood luthier workshop homepage" loading="lazy" decoding="async"></a>
           <div class="body">
             <div class="tags"><span>Artisan craft</span><span>Web audio</span></div>
             <h3>Quietwood</h3>
@@ -465,7 +482,7 @@ img{display:block;max-width:100%;height:auto}
   </div>
 </footer>
 
-<script>
+<script defer>
 (() => {
   const CASES = {
     solva: {
@@ -473,8 +490,8 @@ img{display:block;max-width:100%;height:auto}
       title: "Sōlva Apothecary",
       barTitle: "Sōlva Apothecary — Legacy Template vs. Editorial Storefront",
       summary: "Rebuilt from a noisy multi-banner skincare template into a calm limestone, ivory, and forest editorial storefront with quick-view variants and a live shipping bag.",
-      beforeImg: "./assets/before-after/solva-before.jpg",
-      afterImg: "./assets/before-after/solva-after.jpg",
+      beforeImg: "./assets/before-after/solva-before.webp", beforeImgSet: "./assets/before-after/w/solva-before-800.webp 800w, ./assets/before-after/solva-before.webp 1440w",
+      afterImg: "./assets/before-after/solva-after.webp", afterImgSet: "./assets/before-after/w/solva-after-800.webp 800w, ./assets/before-after/solva-after.webp 1440w",
       beforeAlt: "Sōlva Apothecary legacy cluttered storefront template (Before)",
       afterAlt: "Sōlva Apothecary redesigned editorial storefront (After)",
       demoUrl: "./demos/solva/",
@@ -489,8 +506,8 @@ img{display:block;max-width:100%;height:auto}
       title: "Klangwerk Studio",
       barTitle: "Klangwerk Studio — Dated Electronics Catalog vs. Swiss-Grid Hardware Store",
       summary: "Transformed a dense sidebar catalog and low-contrast spec table dump into a precision Swiss-grid industrial audio storefront with an instant hero finish switcher.",
-      beforeImg: "./assets/before-after/klangwerk-before.jpg",
-      afterImg: "./assets/before-after/klangwerk-after.jpg",
+      beforeImg: "./assets/before-after/klangwerk-before.webp", beforeImgSet: "./assets/before-after/w/klangwerk-before-800.webp 800w, ./assets/before-after/klangwerk-before.webp 1440w",
+      afterImg: "./assets/before-after/klangwerk-after.webp", afterImgSet: "./assets/before-after/w/klangwerk-after-800.webp 800w, ./assets/before-after/klangwerk-after.webp 1440w",
       beforeAlt: "Klangwerk Studio dated electronics catalog with dense sidebar (Before)",
       afterAlt: "Klangwerk Studio redesigned Swiss-grid audio storefront (After)",
       demoUrl: "./demos/klangwerk/",
@@ -505,8 +522,8 @@ img{display:block;max-width:100%;height:auto}
       title: "Mizu Tea & Pantry",
       barTitle: "Mizu Tea & Pantry — Cluttered Tea Shop vs. Calm Kyoto Matcha Storefront",
       summary: "Reimagined a popup-heavy specialty tea template into a serene Kyoto-inspired storefront with inline One-Time vs. Subscribe & Save pricing.",
-      beforeImg: "./assets/before-after/mizu-before.jpg",
-      afterImg: "./assets/before-after/mizu-after.jpg",
+      beforeImg: "./assets/before-after/mizu-before.webp", beforeImgSet: "./assets/before-after/w/mizu-before-800.webp 800w, ./assets/before-after/mizu-before.webp 1440w",
+      afterImg: "./assets/before-after/mizu-after.webp", afterImgSet: "./assets/before-after/w/mizu-after-800.webp 800w, ./assets/before-after/mizu-after.webp 1440w",
       beforeAlt: "Mizu Tea & Pantry cluttered generic tea shop with popups and badges (Before)",
       afterAlt: "Mizu Tea & Pantry redesigned Kyoto-inspired matcha storefront (After)",
       demoUrl: "./demos/mizu/",
@@ -615,8 +632,10 @@ img{display:block;max-width:100%;height:auto}
     caseTitle.textContent = data.title;
     caseSummary.textContent = data.summary;
     demoLink.href = data.demoUrl;
+    imgBefore.srcset = data.beforeImgSet;
     imgBefore.src = data.beforeImg;
     imgBefore.alt = data.beforeAlt;
+    imgAfter.srcset = data.afterImgSet;
     imgAfter.src = data.afterImg;
     imgAfter.alt = data.afterAlt;
 
@@ -633,14 +652,6 @@ img{display:block;max-width:100%;height:auto}
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => selectCase(tab.dataset.case));
-  });
-
-  // Preload other case study images subtly after load for instant tab switching
-  window.addEventListener("load", () => {
-    ["klangwerk", "mizu"].forEach((k) => {
-      const a = new Image(); a.src = CASES[k].beforeImg;
-      const b = new Image(); b.src = CASES[k].afterImg;
-    });
   });
 
   setPosition(50, false);

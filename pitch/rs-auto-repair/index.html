@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>RS Auto Repair — Pakenham Mechanics · Log-Book, Hybrid, EV &amp; Caravan Servicing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F4F6;
+      --surface: #FFFFFF;
+      --dark: #13181D;
+      --slate: #222B33;
+      --amber: #D95A26;
+      --amber-dark: #B64719;
+      --ink: #161B20;
+      --muted: #535D67;
+      --border: #DCE0E5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .bar { background: var(--dark); color: #D3DBE2; font-size: 13px; text-align: center; padding: 8px 16px; border-bottom: 1px solid #26313B; }
+    .bar a { color: #F59E78; text-decoration: underline; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .badge-sq { width: 12px; height: 12px; background: var(--amber); border-radius: 3px; display: inline-block; }
+    .links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--amber); color: #fff; }
+    .btn-primary:hover { background: var(--amber-dark); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .hero { background: var(--dark); color: #fff; padding: 56px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #F39A74; margin-bottom: 14px; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+    h1 { font-size: clamp(34px, 4.4vw, 52px); margin-bottom: 16px; }
+    .hero p { color: #B8C3CD; font-size: 16px; margin: 0 0 26px; max-width: 52ch; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 20px; border-top: 1px solid #2A343E; font-size: 13px; color: #9FB0BE; }
+    .strip strong { display: block; color: #fff; font-size: 15px; }
+    .hero-img { border-radius: 14px; overflow: hidden; border: 1px solid #2D3843; }
+    .hero-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    section { padding: 60px 0; }
+    h2 { font-size: clamp(28px, 3.3vw, 38px); margin-bottom: 10px; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .f-btn { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 13.5px; cursor: pointer; color: var(--ink); }
+    .f-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .svc-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .svc-card h3 { font-size: 19px; margin-bottom: 8px; }
+    .svc-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 5px; background: #FCECE5; color: var(--amber-dark); margin-bottom: 10px; }
+    .workshop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .workshop-grid img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+    .book-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    .info-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: 0; }
+    .info-item strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+    form.rs-form { display: grid; gap: 13px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 14px; }
+    textarea { min-height: 78px; resize: vertical; }
+    .done { display: none; padding: 12px; border-radius: 8px; background: #E9F6EE; color: #195932; font-size: 14px; font-weight: 500; }
+    footer { padding: 28px 0 42px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 860px) {
+      .links { display: none; }
+      .hero-grid, .svc-grid, .workshop-grid, .book-grid, .row2, .strip { grid-template-columns: 1fr; }
+      .book-grid { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    Unlisted website concept prepared for <strong>RS Auto Repair (Pakenham)</strong> by <a href="https://mmhby6698-dot.github.io/shopino-en/">Shopino Studio</a>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand"><span class="badge-sq"></span>RS AUTO REPAIR</a>
+      <nav class="links" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#book">Book Service</a>
+      </nav>
+      <a href="tel:0359412743" class="btn btn-primary">Call 03 5941 2743</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="mono">6 Purton Road · Pakenham VIC 3810</div>
+          <h1>All makes &amp; models — including Hybrids, EVs &amp; Caravans.</h1>
+          <p>Independent mechanical servicing, diagnostics, log-book maintenance, brakes, clutches, batteries, and caravan &amp; trailer servicing right here in Pakenham.</p>
+          <div class="hero-btns">
+            <a href="#book" class="btn btn-primary">Book a Service or Quote</a>
+            <a href="tel:0359412743" class="btn btn-dark" style="border-color:#3A4652;">Call 03 5941 2743</a>
+          </div>
+          <div class="strip">
+            <div><strong>Mon – Fri</strong>8:00am – 5:00pm</div>
+            <div><strong>Hybrids &amp; EVs</strong>All makes &amp; models welcome</div>
+            <div><strong>Caravans &amp; Trailers</strong>Servicing &amp; safety checks</div>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="img/workshop-hero.webp" alt="Clean, well-equipped automotive repair workshop" width="1200" height="900" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="mono" style="color:var(--amber-dark);">Workshop Services</div>
+        <h2>Straightforward mechanical care under one roof</h2>
+        <p class="sub">Filter by vehicle type to see our core Pakenham workshop services.</p>
+        <div class="filter-row" role="tablist">
+          <button class="f-btn active" data-cat="all">All Services</button>
+          <button class="f-btn" data-cat="servicing">Log-Book &amp; Servicing</button>
+          <button class="f-btn" data-cat="repairs">Repairs &amp; Diagnostics</button>
+          <button class="f-btn" data-cat="towing">Caravans &amp; Trailers</button>
+        </div>
+        <div class="svc-grid" id="svcGrid"></div>
+      </div>
+    </section>
+
+    <section id="workshop" style="padding-top:12px;">
+      <div class="wrap">
+        <div class="workshop-grid">
+          <img src="img/mechanic-tools.webp" alt="Organised mechanic hand tools on workshop bench" loading="lazy" width="1200" height="750">
+          <img src="img/garage-tools.webp" alt="Precision automotive repair tools in garage" loading="lazy" width="1200" height="750">
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap book-grid">
+        <div>
+          <div class="mono" style="color:var(--amber-dark);">Contact &amp; Hours</div>
+          <h2>Book your car, hybrid, EV or caravan in</h2>
+          <p class="sub" style="margin-bottom:14px;">Drop your vehicle details below and we'll confirm availability and an estimate.</p>
+          <div class="info-item"><strong>Workshop Address</strong>6 Purton Road, Pakenham VIC 3810</div>
+          <div class="info-item"><strong>Telephone</strong><a href="tel:0359412743" style="font-weight:600;">03 5941 2743</a></div>
+          <div class="info-item"><strong>Trading Hours</strong>Monday – Friday, 8:00am – 5:00pm</div>
+          <div class="info-item"><strong>Email</strong>goodvibescrew.emma@gmail.com <span style="font-size:12px;color:var(--muted);">(can also be upgraded to a workshop domain email)</span></div>
+        </div>
+        <form class="rs-form" id="rsForm">
+          <div class="row2">
+            <div><label for="rName">Your Name</label><input id="rName" type="text" required placeholder="e.g. Mark"></div>
+            <div><label for="rPhone">Phone Number</label><input id="rPhone" type="tel" required placeholder="04..."></div>
+          </div>
+          <div class="row2">
+            <div><label for="rCar">Vehicle Make, Model &amp; Year</label><input id="rCar" type="text" required placeholder="e.g. 2021 Toyota RAV4 Hybrid"></div>
+            <div>
+              <label for="rJob">Service Needed</label>
+              <select id="rJob">
+                <option>Log-Book / Minor or Major Service</option>
+                <option>Hybrid or EV Servicing</option>
+                <option>Diagnostics / Warning Light</option>
+                <option>Brakes, Clutch or Battery</option>
+                <option>Caravan or Trailer Servicing</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="rNotes">Preferred Day or Notes</label><textarea id="rNotes" placeholder="Tell us your preferred weekday (Mon–Fri) or any symptoms..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Request Booking</button>
+          <div class="done" id="rsDone">Thanks! In the live site, this booking request emails straight to your workshop inbox.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>RS Auto Repair · 6 Purton Road, Pakenham VIC 3810 · 03 5941 2743</span>
+      <span>Concept preview by <a href="https://mmhby6698-dot.github.io/shopino-en/" style="text-decoration:underline;">Shopino Studio</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const services = [
+      { cat: 'servicing', tag: 'Servicing', title: 'Minor & Major Services', desc: 'Comprehensive scheduled maintenance for petrol, diesel, hybrid, and electric vehicles.' },
+      { cat: 'servicing', tag: 'Warranty Safe', title: 'Log-Book Servicing', desc: 'Manufacturer-aligned log-book servicing to keep your vehicle running reliably.' },
+      { cat: 'servicing', tag: 'Modern Fleet', title: 'Hybrids & EVs Welcome', desc: 'Dedicated servicing and inspection for all makes and models, including modern hybrids and EVs.' },
+      { cat: 'repairs', tag: 'Diagnostics', title: 'Fault Diagnostics & Repairs', desc: 'Accurate fault-finding plus minor and major mechanical repairs completed cleanly.' },
+      { cat: 'repairs', tag: 'Safety', title: 'Brakes, Clutches & Batteries', desc: 'Brake pad & rotor replacements, clutch work, and reliable battery testing and fitting.' },
+      { cat: 'towing', tag: 'Touring', title: 'Caravan & Trailer Servicing', desc: 'Pre-trip safety checks, bearings, brakes, and general servicing for caravans and trailers.' }
+    ];
+    const grid = document.getElementById('svcGrid');
+    function draw(cat) {
+      const list = cat === 'all' ? services : services.filter(s => s.cat === cat);
+      grid.innerHTML = list.map(s => '<article class="svc-card"><span class="tag">' + s.tag + '</span><h3>' + s.title + '</h3><p>' + s.desc + '</p></article>').join('');
+    }
+    draw('all');
+    document.querySelectorAll('.f-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.f-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        draw(b.dataset.cat);
+      });
+    });
+    document.getElementById('rsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('rsDone').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

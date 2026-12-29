@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Dogology by Chloe Curtis — Bespoke 1-to-1 Dog Grooming in Stonehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFDF9;
+      --sage-soft: #E6EDE7;
+      --sage: #2D5A47;
+      --sage-dark: #1F4133;
+      --clay: #C2744E;
+      --ink: #1F2622;
+      --muted: #5A645E;
+      --border: #DFD8CA;
+      --radius: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    .concept-bar {
+      background: var(--sage-dark);
+      color: #E7EFEA;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .concept-bar a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--sage-dark);
+    }
+    .brand span { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn-primary { background: var(--sage); color: #fff; }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border-color: var(--sage); color: var(--sage-dark); }
+    .btn-outline:hover { background: var(--sage-soft); }
+    .hero { padding: 52px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+    h1 { font-size: clamp(34px, 4.6vw, 54px); color: var(--ink); margin-bottom: 18px; }
+    .lead { font-size: 17px; color: var(--muted); margin: 0 0 26px; max-width: 52ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .trust-row strong { color: var(--ink); display: block; font-size: 14px; }
+    .hero-media {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 20px 44px rgba(31, 65, 51, 0.1);
+    }
+    .hero-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .hero-caption {
+      padding: 14px 18px;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      gap: 12px;
+    }
+    .hero-caption strong { color: var(--sage-dark); }
+    section { padding: 64px 0; }
+    .section-head { max-width: 620px; margin-bottom: 36px; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clay); margin-bottom: 10px; }
+    h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 12px; }
+    .sub { color: var(--muted); margin: 0; font-size: 16px; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .card h3 { font-size: 21px; margin-bottom: 10px; color: var(--sage-dark); }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .estimator {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+    }
+    .sample-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #F6ECE4;
+      color: #8C4A2B;
+      margin-bottom: 14px;
+    }
+    .size-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+    .size-tab {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .size-tab.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      background: var(--bg);
+    }
+    .service-box h4 { margin: 0 0 6px; font-size: 17px; }
+    .price { font-family: 'Fraunces', serif; font-size: 26px; color: var(--sage-dark); margin: 8px 0; }
+    .service-box p { margin: 0; font-size: 14px; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: center; }
+    .photo-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .photo-stack img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; border: 1px solid var(--border); }
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      background: var(--sage-dark);
+      color: #F4F7F5;
+      border-radius: 26px;
+      padding: 36px;
+    }
+    .booking-wrap h2 { color: #fff; }
+    .booking-wrap .sub { color: #CFE0D6; }
+    .info-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; font-size: 15px; }
+    .info-list strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #9FC2B0; }
+    form.book-form {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .form-msg { display: none; padding: 12px 14px; border-radius: 10px; background: var(--sage-soft); color: var(--sage-dark); font-size: 14px; font-weight: 500; }
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-grid, .pillars, .service-grid, .about-grid, .booking-wrap, .field-row { grid-template-columns: 1fr; }
+      .booking-wrap { padding: 24px; }
+      .estimator { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">
+    Unlisted website concept prepared for <strong>Dogology by Chloe Curtis</strong> by <a href="https://mmhby6698-dot.github.io/shopino-en/">Shopino Studio</a>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">Dogology<span>by Chloe Curtis · Stonehouse</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#approach">1-to-1 Approach</a>
+        <a href="#services">Services Guide</a>
+        <a href="#about">Meet Chloe</a>
+        <a href="#book">Request Appointment</a>
+      </nav>
+      <a href="#book" class="btn btn-primary">Request Appointment</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="pill">By Appointment Only · 48A Highstreet, Stonehouse</div>
+          <h1>Calm, bespoke 1-to-1 dog grooming in Stonehouse.</h1>
+          <p class="lead">Every appointment at Dogology is unhurried, one-to-one, and completely free of salon disruptions — led by TQUK-qualified stylist and trained Canine First Responder Chloe Curtis.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Request an Appointment</a>
+            <a href="tel:07300213557" class="btn btn-outline">Call or Text 07300 213557</a>
+          </div>
+          <div class="trust-row">
+            <div><strong>TQUK Qualified</strong>Professional dog stylist</div>
+            <div><strong>Canine First Responder</strong>Trained for peace of mind</div>
+            <div><strong>1-to-1 Salon</strong>No walk-ins, no busy cages</div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="img/hero-dog.webp" alt="Calm, freshly groomed dog resting comfortably" width="1200" height="900" fetchpriority="high">
+          <div class="hero-caption">
+            <span><strong>Stress-free visits:</strong> Bring your dog's favourite toys &amp; treats</span>
+            <span>GL10 2NA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Why Local Owners Choose Dogology</div>
+          <h2>Your dog's comfort always comes first.</h2>
+          <p class="sub">A quiet Highstreet salon designed around gentle handling, clear communication, and individual attention.</p>
+        </div>
+        <div class="pillars">
+          <article class="card">
+            <h3>True 1-to-1 Appointments</h3>
+            <p>Walk-ins are not available so your dog gets calm, uninterrupted care from arrival to pick-up — ideal for nervous pups and first-time visitors.</p>
+          </article>
+          <article class="card">
+            <h3>Qualified &amp; Insured Care</h3>
+            <p>Qualified through Training Qualifications UK (TQUK) and trained as a Canine First Responder, so you can relax knowing your dog is in safe hands.</p>
+          </article>
+          <article class="card">
+            <h3>Comforts From Home</h3>
+            <p>We encourage you to bring your dog's favourite toys and treats to help make every groom feel positive, familiar, and relaxed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="estimator">
+          <span class="sample-tag">Sample service guide — we'll plug in your exact packages &amp; prices</span>
+          <h2>Bespoke grooming tailored to coat &amp; size</h2>
+          <p class="sub">Select your dog's size below to preview how your services and guide prices can look for Stonehouse owners.</p>
+          <div class="size-tabs" role="tablist" aria-label="Dog size selector">
+            <button class="size-tab active" data-size="small" role="tab" aria-selected="true">Small Breeds</button>
+            <button class="size-tab" data-size="medium" role="tab" aria-selected="false">Medium Breeds</button>
+            <button class="size-tab" data-size="large" role="tab" aria-selected="false">Large Breeds</button>
+          </div>
+          <div class="service-grid" id="serviceCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="photo-stack">
+          <img src="img/calm-pups.webp" alt="Two happy puppies enjoying gentle care" loading="lazy" width="1000" height="1250">
+          <img src="img/happy-dog.webp" alt="Relaxed golden dog with a clean healthy coat" loading="lazy" width="1000" height="1250">
+        </div>
+        <div>
+          <div class="eyebrow">Meet Chloe</div>
+          <h2>Professional dog stylist since age 18.</h2>
+          <p class="sub" style="margin-bottom:16px;">My name is Chloe. I received my qualification from Training Qualifications UK (TQUK) and have worked alongside and learned from many talented dog groomers since.</p>
+          <p class="sub">My biggest passion in life is animals, and I take immense joy in helping every dog leave the salon feeling clean, comfortable, and confident. Whether your pup needs a full bespoke style or a gentle puppy introduction, we go at their pace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap booking-wrap">
+        <div>
+          <div class="eyebrow" style="color:#E7B598;">Get In Contact</div>
+          <h2>Book a 1-to-1 slot in Stonehouse</h2>
+          <p class="sub">Send a quick appointment request or message Chloe directly by text, call, or email.</p>
+          <ul class="info-list">
+            <li><strong>Salon Address</strong>48A Highstreet, Stonehouse, Gloucestershire, GL10 2NA<br><span style="font-size:13px;color:#B8CFC2;">(By appointment only — walk-ins not available)</span></li>
+            <li><strong>Mobile (Text or Call)</strong><a href="tel:07300213557">07300 213557</a></li>
+            <li><strong>Email</strong><a href="mailto:Dogologydoggrooming@gmail.com">Dogologydoggrooming@gmail.com</a></li>
+          </ul>
+        </div>
+        <form class="book-form" id="bookingForm">
+          <div class="field-row">
+            <div>
+              <label for="ownerName">Your Name</label>
+              <input id="ownerName" type="text" placeholder="e.g. Sarah" required>
+            </div>
+            <div>
+              <label for="ownerPhone">Mobile Number</label>
+              <input id="ownerPhone" type="tel" placeholder="07..." required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="dogBreed">Dog's Name &amp; Breed</label>
+              <input id="dogBreed" type="text" placeholder="e.g. Milo, Cockapoo" required>
+            </div>
+            <div>
+              <label for="groomType">Service Interested In</label>
+              <select id="groomType">
+                <option>Full Bespoke Groom</option>
+                <option>Bath, Brush &amp; Tidy</option>
+                <option>Puppy Introduction</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="notes">Coat Notes or Preferred Days</label>
+            <textarea id="notes" placeholder="Let Chloe know if your dog is nervous, prefers mornings, or has any coat notes..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Appointment Request</button>
+          <div class="form-msg" id="formMsg">Thanks! In the live site, this request goes straight to Dogologydoggrooming@gmail.com with your dog's details.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Dogology by Chloe Curtis · 48A Highstreet, Stonehouse, Gloucestershire, GL10 2NA</span>
+      <span>Concept preview by <a href="https://mmhby6698-dot.github.io/shopino-en/" style="text-decoration:underline;">Shopino Studio</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const data = {
+      small: [
+        { name: 'Full Bespoke Groom', price: 'Sample £40+', desc: 'Warm bath, gentle blow-dry, tailored breed or pet trim, nail clip, and ear cleaning.' },
+        { name: 'Bath, Brush & Tidy', price: 'Sample £28+', desc: 'Ideal between full grooms — soothing wash, fluff dry, hygiene tidy, and paw pad trim.' },
+        { name: 'Puppy Introduction', price: 'Sample £22+', desc: 'Calm 1-to-1 first salon visit introducing sounds, warm bath, gentle brush, and treats.' }
+      ],
+      medium: [
+        { name: 'Full Bespoke Groom', price: 'Sample £50+', desc: 'Unhurried 1-to-1 wash, conditioning, full scissor/clipper styling, nails, and ears.' },
+        { name: 'Bath, Brush & Tidy', price: 'Sample £35+', desc: 'Coat refresh, de-shedding brush-out, face & paw tidy, and nail trim.' },
+        { name: 'De-Shed Treatment', price: 'Sample £45+', desc: 'Gentle undercoat release for double-coated breeds in a quiet, stress-free setting.' }
+      ],
+      large: [
+        { name: 'Full Bespoke Groom', price: 'Sample £65+', desc: 'Extended 1-to-1 appointment with deep wash, coat care, styling, nails, and ear care.' },
+        { name: 'Bath, Brush & Tidy', price: 'Sample £48+', desc: 'Thorough wash, dry, brush-out, and hygiene tidy without the rush of a busy salon.' },
+        { name: 'De-Shed Treatment', price: 'Sample £58+', desc: 'Full coat blowout and gentle undercoat removal tailored to larger breeds.' }
+      ]
+    };
+    const grid = document.getElementById('serviceCards');
+    function render(size) {
+      grid.innerHTML = data[size].map(s =>
+        '<div class="service-box"><h4>' + s.name + '</h4><div class="price">' + s.price + '</div><p>' + s.desc + '</p></div>'
+      ).join('');
+    }
+    render('small');
+    document.querySelectorAll('.size-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        render(btn.dataset.size);
+      });
+    });
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

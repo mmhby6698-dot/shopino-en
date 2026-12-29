@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>MRH Plumbing — Licensed &amp; Insured Local Plumber in Lombardy, Ontario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --navy: #0F2740;
+      --navy-mid: #1B4973;
+      --copper: #B85D32;
+      --copper-soft: #F7EAE3;
+      --ink: #122130;
+      --muted: #516273;
+      --border: #D9E2EC;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    .bar { background: var(--navy); color: #D7E4F0; font-size: 13px; text-align: center; padding: 8px 16px; }
+    .bar a { color: #F5B89A; text-decoration: underline; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .brand { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+    .brand span { color: var(--copper); }
+    .links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--copper); color: #fff; }
+    .btn-primary:hover { background: #9C4B25; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+    .hero { padding: 54px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: var(--copper-soft); color: #8B411E; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; line-height: 1.13; letter-spacing: -0.02em; margin: 0; }
+    h1 { font-size: clamp(34px, 4.5vw, 52px); color: var(--navy); margin-bottom: 16px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin: 0 0 26px; max-width: 52ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+    .trust strong { display: block; color: var(--navy); font-size: 15px; }
+    .hero-photo { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: 0 18px 38px rgba(15, 39, 64, 0.08); }
+    .hero-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+    .photo-note { padding: 12px 6px 2px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    section { padding: 60px 0; }
+    h2 { font-size: clamp(28px, 3.4vw, 38px); color: var(--navy); margin-bottom: 10px; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+    .sample-pill { display: inline-block; padding: 4px 10px; border-radius: 6px; background: #E9F0F7; color: var(--navy-mid); font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .svc { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .svc h3 { font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+    .svc p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .gallery-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .gallery-2 img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); }
+    .quote-box { background: var(--navy); color: #EDF3F8; border-radius: 20px; padding: 36px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; }
+    .quote-box h2 { color: #fff; }
+    .quote-box .sub { color: #BFD0E0; }
+    .q-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; font-size: 15px; }
+    .q-list strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #9BB7D1; }
+    form.q-form { background: #fff; color: var(--ink); border-radius: 14px; padding: 24px; display: grid; gap: 13px; }
+    .urgency { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .u-btn { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-weight: 600; font-size: 13.5px; cursor: pointer; color: var(--ink); text-align: center; }
+    .u-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 14px; }
+    textarea { min-height: 76px; resize: vertical; }
+    .q-ok { display: none; padding: 12px; border-radius: 8px; background: #E8F5EC; color: #195632; font-size: 14px; font-weight: 500; }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 860px) {
+      .links { display: none; }
+      .hero-grid, .svc-grid, .gallery-2, .quote-box, .r2, .trust { grid-template-columns: 1fr; }
+      .quote-box { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    Unlisted website concept prepared for <strong>MRH Plumbing (Lombardy, ON)</strong> by <a href="https://mmhby6698-dot.github.io/shopino-en/">Shopino Studio</a>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">MRH <span>Plumbing</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#why">Why MRH</a>
+        <a href="#quote">Free Quote</a>
+      </nav>
+      <a href="tel:6132069377" class="btn btn-navy">Call or Text (613) 206-9377</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge">Licensed &amp; Insured · Lombardy, Ontario</div>
+          <h1>Quality plumbing work you can trust.</h1>
+          <p class="lead">Local, licensed, and insured plumbing services based on Rideau Ferry Road in Lombardy. Clear communication from first call to finished job, with fair and competitive pricing.</p>
+          <div class="hero-actions">
+            <a href="#quote" class="btn btn-primary">Get a Free Quote</a>
+            <a href="tel:6132069377" class="btn btn-outline">Call / Text (613) 206-9377</a>
+          </div>
+          <div class="trust">
+            <div><strong>Licensed &amp; Insured</strong>Experienced local plumbers</div>
+            <div><strong>Clear Communication</strong>Kept updated until job's done</div>
+            <div><strong>Fair Pricing</strong>Honest, free project quotes</div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="img/faucet-hero.webp" alt="Modern chrome bathroom faucet and clean sink installation" width="1200" height="900" fetchpriority="high">
+          <div class="photo-note"><span>160 Rideau Ferry Road, Lombardy, ON</span><span>K0G 1L0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <span class="sample-pill">Sample service breakdown — customizable with your exact residential &amp; commercial services</span>
+        <h2>Plumbing services built around reliability</h2>
+        <p class="sub">Replacing generic template copy with clear service cards helps local homeowners immediately see what you handle and request a quote faster.</p>
+        <div class="svc-grid">
+          <article class="svc"><h3>Leak Detection &amp; Pipe Repairs</h3><p>Prompt diagnosis and clean repairs for leaking pipes, shut-off valves, and water lines before damage spreads.</p></article>
+          <article class="svc"><h3>Fixtures, Sinks &amp; Toilets</h3><p>Clean installation and replacement of kitchen faucets, bathroom vanities, toilets, and shower valves.</p></article>
+          <article class="svc"><h3>Water Heaters &amp; Mechanical</h3><p>Reliable maintenance, troubleshooting, and replacement for residential hot water systems and rough-ins.</p></article>
+          <article class="svc"><h3>Renovations &amp; Upgrades</h3><p>Bathroom and kitchen plumbing upgrades coordinated cleanly with homeowners and local contractors.</p></article>
+          <article class="svc"><h3>Drain &amp; Sump Solutions</h3><p>Practical drainage troubleshooting and sump pump service suited for Ontario seasons.</p></article>
+          <article class="svc"><h3>Free Project Estimates</h3><p>Straightforward written quotes and constant communication so there are no surprises on the invoice.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" style="padding-top:12px;">
+      <div class="wrap">
+        <div class="gallery-2">
+          <img src="img/chrome-tap.webp" alt="Wall-mounted chrome plumbing fixture finish" loading="lazy" width="1200" height="750">
+          <img src="img/bathroom-sink.webp" alt="Modern bathroom sink and mirror installation" loading="lazy" width="1200" height="750">
+        </div>
+      </div>
+    </section>
+
+    <section id="quote">
+      <div class="wrap quote-box">
+        <div>
+          <span class="sample-pill" style="background:#1B3B5C;color:#D8E7F5;">Free Quote</span>
+          <h2>Tell us about your plumbing project</h2>
+          <p class="sub">Text, call, or send a quick note below. We stay in constant communication with our customers until the job is done right.</p>
+          <ul class="q-list">
+            <li><strong>Address</strong>160 Rideau Ferry Road, Lombardy, Ontario K0G 1L0, Canada</li>
+            <li><strong>Text or Call</strong><a href="tel:6132069377">(613) 206-9377</a></li>
+            <li><strong>Email</strong><a href="mailto:mrhare.plumbing@gmail.com">mrhare.plumbing@gmail.com</a></li>
+          </ul>
+        </div>
+        <form class="q-form" id="mrhForm">
+          <div>
+            <label>How urgent is this job?</label>
+            <div class="urgency">
+              <button type="button" class="u-btn active" data-urg="Standard Quote">Standard Quote</button>
+              <button type="button" class="u-btn" data-urg="Urgent Repair">Urgent Leak / Repair</button>
+            </div>
+          </div>
+          <div class="r2">
+            <div><label for="pName">Your Name</label><input id="pName" type="text" required placeholder="Full name"></div>
+            <div><label for="pPhone">Phone Number</label><input id="pPhone" type="tel" required placeholder="(613) ..."></div>
+          </div>
+          <div><label for="pAddr">Town / Postal Code</label><input id="pAddr" type="text" placeholder="e.g. Lombardy, K0G 1L0"></div>
+          <div><label for="pMsg">What do you need help with?</label><textarea id="pMsg" placeholder="Briefly describe the leak, fixture, or renovation project..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Request Free Quote</button>
+          <div class="q-ok" id="mrhOk">Thanks! In the live site, this quote request sends directly to mrhare.plumbing@gmail.com.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap f-row">
+      <span>MRH Plumbing · 160 Rideau Ferry Road, Lombardy, ON K0G 1L0 · (613) 206-9377</span>
+      <span>Concept preview by <a href="https://mmhby6698-dot.github.io/shopino-en/" style="text-decoration:underline;">Shopino Studio</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.u-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.u-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.getElementById('mrhForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('mrhOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

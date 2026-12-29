@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Twin Petals Flower Shop — Family-Owned Florist in College Station &amp; Bryan, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF7F2;
+      --surface: #FFFDFB;
+      --blush: #F3E4DE;
+      --rose: #AD4F44;
+      --rose-dark: #8A3B31;
+      --forest: #2D4A38;
+      --ink: #241D1B;
+      --muted: #655954;
+      --border: #E6DBD2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    .bar { background: var(--forest); color: #E8F0EB; text-align: center; font-size: 13px; padding: 8px 16px; }
+    .bar a { text-decoration: underline; font-weight: 600; }
+    header { background: rgba(251, 247, 242, 0.93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; gap: 16px; }
+    .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; font-weight: 700; color: var(--forest); }
+    .brand span { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rose); }
+    .links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover { background: var(--rose-dark); }
+    .btn-outline { border-color: var(--forest); color: var(--forest); background: transparent; }
+    .hero { padding: 52px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 42px; align-items: center; }
+    .kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--rose); margin-bottom: 14px; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(35px, 4.7vw, 54px); color: var(--ink); margin-bottom: 18px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin: 0 0 26px; max-width: 52ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .delivery-note { padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+    .delivery-note strong { color: var(--forest); }
+    .hero-img { border-radius: 26px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 18px 42px rgba(45, 74, 56, 0.09); }
+    .hero-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    section { padding: 60px 0; }
+    h2 { font-size: clamp(29px, 3.5vw, 40px); margin-bottom: 10px; }
+    .sub { color: var(--muted); margin: 0 0 26px; max-width: 60ch; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .tab { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .tab.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .floral-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .floral-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .floral-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .floral-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .floral-head h3 { font-size: 21px; color: var(--forest); }
+    .f-price { font-weight: 700; color: var(--rose); font-size: 17px; white-space: nowrap; }
+    .floral-body p { margin: 0; font-size: 14px; color: var(--muted); }
+    .story { background: var(--blush); border-radius: 24px; padding: 36px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+    .story img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); }
+    .order-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 34px; }
+    .loc-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; font-size: 14.5px; color: var(--muted); }
+    .loc-list strong { display: block; color: var(--forest); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+    form.tp-form { display: grid; gap: 13px; }
+    .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; background: #fff; }
+    textarea { min-height: 78px; resize: vertical; }
+    .tp-ok { display: none; padding: 12px; border-radius: 10px; background: #E9F2EC; color: var(--forest); font-size: 14px; font-weight: 500; }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 860px) {
+      .links { display: none; }
+      .hero-grid, .grid-3, .story, .order-wrap, .r2 { grid-template-columns: 1fr; }
+      .story, .order-wrap { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    Unlisted website concept prepared for <strong>Twin Petals Flower Shop</strong> by <a href="https://mmhby6698-dot.github.io/shopino-en/">Shopino Studio</a>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">Twin Petals<span>College Station &amp; Bryan, TX</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="#arrangements">Arrangements</a>
+        <a href="#story">Our Story</a>
+        <a href="#order">Order Flowers</a>
+      </nav>
+      <a href="#order" class="btn btn-rose">Request a Bouquet</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Local · Small Business · Family Owned &amp; Run</div>
+          <h1>Quality floral services at fair prices across the Brazos Valley.</h1>
+          <p class="lead">If you can dream it, we can make it come to life in flowers — custom everyday bouquets, sweet gifts, and thoughtful sympathy arrangements crafted with care by Candice and family.</p>
+          <div class="hero-actions">
+            <a href="#order" class="btn btn-rose">Order Custom Flowers</a>
+            <a href="tel:9793248762" class="btn btn-outline">Call or Text (979) 324-8762</a>
+          </div>
+          <div class="delivery-note">
+            <strong>Local Delivery Available:</strong> College Station, Bryan, Wellborn, Millican, Navasota &amp; Anderson.
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="img/bouquet-hero.webp" alt="Fresh pink and white handcrafted floral bouquets" width="1200" height="900" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="arrangements">
+      <div class="wrap">
+        <div class="kicker">Fresh Arrangements</div>
+        <h2>Custom bouquets &amp; thoughtful gifts</h2>
+        <p class="sub">Browse your signature options below — we can add your full photo gallery and seasonal specials whenever you're ready.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-occ="all">All</button>
+          <button class="tab" data-occ="everyday">Everyday &amp; Gifts</button>
+          <button class="tab" data-occ="sympathy">Sympathy &amp; Custom</button>
+        </div>
+        <div class="grid-3" id="floralGrid"></div>
+      </div>
+    </section>
+
+    <section id="story" style="padding-top:16px;">
+      <div class="wrap story">
+        <div>
+          <div class="kicker">Our Family Story</div>
+          <h2>Inspired by Faith &amp; Grace</h2>
+          <p style="color:var(--muted);margin:14px 0 12px;">Twin Petals Flower Shop is inspired by Candice's twin daughters, Faith and Grace — the petals of the family that bring such joy and beauty to their world.</p>
+          <p style="color:var(--muted);margin:0;">Every bouquet is arranged locally with heart, whether you're picking up fresh blooms at Bird's Nest Gifts and Antiques in Bryan (Monday–Thursday) or scheduling delivery right to someone's door.</p>
+        </div>
+        <img src="img/roses-detail.webp" alt="Fresh seasonal roses and florist blooms" loading="lazy" width="1200" height="900">
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="wrap order-wrap">
+        <div>
+          <div class="kicker">Order With Candice</div>
+          <h2>Request a bouquet or delivery</h2>
+          <p class="sub" style="margin-bottom:14px;">Call, text, email Candice, or send your order details right here for custom pricing and delivery timing.</p>
+          <ul class="loc-list">
+            <li><strong>College Station Studio</strong>5333 Hickory Lane, College Station, TX</li>
+            <li><strong>Fresh Bouquets in Bryan</strong>Bird's Nest Gifts and Antiques, 117 N Main St, Bryan, TX 77802 (Monday – Thursday)</li>
+            <li><strong>Call or Text Candice</strong><a href="tel:9793248762" style="font-weight:600;color:var(--ink);">(979) 324-8762</a></li>
+            <li><strong>Email</strong><a href="mailto:TwinPetalsFlowerShop@gmail.com" style="font-weight:600;color:var(--ink);">TwinPetalsFlowerShop@gmail.com</a></li>
+          </ul>
+        </div>
+        <form class="tp-form" id="tpForm">
+          <div class="r2">
+            <div><label for="tName">Your Name</label><input id="tName" type="text" required placeholder="Your name"></div>
+            <div><label for="tPhone">Phone Number</label><input id="tPhone" type="tel" required placeholder="(979) ..."></div>
+          </div>
+          <div class="r2">
+            <div>
+              <label for="tType">Arrangement Style</label>
+              <select id="tType">
+                <option>Everyday Love ($45)</option>
+                <option>Say It With Candy ($20)</option>
+                <option>Sympathy / Funeral Arrangement</option>
+                <option>Custom Bouquet / Event</option>
+              </select>
+            </div>
+            <div>
+              <label for="tTown">Delivery Town or Pickup</label>
+              <select id="tTown">
+                <option>College Station</option>
+                <option>Bryan</option>
+                <option>Wellborn / Millican</option>
+                <option>Navasota / Anderson</option>
+                <option>Pickup</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="tNotes">Colors, Date &amp; Card Message</label><textarea id="tNotes" placeholder="Tell Candice your preferred flowers, colors, delivery date, or card note..."></textarea></div>
+          <button type="submit" class="btn btn-rose" style="width:100%;">Send Bouquet Request</button>
+          <div class="tp-ok" id="tpOk">Thank you! In the live site, this order request goes straight to TwinPetalsFlowerShop@gmail.com.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap f-row">
+      <span>Twin Petals Flower Shop · College Station &amp; Bryan, TX · (979) 324-8762</span>
+      <span>Concept preview by <a href="https://mmhby6698-dot.github.io/shopino-en/" style="text-decoration:underline;">Shopino Studio</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const items = [
+      { occ: 'everyday', img: 'img/bouquet-hero.webp', title: 'Everyday Love', price: '$45', desc: 'For those days you just want to tell someone special how much they mean to you.' },
+      { occ: 'everyday', img: 'img/florist-blooms.webp', title: 'Say It With Candy', price: '$20', desc: 'A sweet, cheerful surprise for when you know they need a little treat.' },
+      { occ: 'sympathy', img: 'img/roses-detail.webp', title: 'Sympathy & Custom', price: 'Custom', desc: 'Thoughtful funeral arrangements and bespoke designs tailored to your vision and budget.' }
+    ];
+    const grid = document.getElementById('floralGrid');
+    function show(occ) {
+      const list = occ === 'all' ? items : items.filter(x => x.occ === occ);
+      grid.innerHTML = list.map(x =>
+        '<article class="floral-card"><img src="' + x.img + '" alt="' + x.title + '" loading="lazy" width="800" height="600"><div class="floral-body"><div class="floral-head"><h3>' + x.title + '</h3><span class="f-price">' + x.price + '</span></div><p>' + x.desc + '</p></div></article>'
+      ).join('');
+    }
+    show('all');
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        show(t.dataset.occ);
+      });
+    });
+    document.getElementById('tpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('tpOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

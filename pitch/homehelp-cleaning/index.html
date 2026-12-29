@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>HomeHelp Cleaning Services, LLC — Custom Home &amp; Rental Cleaning in Marlette, MI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFB;
+      --surface: #FFFFFF;
+      --tint: #E9F3F4;
+      --teal: #0F6B75;
+      --teal-dark: #0A4F57;
+      --ink: #16242A;
+      --muted: #53656C;
+      --border: #D9E5E8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    .banner {
+      background: var(--ink); color: #E2EEF1; text-align: center;
+      font-size: 0.8rem; padding: 8px 16px;
+    }
+    .banner a { color: #7DD3DC; text-decoration: underline; }
+    header {
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .brand { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--teal); letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.94rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--teal); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: 0.16s ease;
+    }
+    .btn-teal { background: var(--teal); color: #FFFFFF; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-soft { background: var(--tint); color: var(--teal); }
+    .btn-soft:hover { background: #D8ECEE; }
+
+    .hero { padding: 48px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+    .badge {
+      display: inline-block; background: var(--tint); color: var(--teal);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
+    }
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); margin-bottom: 16px; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 24px; max-width: 52ch; }
+    .hero-photo {
+      border-radius: 20px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 18px 38px rgba(22, 36, 42, 0.08);
+    }
+    .hero-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+    section { padding: 60px 0; }
+    .freq-section { background: var(--surface); border-block: 1px solid var(--border); }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+    .freq-chip {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink); font-weight: 600; font-size: 0.92rem; cursor: pointer;
+    }
+    .freq-chip.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+    .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--teal-dark); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .img-pair img { border-radius: 14px; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--border); }
+    .checklist { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+    .checklist li {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 16px; font-size: 0.97rem;
+    }
+
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+    .meta-row { padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.97rem; }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .form-grid { display: grid; gap: 12px; margin-top: 14px; }
+    input, textarea, select {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font: inherit; font-size: 0.96rem;
+    }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: 0.88rem; color: var(--muted); }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cards3, .who-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Unlisted redesign preview for <strong>HomeHelp Cleaning Services, LLC</strong> — prepared by <a href="https://mmhby6698-dot.github.io/shopino-en/" target="_blank" rel="noopener">Shopino Studio</a>.
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">HomeHelp Cleaning Services, LLC</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#who">Who We Help</a>
+        <a href="#estimate">Free Estimate</a>
+      </nav>
+      <a class="btn btn-teal" href="tel:8104043268">Call or Text (810) 404-3268</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">Marlette &amp; The Thumb of Michigan</span>
+          <h1>Custom house &amp; rental cleanings built around the clean you need.</h1>
+          <p class="lead">HomeHelp Cleaning Services, LLC makes life a little easier — from routine weekly upkeep to thorough deep cleanings and landlord move-out turnovers across the Thumb of Michigan.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-teal" href="#estimate">Request a Free Estimate</a>
+            <a class="btn btn-soft" href="tel:8104043268">Call / Text (810) 404-3268</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero-kitchen.webp" alt="Sparkling clean modern kitchen with natural light" fetchpriority="high" width="1200" height="900">
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="freq-section">
+      <div class="wrap">
+        <h2 style="font-size:clamp(1.7rem,3vw,2.35rem);">Flexible schedules, customized to your home</h2>
+        <p style="color:var(--muted);margin:8px 0 0;">Pick the cleaning schedule you're looking for to pre-fill your free estimate below:</p>
+        <div class="chip-group" id="freqGroup">
+          <button type="button" class="freq-chip active" data-val="Weekly Cleaning">Weekly</button>
+          <button type="button" class="freq-chip" data-val="Bi-Weekly Cleaning">Bi-Weekly</button>
+          <button type="button" class="freq-chip" data-val="Monthly Cleaning">Monthly</button>
+          <button type="button" class="freq-chip" data-val="Daily Cleaning">Daily</button>
+          <button type="button" class="freq-chip" data-val="One-Time Cleaning">One-Time</button>
+          <button type="button" class="freq-chip" data-val="Move-In / Move-Out Cleaning">Move-In / Move-Out</button>
+          <button type="button" class="freq-chip" data-val="Deep Cleaning">Deep Cleaning</button>
+        </div>
+
+        <div class="cards3">
+          <article class="card">
+            <h3>Basic &amp; Recurring Upkeep</h3>
+            <p>Daily, weekly, bi-weekly, or monthly visits tailored to your rooms, priorities, and family routine.</p>
+          </article>
+          <article class="card">
+            <h3>Deep Cleanings</h3>
+            <p>Detailed top-to-bottom cleaning when your home needs a fresh reset or seasonal refresh.</p>
+          </article>
+          <article class="card">
+            <h3>Landlord &amp; Move-Out Turnovers</h3>
+            <p>Faced with a less-than-tidy rental after a tenant moves out? We'll get your rental ready for the next tenant fast.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="wrap who-grid">
+        <div class="img-pair">
+          <img src="img/living-room.webp" alt="Clean sunlit living room" loading="lazy" width="1000" height="1250">
+          <img src="img/fresh-towels.webp" alt="Neatly folded white towels" loading="lazy" width="1000" height="1250">
+        </div>
+        <div>
+          <span class="badge">Reliable Local Help</span>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);">Here when you need an extra hand</h2>
+          <ul class="checklist">
+            <li><strong>Busy households:</strong> Come home relaxed instead of stressed about catching up on housework.</li>
+            <li><strong>Landlords &amp; tenants:</strong> Smooth move-in and move-out cleanings between leases.</li>
+            <li><strong>Recovery &amp; extra support:</strong> Dependable help if surgery, injury, or illness makes household chores difficult.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimate" style="background:var(--tint);border-top:1px solid var(--border);">
+      <div class="wrap contact-grid">
+        <div class="panel">
+          <h2 style="font-size:1.65rem;margin-bottom:12px;">Contact Carissa Rockwell</h2>
+          <div class="meta-row"><span class="meta-label">Call or Text</span><a href="tel:8104043268"><strong>(810) 404-3268</strong></a></div>
+          <div class="meta-row"><span class="meta-label">Email</span><a href="mailto:carissa0326@gmail.com">carissa0326@gmail.com</a></div>
+          <div class="meta-row"><span class="meta-label">Location</span><span>6297 Ervin Street, Marlette, MI 48453</span></div>
+          <div class="meta-row"><span class="meta-label">Service Area</span><span>The Thumb of Michigan &amp; surrounding areas</span></div>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-size:1.65rem;margin-bottom:6px;">Set Up a Free Estimate</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.95rem;">Tell Carissa what type of cleaning you need and open a pre-filled email.</p>
+          <form class="form-grid" id="cleanForm">
+            <input type="text" id="cName" placeholder="Your name" required>
+            <input type="text" id="cType" value="Weekly Cleaning" aria-label="Selected cleaning service" readonly>
+            <textarea id="cNotes" rows="3" placeholder="Approximate home size, town/city, and any special priorities..."></textarea>
+            <button class="btn btn-teal" type="submit">Send Free Estimate Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span><strong>HomeHelp Cleaning Services, LLC</strong> · Marlette, MI 48453 · (810) 404-3268</span>
+      <span>Concept preview by Shopino Studio · Photos via Pexels</span>
+    </div>
+  </footer>
+
+  <script>
+    const cType = document.getElementById("cType");
+    document.querySelectorAll(".freq-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".freq-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        cType.value = btn.dataset.val;
+      });
+    });
+    document.getElementById("cleanForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const svc = cType.value;
+      const notes = document.getElementById("cNotes").value.trim();
+      const subject = encodeURIComponent(`Free Estimate Request — ${svc}`);
+      const body = encodeURIComponent(`Hi Carissa,\n\nName: ${name}\nService: ${svc}\nDetails: ${notes || "I'd like to schedule a free cleaning estimate."}\n\nThank you!`);
+      window.location.href = `mailto:carissa0326@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

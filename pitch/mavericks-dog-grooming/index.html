@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Mavericks Dog Grooming — Calm One-on-One Pet Salon in Hazelwood Park, Adelaide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFFFF;
+      --sage: #2F5249;
+      --sage-soft: #E5EFEA;
+      --clay: #C87D55;
+      --ink: #1E2422;
+      --muted: #5A6561;
+      --border: #E2DBD0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    .preview-note {
+      background: var(--sage); color: #EDF4F1; text-align: center;
+      font-size: 0.8rem; padding: 8px 16px;
+    }
+    .preview-note a { color: #F5C7A9; text-decoration: underline; }
+    header {
+      background: rgba(247, 243, 236, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 10px; flex-wrap: wrap; }
+    .logo { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.35rem; color: var(--sage); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--sage); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.18s ease;
+    }
+    .btn-sage { background: var(--sage); color: #FFFFFF; }
+    .btn-sage:hover { background: #234039; }
+    .btn-outline { border-color: var(--sage); color: var(--sage); background: transparent; }
+    .btn-outline:hover { background: var(--sage-soft); }
+
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage-soft); color: var(--sage);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2.2rem, 4.3vw, 3.35rem); margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 1.04rem; margin: 0 0 26px; max-width: 50ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-img-wrap {
+      border-radius: 28px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface); box-shadow: 0 18px 40px rgba(30, 36, 34, 0.08);
+    }
+    .hero-img-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 15%; }
+
+    .pillars { padding: 12px 0 60px; }
+    .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pillar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+    }
+    .pillar-num { color: var(--clay); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .pillar h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .section-soft { background: var(--surface); border-block: 1px solid var(--border); padding: 64px 0; }
+    .care-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: center; }
+    .care-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .care-imgs img { border-radius: 18px; aspect-ratio: 1/1; object-fit: cover; }
+    .benefit-list { display: grid; gap: 12px; margin-top: 20px; }
+    .benefit {
+      background: var(--bg); padding: 14px 16px; border-radius: 12px;
+      border-left: 3px solid var(--sage); font-size: 0.94rem;
+    }
+
+    .booking { padding: 64px 0; }
+    .book-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+    .detail-item { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; overflow-wrap: anywhere; }
+    .detail-item:last-child { border-bottom: none; }
+    .detail-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: block; margin-bottom: 2px; }
+    .form-stack { display: grid; gap: 12px; margin-top: 16px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font: inherit; font-size: 0.94rem;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .pillar-grid, .care-grid, .book-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .row2 { grid-template-columns: 1fr; }
+      .hero { padding: 30px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-note">
+    Unlisted redesign preview for <strong>Mavericks Dog Grooming</strong> — prepared by <a href="https://mmhby6698-dot.github.io/shopino-en/" target="_blank" rel="noopener">Shopino Studio</a> (replaces placeholder pages with your real details).
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">Mavericks Dog Grooming</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#approach">One-In, One-Out</a>
+        <a href="#care">Healthy Coat</a>
+        <a href="#booking">Book an Appointment</a>
+      </nav>
+      <a class="btn btn-sage" href="tel:+61419230838">0419 230 838</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">Hazelwood Park · Adelaide, SA</span>
+          <h1>Calm, one-in, one-out dog grooming in Adelaide.</h1>
+          <p class="lead">Mavericks Dog Grooming in Hazelwood Park focuses on each dog individually in a calm, stress-free salon — giving the best possible outcome for both our human and fur clients.</p>
+          <div class="cta-row">
+            <a class="btn btn-sage" href="#booking">Request a Booking</a>
+            <a class="btn btn-outline" href="tel:+61419230838">Call +61 419 230 838</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="img/hero-dog.webp" alt="Clean, freshly groomed golden retriever" fetchpriority="high" width="1200" height="900">
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="pillars">
+      <div class="wrap">
+        <div class="pillar-grid">
+          <article class="pillar">
+            <div class="pillar-num">01 · Calm Environment</div>
+            <h3>One-In, One-Out Salon</h3>
+            <p>No crowded waiting cages or barking chaos — your dog has our undivided attention from arrival to pick-up.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">02 · Individual Focus</div>
+            <h3>Tailored to Your Dog</h3>
+            <p>Every session is paced around your dog's coat type, comfort level, and temperament for a positive experience.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">03 · Full-Service Care</div>
+            <h3>Grooming Packages (Sample)</h3>
+            <p>Bath &amp; blow-dry, full breed clips, tidy-ups, nail trims, and coat maintenance — final service list &amp; rates customized to your menu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="care" class="section-soft">
+      <div class="wrap care-grid">
+        <div class="care-imgs">
+          <img src="img/dog-bath.webp" alt="Dog enjoying a gentle warm bath" loading="lazy" width="1000" height="1000">
+          <img src="img/happy-retriever.webp" alt="Happy dog with a healthy, well-maintained coat" loading="lazy" width="1000" height="1000">
+        </div>
+        <div>
+          <span class="pill">Healthy Coat = Happy Dog</span>
+          <h2 style="font-size:clamp(1.8rem,3.2vw,2.5rem);margin-bottom:14px;">Why regular grooming matters</h2>
+          <p class="lead" style="margin-bottom:0;">Regular grooming doesn't just keep your dog looking fresh for the whole family — it carries vital health benefits.</p>
+          <div class="benefit-list">
+            <div class="benefit"><strong>Healthier skin:</strong> Keeps your dog's skin clean and helps prevent irritation and matting.</div>
+            <div class="benefit"><strong>All-over comfort:</strong> Well-maintained fur keeps your dog cooler, lighter, and more comfortable every day.</div>
+            <div class="benefit"><strong>Stress-free routine:</strong> Gentle, one-on-one appointments build trust so your dog feels safe returning.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="booking">
+      <div class="wrap book-grid">
+        <div class="card">
+          <h2 style="font-size:1.75rem;margin-bottom:12px;">Visit Mavericks</h2>
+          <div class="detail-item">
+            <span class="detail-label">Salon Address</span>
+            <strong>7/550 Greenhill Road, Hazelwood Park, SA 5066, Australia</strong>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Phone</span>
+            <a href="tel:+61419230838"><strong>+61 419 230 838</strong></a>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Bookings Email</span>
+            <a href="mailto:bookings@mavericksdoggrooming.com.au">bookings@mavericksdoggrooming.com.au</a>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Appointments</span>
+            By appointment · One-in, one-out service (hours added on launch)
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.75rem;margin-bottom:6px;">Request a Grooming Slot</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.92rem;">Tell us a little about your dog and we'll prepare a pre-filled booking email.</p>
+          <form class="form-stack" id="dogForm">
+            <div class="row2">
+              <input type="text" id="ownerName" placeholder="Your name" required>
+              <input type="text" id="dogBreed" placeholder="Dog's name &amp; breed" required>
+            </div>
+            <select id="dogSize" aria-label="Dog size">
+              <option value="Small dog">Small dog (under 10 kg)</option>
+              <option value="Medium dog">Medium dog (10–25 kg)</option>
+              <option value="Large dog">Large dog (25+ kg)</option>
+            </select>
+            <textarea id="dogNotes" rows="3" placeholder="Preferred days, coat condition, or nervous/puppy notes..."></textarea>
+            <button class="btn btn-sage" type="submit">Send Booking Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span><strong>Mavericks Dog Grooming</strong> · 7/550 Greenhill Road, Hazelwood Park SA 5066</span>
+      <span>Concept preview by Shopino Studio · Photos via Pexels</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("dogForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const owner = document.getElementById("ownerName").value.trim();
+      const breed = document.getElementById("dogBreed").value.trim();
+      const size = document.getElementById("dogSize").value;
+      const notes = document.getElementById("dogNotes").value.trim();
+      const subject = encodeURIComponent(`Grooming Booking Request — ${breed}`);
+      const body = encodeURIComponent(`Hi Mavericks Dog Grooming,\n\nOwner: ${owner}\nDog & Breed: ${breed} (${size})\nNotes: ${notes || "Looking for your next available one-on-one slot."}\n\nThank you!`);
+      window.location.href = `mailto:bookings@mavericksdoggrooming.com.au?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

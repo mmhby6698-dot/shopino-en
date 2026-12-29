@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>ButterCup Cafe Shandon — Independent Café &amp; Bakery in Cork City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF6EC;
+      --surface: #FFFDF8;
+      --warm: #F2E7D3;
+      --ink: #241812;
+      --muted: #665447;
+      --accent: #B44C2E;
+      --accent-dark: #8E3920;
+      --sage: #4D624C;
+      --border: #E4D7C1;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .concept-bar {
+      background: var(--ink);
+      color: #F4E9D8;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .concept-bar a { color: #F2B58D; text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 246, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px;
+    }
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 99px; background: var(--accent); display: inline-block; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFFDF8; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero { padding: 52px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .eyebrow { color: var(--accent); margin-bottom: 12px; display: inline-block; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.15rem, 4.4vw, 3.4rem); margin-bottom: 18px; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 52ch; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .landmarks {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .chip {
+      background: var(--warm); color: var(--ink);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+    }
+    .hero-photo {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 20px 44px rgba(36, 24, 18, 0.1);
+    }
+    .hero-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .photo-note {
+      position: absolute; left: 16px; bottom: 16px; right: 16px;
+      background: rgba(36, 24, 18, 0.86); color: #FBF6EC;
+      padding: 12px 16px; border-radius: 12px; font-size: 0.85rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    section { padding: 64px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
+    .sec-head p { color: var(--muted); max-width: 50ch; margin: 8px 0 0; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--ink); color: #FFFDF8; border-color: var(--ink); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .tag { display: inline-block; margin-top: 12px; font-size: 0.75rem; color: var(--sage); font-weight: 600; }
+
+    .story { background: var(--warm); border-block: 1px solid var(--border); }
+    .story-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; }
+    .story-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .story-photos img { border-radius: 14px; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--border); }
+    .story-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+    .story-list li { padding-left: 20px; position: relative; color: var(--ink); font-size: 0.95rem; }
+    .story-list li::before { content: "•"; color: var(--accent); font-weight: 700; position: absolute; left: 0; }
+
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .info-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 12px; font-size: 0.95rem; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--muted); font-weight: 500; }
+    .form-grid { display: grid; gap: 12px; margin-top: 16px; }
+    input, textarea, select {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 0.94rem;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero { padding: 32px 0 44px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">
+    Unlisted redesign preview for <strong>ButterCup Cafe Shandon</strong> — prepared by <a href="https://mmhby6698-dot.github.io/shopino-en/" target="_blank" rel="noopener">Shopino Studio</a> (sample layout using public site details).
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="brand-dot"></span>ButterCup Cafe Shandon</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#kitchen">Little ButterCup Kitchen</a>
+        <a href="#catering">Catering &amp; Cakes</a>
+        <a href="#visit">Visit &amp; Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="tel:+353214551888">Call +353 21 455 1888</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="mono eyebrow">19 Dominick Street · Shandon, Cork City</span>
+          <h1>Home-baked scones, fresh bread &amp; warm coffee in the heart of Shandon.</h1>
+          <p class="lead">An independent Cork City café run by Cliodna Moynihan — steps from the Shandon Bells, serving daily hand-baked pastries, handmade sandwiches, pizzas, coffee, tea, milkshakes, and wine.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Explore the Menu</a>
+            <a class="btn btn-ghost" href="#visit">Order Lunch or Custom Cake</a>
+          </div>
+          <div class="landmarks" aria-label="Nearby Shandon landmarks">
+            <span class="chip">Steps from Firkin Crane</span>
+            <span class="chip">Cork Butter Museum</span>
+            <span class="chip">Shandon Bells (St Anne's)</span>
+            <span class="chip">North Cathedral</span>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero-cafe.webp" alt="Warm café table with freshly baked pastry and coffee" fetchpriority="high" width="1200" height="900">
+          <div class="photo-note">
+            <span>Baked fresh daily in the Little ButterCup Kitchen</span>
+            <span class="mono">Shandon · Cork</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="mono eyebrow">What's on the Counter</span>
+            <h2>Freshly made every day</h2>
+            <p>From morning scones and croissants to handmade lunch sandwiches, local office delivery, and custom celebration cakes.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Menu categories">
+          <button class="tab" role="tab" aria-selected="true" data-cat="bakes">Morning Bakes &amp; Bread</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="lunch">Lunch &amp; Office Delivery</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="drinks">Coffee, Tea &amp; Wine</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="cakes">Catering &amp; Custom Cakes</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="kitchen" class="story">
+      <div class="wrap story-grid">
+        <div class="story-photos">
+          <img src="img/pastries.webp" alt="Assorted freshly baked pastries on display" loading="lazy" width="1000" height="1250">
+          <img src="img/morning-table.webp" alt="Croissants and morning coffee on a wooden café table" loading="lazy" width="1000" height="1250">
+        </div>
+        <div>
+          <span class="mono eyebrow">Owned &amp; Run by Cliodna Moynihan</span>
+          <h2>Baked by hand in the Little ButterCup Kitchen</h2>
+          <p class="lead" style="margin-top:14px;">Whether you are exploring Cork City's Shandon Cultural Quarter or working nearby and looking for a homemade lunch, you'll always receive a warm welcome at 19 Dominick Street.</p>
+          <ul class="story-list">
+            <li><strong>Daily hand-baking:</strong> Scones, cakes, cookies, traditional brown bread, and gluten-free bread made from scratch each day.</li>
+            <li><strong>Local lunch delivery:</strong> Stuck in the office for lunch? Give us a call on +353 21 455 1888 for fresh sandwiches and treats delivered.</li>
+            <li><strong>Corporate &amp; special occasions:</strong> Tailored platters for breakfast and lunch meetings, plus one-of-a-kind birthday and anniversary cakes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <div class="sec-head" id="catering">
+          <div>
+            <span class="mono eyebrow">Find Us in Shandon</span>
+            <h2>Visit the café or enquire about catering</h2>
+          </div>
+        </div>
+        <div class="visit-grid">
+          <div class="info-box">
+            <h3 style="margin-bottom:14px;">Café Details</h3>
+            <div class="info-row"><span class="info-label">Address</span><span>19 Dominick Street, Shandon, Cork City, Ireland</span></div>
+            <div class="info-row"><span class="info-label">Phone</span><a href="tel:+353214551888"><strong>+353 21 455 1888</strong></a></div>
+            <div class="info-row"><span class="info-label">Email</span><a href="mailto:buttercupshandon@gmail.com">buttercupshandon@gmail.com</a></div>
+            <div class="info-row"><span class="info-label">Hours</span><span>Confirm current hours (sample placeholder)</span></div>
+            <div class="info-row"><span class="info-label">Services</span><span>Dine-in · Takeaway · Office Delivery · Catering</span></div>
+          </div>
+
+          <div class="info-box">
+            <h3>Cake &amp; Catering Enquiry</h3>
+            <p style="color:var(--muted);font-size:0.9rem;margin:6px 0 0;">Send a quick note for birthday cakes, anniversary cakes, or corporate breakfast/lunch meetings.</p>
+            <form class="form-grid" id="enquiryForm">
+              <input type="text" id="enqName" placeholder="Your name" required>
+              <select id="enqType" aria-label="Enquiry type">
+                <option value="Custom Celebration Cake">Custom Celebration Cake (Birthday / Anniversary)</option>
+                <option value="Corporate Breakfast or Lunch Meeting">Corporate Breakfast / Lunch Meeting</option>
+                <option value="Office Lunch Delivery">Local Office Lunch Delivery</option>
+              </select>
+              <textarea id="enqMsg" rows="3" placeholder="Date, number of people, or cake ideas..."></textarea>
+              <button class="btn btn-primary" type="submit">Open Pre-Filled Email</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span><strong>ButterCup Cafe Shandon</strong> · 19 Dominick Street, Shandon, Cork City</span>
+      <span>Concept preview by Shopino Studio · Photos via Pexels</span>
+    </div>
+  </footer>
+
+  <script>
+    const MENU = {
+      bakes: [
+        { name: "Home-Baked Scones & Croissants", desc: "Baked by hand every morning in the Little ButterCup Kitchen.", tag: "Baked Daily" },
+        { name: "Handmade Brown Bread", desc: "Traditional Irish brown bread made fresh in-house.", tag: "House Specialty" },
+        { name: "Gluten-Free Bread", desc: "Freshly hand-made gluten-free loaves available daily.", tag: "Gluten-Free" },
+        { name: "Cupcakes, Flapjacks & Brownies", desc: "Sweet counter treats baked in small batches.", tag: "Sweet Treats" },
+        { name: "Homemade Cookies & Cakes", desc: "Daily slices and cookies baked by Cliodna.", tag: "From Scratch" },
+      ],
+      lunch: [
+        { name: "Handmade Sandwiches", desc: "Freshly prepared to order for dine-in or takeaway.", tag: "Lunch Favourite" },
+        { name: "Café Pizzas", desc: "Warm, substantial handmade pizzas served fresh.", tag: "Hot Food" },
+        { name: "Local Office Lunch Delivery", desc: "Stuck at your desk? Call +353 21 455 1888 for delivery.", tag: "Delivery Available" },
+      ],
+      drinks: [
+        { name: "Coffee & Tea", desc: "Freshly brewed espresso drinks and classic pots of tea.", tag: "Served All Day" },
+        { name: "Milkshakes", desc: "Creamy café milkshakes made to order.", tag: "Cold Drinks" },
+        { name: "Wine", desc: "Relax with a glass of wine in the Shandon Cultural Quarter.", tag: "Dine-In" },
+      ],
+      cakes: [
+        { name: "Special Occasion Cakes", desc: "One-of-a-kind masterpiece cakes for birthdays, anniversaries, and family milestones.", tag: "Made to Order" },
+        { name: "Corporate Breakfast & Lunch Catering", desc: "Tailored platters and freshly baked selections for office meetings.", tag: "Corporate Events" },
+      ]
+    };
+
+    const grid = document.getElementById("menuGrid");
+    function renderCat(cat) {
+      grid.innerHTML = MENU[cat].map(item =>
+        `<article class="card"><h3>${item.name}</h3><p>${item.desc}</p><span class="tag">${item.tag}</span></article>`
+      ).join("");
+    }
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        renderCat(btn.dataset.cat);
+      });
+    });
+    renderCat("bakes");
+
+    document.getElementById("enquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("enqName").value.trim();
+      const type = document.getElementById("enqType").value;
+      const msg = document.getElementById("enqMsg").value.trim();
+      const subject = encodeURIComponent(`${type} Enquiry — ${name}`);
+      const body = encodeURIComponent(`Hi Cliodna,\n\nEnquiry type: ${type}\nName: ${name}\nDetails: ${msg || "Please let me know availability."}\n\nThanks!`);
+      window.location.href = `mailto:buttercupshandon@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
